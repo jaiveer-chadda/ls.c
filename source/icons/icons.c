@@ -55,7 +55,7 @@ static inline icon_t getGenericIcon(const FileStat *const pFS, const bool is_dir
 	}
 
 	switch (pFS->mode & TYPE_MASK) {
-		case S_IFIFO: return IC_PIPE	; // 󰟦
+		case S_IFIFO: return IC_FIFO	; // 󰢪
 		case S_IFCHR: return IC_CHRDEV	; // 󰥛
 		case S_IFBLK: return IC_BLKDEV	; // 
 		case S_IFSOC: return IC_SOCKET	; // 󱇰

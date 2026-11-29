@@ -43,30 +43,30 @@ const Icon DIRNAME_ICONS[] = {
 	{  "9+"								, IC_9P						}, // 󰿮
 	{ "10"								, IC_10						}, // 󰿩
 
-	{ "/"								, IC_HASH_DIR				}, // 󰴉
+	{ "/"								, IC_DIR_HASH				}, // 󰴉
 
-	{ ".archive"						, IC_ARCHIVE				}, // 󱝏
+	{ ".archive"						, IC_ARCHIVE_BOX_CLOCK		}, // 󱝏
 	{ ".cache"							, IC_CACHE					}, // 
-	{ ".config"							, IC_GEAR					}, // 
-	{ ".exercism"						, IC_EXERCISM				}, // 
-	{ ".git"							, IC_FOLDER_GIT				}, // 
-	{ ".github"							, IC_FOLDER_GITHUB			}, // 
+	{ ".config"							, IC_GEAR_COG				}, // 
+	{ ".exercism"						, IC_BRACES_DOT				}, // 
+	{ ".git"							, IC_DIR_GIT				}, // 
+	{ ".github"							, IC_DIR_GITHUB				}, // 
 	{ ".history"						, IC_CLOCK					}, // 
 	{ ".idea"							, IC_INTELLIJ				}, // 
 	{ ".local"							, IC_LAPTOP					}, // 
-	{ ".nofollow"						, IC_NOFOLLOW				}, // 
-	{ ".npm"							, IC_FOLDER_NPM				}, // 
+	{ ".nofollow"						, IC_DIR_OUTLINE_OFF		}, // 󱧹
+	{ ".npm"							, IC_DIR_NPM				}, // 
 	{ ".opam"							, IC_LANG_OCAML				}, // 
-	{ ".resolve"						, IC_RESOLVE				}, // 󰕟
-	{ ".ssh"							, IC_FOLDER_KEY				}, // 󰢬
-	{ ".swiftpm"						, IC_SWIFT					}, // 
+	{ ".resolve"						, IC_VECTOR_POINT			}, // 󰕟
+	{ ".ssh"							, IC_DIR_KEY				}, // 󰢬
+	{ ".swiftpm"						, IC_LANG_SWIFT				}, // 
 	{ ".timemachine"					, IC_TIMELINE				}, // 󰯑
-	{ ".trash"							, IC_TRASH					}, // 
-	{ ".vol"							, IC_VOLUME					}, // 󰥠
+	{ ".trash"							, IC_DUSTBIN				}, // 
+	{ ".vol"							, IC_DISC_PLAYER			}, // 󰥠
 	{ ".vscode"							, IC_VSCODE					}, // 󰨞
 	{ ".vscode-shared"					, IC_VSC_SHARED				}, // 
 
-	{ "__filepaths__"					, IC_FILE_TREE				}, // 󰙅
+	{ "__filepaths__"					, IC_DIR_TREE				}, // 󰙅
 
 	{ "agent"							, IC_AGENT					}, // 
 	{ "agents"							, IC_AGENT					}, // 
@@ -74,19 +74,19 @@ const Icon DIRNAME_ICONS[] = {
 	{ "aliases"							, IC_COPY					}, // 󰆏
 	{ "anaconda"						, IC_CONDA					}, // 
 	{ "applescript"						, IC_LANG_ASCPT				}, // 󰯂
-	{ "applications"					, IC_APPLICATIONS			}, // 
-	{ "apps"							, IC_APPLICATIONS			}, // 
-	{ "archive"							, IC_ARCHIVE				}, // 󱝏
-	{ "archives"						, IC_ARCHIVE				}, // 󱝏
-	{ "audio"							, IC_MUSIC_DIR				}, // 󱍙
+	{ "applications"					, IC_APPLE_APPS				}, // 
+	{ "apps"							, IC_APPLE_APPS				}, // 
+	{ "archive"							, IC_ARCHIVE_BOX_CLOCK		}, // 󱝏
+	{ "archives"						, IC_ARCHIVE_BOX_CLOCK		}, // 󱝏
+	{ "audio"							, IC_DIR_MUSIC				}, // 󱍙
 	{ "automation"						, IC_ROBOT					}, // 󰚩
 	{ "bash"							, IC_LANG_BASH				}, // 
 	{ "bat"								, IC_BAT					}, // 󰡓
-	{ "bin"								, IC_BINARY					}, // 
-	{ "bottom"							, IC_TOP					}, // 󰨇
-	{ "bpytop"							, IC_TOP					}, // 󰨇
+	{ "bin"								, IC_FILE_BINARY			}, // 
+	{ "bottom"							, IC_MONITOR_CONTENT		}, // 󰨇
+	{ "bpytop"							, IC_MONITOR_CONTENT		}, // 󰨇
 	{ "brew"							, IC_HOMEBREW				}, // 󱄖
-	{ "build"							, IC_FOLDER_BUILD			}, // 󱧼
+	{ "build"							, IC_DIR_BUILD				}, // 󱧼
 	{ "c"								, IC_LANG_C					}, // 
 	{ "c#"								, IC_LANG_CSHARP			}, // 󰌛
 	{ "cabal"							, IC_LANG_HASKELL			}, // 
@@ -94,177 +94,177 @@ const Icon DIRNAME_ICONS[] = {
 	{ "clang"							, IC_LANG_C					}, // 
 	{ "cmaketools"						, IC_CMAKE					}, // 
 	{ "code"							, IC_LANG_GENERIC			}, // 
-	{ "command"							, IC_COMMAND				}, // 󰘳
-	{ "commands"						, IC_COMMAND				}, // 󰘳
+	{ "command"							, IC_APPLE_CMD				}, // 󰘳
+	{ "commands"						, IC_APPLE_CMD				}, // 󰘳
 	{ "conda"							, IC_CONDA					}, // 
-	{ "config"							, IC_FOLDER_CONFIG			}, // 
-	{ "configstore"						, IC_GEAR					}, // 
-	{ "contacts"						, IC_CONTACTS				}, // 󰉌
-	{ "cores"							, IC_COREDUMP				}, // 
-	{ "cron.d"							, IC_FOLDER_CONFIG			}, // 
-	{ "cron.daily"						, IC_FOLDER_CONFIG			}, // 
-	{ "cron.hourly"						, IC_FOLDER_CONFIG			}, // 
-	{ "cron.minutely"					, IC_FOLDER_CONFIG			}, // 
-	{ "cron.monthly"					, IC_FOLDER_CONFIG			}, // 
-	{ "cron.weekly"						, IC_FOLDER_CONFIG			}, // 
+	{ "config"							, IC_DIR_CONFIG				}, // 
+	{ "configstore"						, IC_GEAR_COG				}, // 
+	{ "contacts"						, IC_DIR_CONTACTS			}, // 󰉌
+	{ "cores"							, IC_DUMPSTER				}, // 
+	{ "cron.d"							, IC_DIR_CONFIG				}, // 
+	{ "cron.daily"						, IC_DIR_CONFIG				}, // 
+	{ "cron.hourly"						, IC_DIR_CONFIG				}, // 
+	{ "cron.minutely"					, IC_DIR_CONFIG				}, // 
+	{ "cron.monthly"					, IC_DIR_CONFIG				}, // 
+	{ "cron.weekly"						, IC_DIR_CONFIG				}, // 
 	{ "cs"								, IC_CHIP					}, // 
-	{ "debug"							, IC_DEBUG					}, // 
-	{ "debugging"						, IC_DEBUG					}, // 
+	{ "debug"							, IC_BUG					}, // 
+	{ "debugging"						, IC_BUG					}, // 
 	{ "deno"							, IC_LANG_SCRIPT			}, // 󰯁
-	{ "desktop"							, IC_DESKTOP				}, // 
+	{ "desktop"							, IC_MONITOR				}, // 
 	{ "dev"								, IC_DEVICES				}, // 󰾰
 	{ "dircolors"						, IC_PALETTE				}, // 󰏘
 	{ "discord"							, IC_DISCORD				}, // 
-	{ "documents"						, IC_DOCUMENTS				}, // 󰲂
-	{ "downloads"						, IC_DOWNLOADS				}, // 󰉍
+	{ "documents"						, IC_DIR_DOCUMENT			}, // 󰲂
+	{ "downloads"						, IC_DIR_DOWNLOAD			}, // 󰉍
 	{ "drop box"						, IC_DROPBOX				}, // 
 	{ "dropbox"							, IC_DROPBOX				}, // 
-	{ "etc"								, IC_FOLDER_ETC				}, // 󱧶
-	{ "expressvpn"						, IC_VPN					}, // 󰲝
+	{ "etc"								, IC_DIR_ETC				}, // 󱧶
+	{ "expressvpn"						, IC_NETWORK				}, // 󰲝
 	{ "ey"								, IC_BUILDING				}, // 󱔟
 	{ "eza"								, IC_LIST_NUMBERED			}, // 󰉻
-	{ "favorites"						, IC_FAVORITES				}, // 󰚝
+	{ "favorites"						, IC_DIR_STAR				}, // 󰚝
 	{ "fish"							, IC_FISH					}, // 
 	{ "fontforge"						, IC_FONTFORGE				}, // 
-	{ "fracjson"						, IC_JSON_ALT				}, // 󰘦
+	{ "fracjson"						, IC_LANG_JSON_ALT			}, // 󰘦
 	{ "functions"						, IC_FUNCTIONS				}, // 󰡱
-	{ "gem"								, IC_GEM					}, // 
+	{ "gem"								, IC_LANG_RUBY_ALT			}, // 
 	{ "gh"								, IC_GIT					}, // 󰊢
 	{ "ghidra"							, IC_DRAGON					}, // 
 	{ "ghostty"							, IC_GHOST					}, // 󱙝
 	{ "git"								, IC_GIT					}, // 󰊢
 	{ "go"								, IC_LANG_GO				}, // 
-	{ "goto"							, IC_RGT_TO_BRACK			}, // 
-	{ "hdd"								, IC_VOLUME					}, // 󰥠
+	{ "goto"							, IC_RIGHT_ARR_TO_BRACK		}, // 
+	{ "hdd"								, IC_DISC_PLAYER			}, // 󰥠
 	{ "heads"							, IC_DIR_STAR_MULT			}, // 󱏓
-	{ "hidden"							, IC_FOLDER_HIDDEN			}, // 󱞞
-	{ "home"							, IC_HOME					}, // 󱂵
+	{ "hidden"							, IC_DIR_HIDDEN				}, // 󱞞
+	{ "home"							, IC_DIR_HOME				}, // 󱂵
 	{ "homebrew"						, IC_HOMEBREW				}, // 󱄖
 	{ "hooks"							, IC_HOOK					}, // 󰛢
 	{ "house of lords"					, IC_CROWN					}, // 
-	{ "htop"							, IC_TOP					}, // 󰨇
-	{ "include"							, IC_FOLDER_CONFIG			}, // 
-	{ "info"							, IC_FOLDER_INFO			}, // 󱂷
+	{ "htop"							, IC_MONITOR_CONTENT		}, // 󰨇
+	{ "include"							, IC_DIR_CONFIG				}, // 
+	{ "info"							, IC_DIR_INFO				}, // 󱂷
 	{ "ipython"							, IC_LANG_PYTHON			}, // 
 	{ "irb"								, IC_LANG_RUBY_ALT			}, // 
-	{ "iterm2"							, IC_TERM					}, // 
+	{ "iterm2"							, IC_TERM_WINDOWS			}, // 
 	{ "java"							, IC_LANG_JAVA				}, // 
 	{ "jgit"							, IC_GIT					}, // 󰊢
-	{ "jupyter"							, IC_JUPYTER				}, // 
+	{ "jupyter"							, IC_LANG_JUPYTER			}, // 
 	{ "jv"								, IC_JV						}, // ↧
 	{ "karabiner"						, IC_KEYBOARD				}, // 
-	{ "kitty"							, IC_TERM					}, // 
+	{ "kitty"							, IC_TERM_WINDOWS			}, // 
 	{ "labour"							, IC_ROSE					}, // 󰧲
 	{ "lazygit"							, IC_GIT					}, // 󰊢
-	{ "lemminx"							, IC_XML					}, // 󰗀
-	{ "less"							, IC_LESS					}, // 
-	{ "lib"								, IC_LIBRARY				}, // 
+	{ "lemminx"							, IC_LANG_XML				}, // 󰗀
+	{ "less"							, IC_PROJECTOR				}, // 
+	{ "lib"								, IC_BANK					}, // 
 	{ "libexec"							, IC_BANK_CHECK				}, // 󱙕
-	{ "library"							, IC_LIBRARY				}, // 
-	{ "linearmouse"						, IC_LINEARMOUSE			}, // 󰍽
+	{ "library"							, IC_BANK					}, // 
+	{ "linearmouse"						, IC_MOUSE					}, // 󰍽
 	{ "link"							, IC_LINK					}, // 󰌹
 	{ "links"							, IC_LINK					}, // 󰌹
 	{ "local"							, IC_DIR_MARKER				}, // 󱉭
-	{ "logging"							, IC_DOCUMENTS				}, // 󰲂
-	{ "logs"							, IC_DOCUMENTS				}, // 󰲂
-	{ "lorem"							, IC_DOCUMENTS				}, // 󰲂
+	{ "logging"							, IC_DIR_DOCUMENT			}, // 󰲂
+	{ "logs"							, IC_DIR_DOCUMENT			}, // 󰲂
+	{ "lorem"							, IC_DIR_DOCUMENT			}, // 󰲂
 	{ "ls"								, IC_LIST_ICONS				}, // 󰉺
 	{ "mail"							, IC_MAIL					}, // 󰇰
-	{ "man pages"						, IC_MAN_PAGES				}, // 󰺄
+	{ "man pages"						, IC_BOOK_SEARCH			}, // 󰺄
 	{ "mapbox-cli"						, IC_MAP_LEGEND				}, // 󰨁
-	{ "mclaren"							, IC_CAR					}, // 󰞬
+	{ "mclaren"							, IC_RACING_HELMET			}, // 󰶓
 	{ "movies"							, IC_MOVIES					}, // 󰿎
-	{ "music"							, IC_MUSIC_DIR				}, // 󱍙
-	{ "neofetch"						, IC_NEOFETCH				}, // 󱥈
-	{ "nnn"								, IC_FILE_TREE				}, // 󰙅
-	{ "node_modules"					, IC_FOLDER_NPM				}, // 
-	{ "notes"							, IC_NOTES					}, // 
-	{ "npm"								, IC_FOLDER_NPM				}, // 
-	{ "npm_cache"						, IC_FOLDER_NPM				}, // 
+	{ "music"							, IC_DIR_MUSIC				}, // 󱍙
+	{ "neofetch"						, IC_DASHBOARD_EDIT			}, // 󱥈
+	{ "nnn"								, IC_DIR_TREE				}, // 󰙅
+	{ "node_modules"					, IC_DIR_NPM				}, // 
+	{ "notes"							, IC_PENCIL_BOX				}, // 
+	{ "npm"								, IC_DIR_NPM				}, // 
+	{ "npm_cache"						, IC_DIR_NPM				}, // 
 	{ "nvim"							, IC_NEOVIM					}, // 
-	{ "nvm"								, IC_NVM					}, // 
-	{ "objects"							, IC_FOLDER_OBJECTS			}, // 󱋣
+	{ "nvm"								, IC_LANG_JS_NODE			}, // 
+	{ "objects"							, IC_DIR_OBJECTS			}, // 󱋣
 	{ "oh-my-zsh"						, IC_LANG_ZSH_ALT			}, // 
-	{ "old desktop"						, IC_DESKTOP				}, // 
+	{ "old desktop"						, IC_MONITOR				}, // 
 	{ "opencode"						, IC_LANG_GENERIC			}, // 
-	{ "opt"								, IC_OPT					}, // 
-	{ "origin"							, IC_HOME					}, // 󱂵
-	{ "out"								, IC_FOLDER_BUILD			}, // 󱧼
-	{ "pack"							, IC_FOLDER_MULT			}, // 󰉓
-	{ "pacman.d"						, IC_FOLDER_CONFIG			}, // 
-	{ "pam.d"							, IC_FOLDER_KEY				}, // 󰢬
-	{ "pictures"						, IC_PICTURES				}, // 󰉏
-	{ "pip"								, IC_PIP					}, // 
-	{ "pipes-rs"						, IC_PIPES					}, // 󰟦
-	{ "pkg"								, IC_PKG					}, // 
-	{ "powershell"						, IC_POWERSHELL				}, // 
-	{ "prefs"							, IC_GEAR					}, // 
+	{ "opt"								, IC_QUESTION_CIRCLE		}, // 
+	{ "origin"							, IC_DIR_HOME				}, // 󱂵
+	{ "out"								, IC_DIR_BUILD				}, // 󱧼
+	{ "pack"							, IC_DIR_MULT				}, // 󰉓
+	{ "pacman.d"						, IC_DIR_CONFIG				}, // 
+	{ "pam.d"							, IC_DIR_KEY				}, // 󰢬
+	{ "pictures"						, IC_DIR_PICTURES			}, // 󰉏
+	{ "pip"								, IC_LANG_PYTHON_ALT		}, // 
+	{ "pipes-rs"						, IC_PIPE_BROKEN			}, // 󰟦
+	{ "pkg"								, IC_PACKAGE				}, // 
+	{ "powershell"						, IC_LANG_POWERSHELL		}, // 
+	{ "prefs"							, IC_GEAR_COG				}, // 
 	{ "private"							, IC_LOCK					}, // 
-	{ "public"							, IC_PUBLIC					}, // 󰛍
-	{ "puppeteer"						, IC_PUPPETEER				}, // 
+	{ "public"							, IC_EARTH_BOX_AMERICAS		}, // 󰛍
+	{ "puppeteer"						, IC_LANG_JS_PUPPETEER		}, // 
 	{ "python"							, IC_LANG_PYTHON			}, // 
 	{ "ra"								, IC_HAMMER					}, // 󰣪
 	{ "raspberry-pi"					, IC_RASPBERRY_PI			}, // 
-	{ "raycast"							, IC_RAYCAST				}, // 
+	{ "raycast"							, IC_DIAMOND				}, // 
 	{ "rbenv"							, IC_LANG_RUBY_ALT			}, // 
 	{ "rdoc"							, IC_LANG_RUBY				}, // 
-	{ "refs"							, IC_FOLDER_REFS			}, // 󱧬
-	{ "regex"							, IC_REGEX					}, // 󰑑
+	{ "refs"							, IC_DIR_REFS				}, // 󱧬
+	{ "regex"							, IC_LANG_REGEX				}, // 󰑑
 	{ "remotes"							, IC_REMOTES				}, // 󰌘
-	{ "resources"						, IC_RESOURCES				}, // 󱂸
+	{ "resources"						, IC_DIR_FILE				}, // 󱂸
 	{ "rn"								, IC_SHIP					}, // 
-	{ "run-man-help"					, IC_MAN_PAGES				}, // 󰺄
+	{ "run-man-help"					, IC_BOOK_SEARCH			}, // 󰺄
 	{ "rust"							, IC_LANG_RUST				}, // 
 	{ "rustup"							, IC_LANG_RUST				}, // 
-	{ "save"							, IC_SAVE					}, // 󰉉
-	{ "saves"							, IC_SAVE					}, // 󰉉
-	{ "sbin"							, IC_BINARY					}, // 
+	{ "save"							, IC_FLOPPY_DISC			}, // 󰉉
+	{ "saves"							, IC_FLOPPY_DISC			}, // 󰉉
+	{ "sbin"							, IC_FILE_BINARY			}, // 
 	{ "screenshots"						, IC_CAMERA					}, // 󰄀
 	{ "share"							, IC_DIR_SHARE				}, // 󱧳
-	{ "shared"							, IC_SHARED					}, // 󱒃
-	{ "shellcheck"						, IC_SHELL					}, // 󱆃
+	{ "shared"							, IC_SHARE					}, // 
+	{ "shellcheck"						, IC_SHEBANG				}, // 󱆃
 	{ "shellscript"						, IC_LANG_SHELL				}, // 
 	{ "shpotify"						, IC_SPOTIFY				}, // 
-	{ "source"							, IC_SRC					}, // 󰣞
+	{ "source"							, IC_DIR_PENCIL				}, // 󰣞
 	{ "spicetify"						, IC_SPOTIFY				}, // 
 	{ "spotify-player"					, IC_SPOTIFY				}, // 
-	{ "src"								, IC_SRC					}, // 󰣞
-	{ "ssh"								, IC_FOLDER_KEY				}, // 󰢬
+	{ "src"								, IC_DIR_PENCIL				}, // 󰣞
+	{ "ssh"								, IC_DIR_KEY				}, // 󰢬
 	{ "standalone"						, IC_CIRCLE					}, // 󰝦
 	{ "state"							, IC_DIR_QUESTION			}, // 󱧋
-	{ "style"							, IC_CSS3					}, // 󰌜
-	{ "styles"							, IC_CSS3					}, // 󰌜
-	{ "sudoers.d"						, IC_FOLDER_KEY				}, // 󰢬
+	{ "style"							, IC_LANG_CSS3				}, // 󰌜
+	{ "styles"							, IC_LANG_CSS3				}, // 󰌜
+	{ "sudoers.d"						, IC_DIR_KEY				}, // 󰢬
 	{ "svn"								, IC_SVN					}, // 
-	{ "swift"							, IC_SWIFT					}, // 
-	{ "swiftpm"							, IC_SWIFT					}, // 
+	{ "swift"							, IC_LANG_SWIFT				}, // 
+	{ "swiftpm"							, IC_LANG_SWIFT				}, // 
 	{ "system"							, IC_SYSTEM					}, // 󰡀
-	{ "tags"							, IC_TAGS					}, // 󰓻
-	{ "tests"							, IC_TEST_DIR				}, // 󰙨
-	{ "tldr"							, IC_LIST					}, // 󰉹
-	{ "tmp"								, IC_TEMP					}, // 󰪺
+	{ "tags"							, IC_TAG_MULTIPLE			}, // 󰓻
+	{ "tests"							, IC_TEST_TUBE				}, // 󰙨
+	{ "tldr"							, IC_LIST_BULLETED			}, // 󰉹
+	{ "tmp"								, IC_DIR_TEMP				}, // 󰪺
 	{ "tooling"							, IC_TOOLS					}, // 󱁤
-	{ "tree-sitter"						, IC_TREE_CHART				}, // 󰺔
+	{ "tree-sitter"						, IC_CHART_TREE				}, // 󰺔
 	{ "typescript"						, IC_LANG_TSCPT				}, // 
 	{ "university work"					, IC_GRAD_CAP				}, // 
-	{ "users"							, IC_USERS					}, // 󰉌
-	{ "usr"								, IC_USER					}, // 
+	{ "users"							, IC_DIR_USER				}, // 󰉌
+	{ "usr"								, IC_PERSON					}, // 
 	{ "uv"								, IC_LANG_PYTHON			}, // 
 	{ "var"								, IC_VAR					}, // 󰫧
 	{ "videos"							, IC_VIDEOS					}, // 
 	{ "vim"								, IC_VIM					}, // 
-	{ "volumes"							, IC_VOLUME					}, // 󰥠
+	{ "volumes"							, IC_DISC_PLAYER			}, // 󰥠
 	{ "vs_code"							, IC_VSCODE					}, // 󰨞
 	{ "vsc-shared"						, IC_VSC_SHARED				}, // 
 	{ "vscode"							, IC_VSCODE					}, // 󰨞
 	{ "vscode-custom"					, IC_VSCODE					}, // 󰨞
 	{ "vscode-shared"					, IC_VSC_SHARED				}, // 
-	{ "web"								, IC_WEB					}, // 󰖟
-	{ "xbps.d"							, IC_FOLDER_CONFIG			}, // 
-	{ "xonsh"							, IC_SHELL					}, // 󱆃
-	{ "xorg.conf.d"						, IC_FOLDER_CONFIG			}, // 
-	{ "yazi"							, IC_FILE_TREE				}, // 󰙅
-	{ "ytop"							, IC_TOP					}, // 󰨇
+	{ "web"								, IC_WEB_GLOBE				}, // 󰖟
+	{ "xbps.d"							, IC_DIR_CONFIG				}, // 
+	{ "xonsh"							, IC_SHEBANG				}, // 󱆃
+	{ "xorg.conf.d"						, IC_DIR_CONFIG				}, // 
+	{ "yazi"							, IC_DIR_TREE				}, // 󰙅
+	{ "ytop"							, IC_MONITOR_CONTENT		}, // 󰨇
 	{ "zsh"								, IC_LANG_ZSH				}, // 
 	{ "zsh-autocomplete"				, IC_LANG_ZSH_ALT			}, // 
 
@@ -294,7 +294,7 @@ const Icon FILENAME_ICONS[] = {
 
 	{ "._ds_store"						, IC_APPLE					}, // 
 
-	{ ".aliases"						, IC_SHELL					}, // 󱆃
+	{ ".aliases"						, IC_SHEBANG				}, // 󱆃
 	{ ".atom"							, IC_ATOM					}, // 
 	{ ".bash_aliases"					, IC_LANG_BASH				}, // 
 	{ ".bash_history"					, IC_LANG_BASH				}, // 
@@ -306,12 +306,12 @@ const Icon FILENAME_ICONS[] = {
 	{ ".clang-tidy"						, IC_FILE_CONFIG			}, // 󱁻
 	{ ".codespellrc"					, IC_CODESPELL				}, // 󰓆
 	{ ".condarc"						, IC_CONDA					}, // 
-	{ ".coveragerc"						, IC_COVERAGE				}, // 
-	{ ".cshrc"							, IC_SHELL					}, // 󱆃
+	{ ".coveragerc"						, IC_PLAY_LIGHTBULB			}, // 
+	{ ".cshrc"							, IC_SHEBANG				}, // 󱆃
 	{ ".ds_store"						, IC_APPLE					}, // 
-	{ ".editorconfig"					, IC_EDITORCONFIG			}, // 
+	{ ".editorconfig"					, IC_LANG_EDITORCONFIG		}, // 
 	{ ".emacs"							, IC_EMACS					}, // 
-	{ ".envrc"							, IC_ENV					}, // 
+	{ ".envrc"							, IC_SLIDERS				}, // 
 	{ ".eslintignore"					, IC_ESLINT					}, // 
 	{ ".eslintrc.cjs"					, IC_ESLINT					}, // 
 	{ ".eslintrc.js"					, IC_ESLINT					}, // 
@@ -328,7 +328,7 @@ const Icon FILENAME_ICONS[] = {
 	{ ".gitignore_global"				, IC_GIT					}, // 󰊢
 	{ ".gitlab-ci.yml"					, IC_GITLAB					}, // 
 	{ ".gitmodules"						, IC_GIT					}, // 󰊢
-	{ ".gtkrc-2.0"						, IC_GRUNT					}, // 
+	{ ".gtkrc-2.0"						, IC_GTK					}, // 
 	{ ".gvimrc"							, IC_VIM					}, // 
 	{ ".htaccess"						, IC_FILE_CONFIG			}, // 󱁻
 	{ ".htpasswd"						, IC_FILE_CONFIG			}, // 󱁻
@@ -336,19 +336,19 @@ const Icon FILENAME_ICONS[] = {
 	{ ".ideavimrc"						, IC_VIM					}, // 
 	{ ".inputrc"						, IC_FILE_CONFIG			}, // 󱁻
 	{ ".it2totd"						, IC_CALENDAR_CLOCK			}, // 󰃰
-	{ ".kshrc"							, IC_KORN					}, // 󰞸
-	{ ".lesshst"						, IC_LESS					}, // 
+	{ ".kshrc"							, IC_CORN_COB				}, // 󰞸
+	{ ".lesshst"						, IC_PROJECTOR				}, // 
 	{ ".localized"						, IC_TRANSLATION			}, // 󰗊
-	{ ".login"							, IC_SHELL					}, // 󱆃
-	{ ".logout"							, IC_SHELL					}, // 󱆃
+	{ ".login"							, IC_SHEBANG				}, // 󱆃
+	{ ".logout"							, IC_SHEBANG				}, // 󱆃
 	{ ".luacheckrc"						, IC_FILE_CONFIG			}, // 󱁻
 	{ ".luaurc"							, IC_FILE_CONFIG			}, // 󱁻
 	{ ".mailmap"						, IC_GIT					}, // 󰊢
 	{ ".nanorc"							, IC_NANO					}, // 
-	{ ".node_repl_history"				, IC_NODEJS					}, // 
+	{ ".node_repl_history"				, IC_LANG_JS_NODE			}, // 
 	{ ".npmignore"						, IC_NPM					}, // 
 	{ ".npmrc"							, IC_NPM					}, // 
-	{ ".nuxtrc"							, IC_NUXT					}, // 󱄆
+	{ ".nuxtrc"							, IC_LANG_JS_VUE_NUXT		}, // 󱄆
 	{ ".ocamlinit"						, IC_LANG_OCAML				}, // 
 	{ ".parentlock"						, IC_LOCK					}, // 
 	{ ".pre-commit-config.yaml"			, IC_HOOK					}, // 󰛢
@@ -359,20 +359,20 @@ const Icon FILENAME_ICONS[] = {
 	{ ".prettierrc.toml"				, IC_PRETTIER				}, // 
 	{ ".prettierrc.yaml"				, IC_PRETTIER				}, // 
 	{ ".prettierrc.yml"					, IC_PRETTIER				}, // 
-	{ ".profile"						, IC_SHELL					}, // 󱆃
+	{ ".profile"						, IC_SHEBANG				}, // 󱆃
 	{ ".pylintrc"						, IC_FILE_CONFIG			}, // 󱁻
 	{ ".python_history"					, IC_LANG_PYTHON			}, // 
 	{ ".rustfmt.toml"					, IC_LANG_RUST				}, // 
 	{ ".rvm"							, IC_LANG_RUBY				}, // 
 	{ ".rvmrc"							, IC_LANG_RUBY_ALT			}, // 
-	{ ".sh_history"						, IC_SHELL					}, // 󱆃
-	{ ".srcinfo"						, IC_ARCHBTW				}, // 
-	{ ".stowrc"							, IC_STOW					}, // 
-	{ ".tcshrc"							, IC_SHELL					}, // 󱆃
+	{ ".sh_history"						, IC_SHEBANG				}, // 󱆃
+	{ ".srcinfo"						, IC_OS_ARCH				}, // 
+	{ ".stowrc"							, IC_COW_ALT				}, // 
+	{ ".tcshrc"							, IC_SHEBANG				}, // 󱆃
 	{ ".viminfo"						, IC_VIM					}, // 
 	{ ".vimrc"							, IC_VIM					}, // 
 	{ ".vivaldi_reporting_data"			, IC_VIMEO					}, //   (looks similar enough to the vivaldi logo)
-	{ ".volumeicon.icns"				, IC_IMAGE					}, // 
+	{ ".volumeicon.icns"				, IC_FILE_IMAGE				}, // 
 	{ ".xauthority"						, IC_XORG					}, // 
 	{ ".xinitrc"						, IC_XORG					}, // 
 	{ ".xresources"						, IC_XORG					}, // 
@@ -386,12 +386,12 @@ const Icon FILENAME_ICONS[] = {
 	{ ".zshenv"							, IC_LANG_ZSH				}, // 
 	{ ".zshrc"							, IC_LANG_ZSH				}, // 
 
-	{ "__init__.py"						, IC_INIT_PY				}, // 
+	{ "__init__.py"						, IC_LANG_PYTHON_ALT		}, // 
 	{ "_gvimrc"							, IC_VIM					}, // 
 	{ "_vimrc"							, IC_VIM					}, // 
 
-	{ "a.out"							, IC_SHELL_CMD				}, // 󰆍
-	{ "authorized_keys"					, IC_SSH_LOGO				}, // 󰣀
+	{ "a.out"							, IC_TERM_UNIX				}, // 󰆍
+	{ "authorized_keys"					, IC_SSH					}, // 󰣀
 	{ "authors"							, IC_PEOPLE					}, // 
 	{ "authors.txt"						, IC_PEOPLE					}, // 
 	{ "bashrc"							, IC_LANG_BASH				}, // 
@@ -401,17 +401,17 @@ const Icon FILENAME_ICONS[] = {
 	{ "bspwmrc"							, IC_BSPWM					}, // 
 	{ "build.gradle.kts"				, IC_GRADLE					}, // 
 	{ "build.zig.zon"					, IC_LANG_ZIG				}, // 
-	{ "bun.lockb"						, IC_BUN					}, // 
-	{ "cantorrc"						, IC_KDE					}, // 
+	{ "bun.lockb"						, IC_LANG_JS_BUN			}, // 
+	{ "cantorrc"						, IC_OS_KDE					}, // 
 	{ "cargo.lock"						, IC_LANG_RUST				}, // 
 	{ "cargo.toml"						, IC_LANG_RUST				}, // 
-	{ "changelog"						, IC_NEWS					}, // 
-	{ "changelog.md"					, IC_NEWS					}, // 
-	{ "changes"							, IC_NEWS					}, // 
-	{ "changes.md"						, IC_NEWS					}, // 
+	{ "changelog"						, IC_NEWSPAPER				}, // 
+	{ "changelog.md"					, IC_NEWSPAPER				}, // 
+	{ "changes"							, IC_NEWSPAPER				}, // 
+	{ "changes.md"						, IC_NEWSPAPER				}, // 
 	{ "cmakelists.txt"					, IC_CMAKE					}, // 
-	{ "code_of_conduct"					, IC_CODE_OF_CONDUCT		}, // 
-	{ "code_of_conduct.md"				, IC_CODE_OF_CONDUCT		}, // 
+	{ "code_of_conduct"					, IC_HANDSHAKE_HEART		}, // 
+	{ "code_of_conduct.md"				, IC_HANDSHAKE_HEART		}, // 
 	{ "commit_editmsg"					, IC_GIT					}, // 󰊢
 	{ "compose.yaml"					, IC_DOCKER					}, // 
 	{ "compose.yml"						, IC_DOCKER					}, // 
@@ -428,9 +428,9 @@ const Icon FILENAME_ICONS[] = {
 	{ "copyright"						, IC_LICENSE				}, // 
 	{ "crontab"							, IC_FILE_CONFIG			}, // 󱁻
 	{ "crypttab"						, IC_FILE_CONFIG			}, // 󱁻
-	{ "csh.cshrc"						, IC_SHELL					}, // 󱆃
-	{ "csh.login"						, IC_SHELL					}, // 󱆃
-	{ "csh.logout"						, IC_SHELL					}, // 󱆃
+	{ "csh.cshrc"						, IC_SHEBANG				}, // 󱆃
+	{ "csh.login"						, IC_SHEBANG				}, // 󱆃
+	{ "csh.logout"						, IC_SHEBANG				}, // 󱆃
 	{ "description"						, IC_TEXT_BOX				}, // 󰈚
 	{ "dircolors"						, IC_PALETTE				}, // 󰏘
 	{ "docker-compose.yaml"				, IC_DOCKER					}, // 
@@ -439,19 +439,19 @@ const Icon FILENAME_ICONS[] = {
 	{ "dropbox"							, IC_DROPBOX				}, // 
 	{ "dune"							, IC_LANG_OCAML				}, // 
 	{ "dune-project"					, IC_WRENCH					}, // 
-	{ "earthfile"						, IC_EARTH					}, // 
+	{ "earthfile"						, IC_WEB_GLOBE				}, // 
 	{ "environment"						, IC_FILE_CONFIG			}, // 󱁻
 	{ "exclude"							, IC_FILE_MINUS				}, // 󱪛
 	{ "favicon.ico"						, IC_STAR					}, // 
 	{ "fennelrc"						, IC_LANG_FENNEL			}, // 
-	{ "flake.lock"						, IC_FLAKE					}, // 
+	{ "flake.lock"						, IC_OS_NIXOS				}, // 
 	{ "fonts.conf"						, IC_FONT					}, // 
 	{ "fp-info-cache"					, IC_KICAD					}, // 
 	{ "fp-lib-table"					, IC_KICAD					}, // 
 	{ "freecad.conf"					, IC_FREECAD				}, // 
 	{ "gemfile"							, IC_LANG_RUBY_ALT			}, // 
 	{ "gemfile.lock"					, IC_LANG_RUBY				}, // 
-	{ "gnumakefile"						, IC_MAKE					}, // 
+	{ "gnumakefile"						, IC_MAKEFILE				}, // 
 	{ "go.mod"							, IC_LANG_GO				}, // 
 	{ "go.sum"							, IC_LANG_GO				}, // 
 	{ "go.work"							, IC_LANG_GO				}, // 
@@ -460,15 +460,15 @@ const Icon FILENAME_ICONS[] = {
 	{ "gradlew"							, IC_GRADLE					}, // 
 	{ "gradlew.bat"						, IC_GRADLE					}, // 
 	{ "group"							, IC_LOCK					}, // 
-	{ "gruntfile.coffee"				, IC_GRUNT					}, // 
-	{ "gruntfile.js"					, IC_GRUNT					}, // 
-	{ "gruntfile.ls"					, IC_GRUNT					}, // 
+	{ "gruntfile.coffee"				, IC_LANG_JS_GRUNT			}, // 
+	{ "gruntfile.js"					, IC_LANG_JS_GRUNT			}, // 
+	{ "gruntfile.ls"					, IC_LANG_JS_GRUNT			}, // 
 	{ "gshadow"							, IC_LOCK					}, // 
-	{ "gtkrc"							, IC_GRUNT					}, // 
-	{ "gulpfile.coffee"					, IC_GULP					}, // 
-	{ "gulpfile.js"						, IC_GULP					}, // 
-	{ "gulpfile.ls"						, IC_GULP					}, // 
-	{ "hdd"								, IC_VOLUME					}, // 󰥠
+	{ "gtkrc"							, IC_GTK					}, // 
+	{ "gulpfile.coffee"					, IC_LANG_JS_GULP			}, // 
+	{ "gulpfile.js"						, IC_LANG_JS_GULP			}, // 
+	{ "gulpfile.ls"						, IC_LANG_JS_GULP			}, // 
+	{ "hdd"								, IC_DISC_PLAYER			}, // 󰥠
 	{ "head"							, IC_GIT_HEAD				}, //   (actually `HEAD`)
 	{ "heroku.yml"						, IC_HEROKU					}, // 
 	{ "hostname"						, IC_FILE_CONFIG			}, // 󱁻
@@ -478,28 +478,27 @@ const Icon FILENAME_ICONS[] = {
 	{ "hyprpaper.conf"					, IC_HYPRLAND				}, // 
 	{ "i3blocks.conf"					, IC_I3						}, // 
 	{ "i3status.conf"					, IC_I3						}, // 
-	{ "icon\r"							, IC_MACOS_ICON_R			}, // 
-	{ "id_dsa"							, IC_PRIVATE_KEY			}, // 󰌆
-	{ "id_ecdsa"						, IC_PRIVATE_KEY			}, // 󰌆
-	{ "id_ecdsa_sk"						, IC_PRIVATE_KEY			}, // 󰌆
-	{ "id_ed25519"						, IC_PRIVATE_KEY			}, // 󰌆
-	{ "id_ed25519_sk"					, IC_PRIVATE_KEY			}, // 󰌆
-	{ "id_rsa"							, IC_PRIVATE_KEY			}, // 󰌆
+	{ "icon\r"							, IC_SQUARE_OUTLINE			}, // 
+	{ "id_dsa"							, IC_KEY					}, // 󰌆
+	{ "id_ecdsa"						, IC_KEY					}, // 󰌆
+	{ "id_ecdsa_sk"						, IC_KEY					}, // 󰌆
+	{ "id_ed25519"						, IC_KEY					}, // 󰌆
+	{ "id_ed25519_sk"					, IC_KEY					}, // 󰌆
+	{ "id_rsa"							, IC_KEY					}, // 󰌆
 	{ "index"							, IC_FILE_PLUS				}, // 󱪝
-	{ "index.theme"						, IC_PAINTBRUSH				}, // 
+	{ "index.theme"						, IC_PAINT_ROLLER			}, // 
 	{ "inputrc"							, IC_FILE_CONFIG			}, // 󱁻
-	{ "jenkinsfile"						, IC_JENKINSFILE			}, // 
+	{ "jenkinsfile"						, IC_JENKINS				}, // 
 	{ "jsconfig.json"					, IC_LANG_JSCPT				}, // 
 	{ "justfile"						, IC_WRENCH					}, // 
-	{ "justfile"						, IC_WRENCH					}, // 
-	{ "kalgebrarc"						, IC_KDE					}, // 
-	{ "kdeglobals"						, IC_KDE					}, // 
+	{ "kalgebrarc"						, IC_OS_KDE					}, // 
+	{ "kdeglobals"						, IC_OS_KDE					}, // 
 	{ "kdenlive-layoutsrc"				, IC_KDENLIVE				}, // 
 	{ "kdenliverc"						, IC_KDENLIVE				}, // 
-	{ "known_hosts"						, IC_SSH_LOGO				}, // 󰣀
+	{ "known_hosts"						, IC_SSH					}, // 󰣀
 	{ "kritadisplayrc"					, IC_KRITA					}, // 
 	{ "kritarc"							, IC_KRITA					}, // 
-	{ "lesshst"							, IC_LESS					}, // 
+	{ "lesshst"							, IC_PROJECTOR				}, // 
 	{ "licence"							, IC_LICENSE				}, // 
 	{ "licence.md"						, IC_LICENSE				}, // 
 	{ "licence.txt"						, IC_LICENSE				}, // 
@@ -511,34 +510,31 @@ const Icon FILENAME_ICONS[] = {
 	{ "localized"						, IC_APPLE					}, // 
 	{ "localtime"						, IC_CLOCK					}, // 
 	{ "lock"							, IC_LOCK					}, // 
-	{ "lock"							, IC_LOCK					}, // 
-	{ "log"								, IC_LOG					}, // 
-	{ "log"								, IC_LOG					}, // 
+	{ "log"								, IC_STACK_EXCHANGE			}, // 
 	{ "lxde-rc.xml"						, IC_LXDE					}, // 
 	{ "lxqt.conf"						, IC_LXQT					}, // 
 	{ "main"							, IC_BULLSEYE_ARROW			}, // 󰣉
-	{ "makefile"						, IC_MAKE					}, // 
-	{ "makefile"						, IC_MAKE					}, // 
-	{ "makefile.ac"						, IC_MAKE					}, // 
-	{ "makefile.am"						, IC_MAKE					}, // 
-	{ "makefile.in"						, IC_MAKE					}, // 
+	{ "makefile"						, IC_MAKEFILE				}, // 
+	{ "makefile.ac"						, IC_MAKEFILE				}, // 
+	{ "makefile.am"						, IC_MAKEFILE				}, // 
+	{ "makefile.in"						, IC_MAKEFILE				}, // 
 	{ "manifest"						, IC_LANG_PYTHON			}, // 
 	{ "manifest.in"						, IC_LANG_PYTHON			}, // 
 	{ "mix.lock"						, IC_LANG_ELIXIR			}, // 
 	{ "mpv.conf"						, IC_MPV					}, // 
-	{ "news"							, IC_NEWS					}, // 
-	{ "news.md"							, IC_NEWS					}, // 
+	{ "news"							, IC_NEWSPAPER				}, // 
+	{ "news.md"							, IC_NEWSPAPER				}, // 
 	{ "npm-shrinkwrap.json"				, IC_NPM					}, // 
 	{ "npmrc"							, IC_NPM					}, // 
 	{ "package-lock.json"				, IC_NPM					}, // 
 	{ "package.json"					, IC_NPM					}, // 
 	{ "passwd"							, IC_LOCK					}, // 
 	{ "php.ini"							, IC_LANG_PHP				}, // 
-	{ "pkgbuild"						, IC_ARCHBTW				}, // 
+	{ "pkgbuild"						, IC_OS_ARCH				}, // 
 	{ "platformio.ini"					, IC_PLATFORMIO				}, // 
-	{ "pom.xml"							, IC_POM					}, // 
+	{ "pom.xml"							, IC_MAVEN					}, // 
 	{ "procfile"						, IC_HEROKU					}, // 
-	{ "profile"							, IC_SHELL					}, // 󱆃
+	{ "profile"							, IC_SHEBANG				}, // 󱆃
 	{ "prusaslicer.ini"					, IC_PRUSASLICER			}, // 
 	{ "prusaslicergcodeviewer.ini"		, IC_PRUSASLICER			}, // 
 	{ "pyproject.toml"					, IC_LANG_PYTHON			}, // 
@@ -547,19 +543,19 @@ const Icon FILENAME_ICONS[] = {
 	{ "qt6ct.conf"						, IC_QT						}, // 
 	{ "qtproject.conf"					, IC_QT						}, // 
 	{ "rakefile"						, IC_LANG_RUBY				}, // 
-	{ "readme"							, IC_README					}, // 󰂺
-	{ "readme.md"						, IC_README					}, // 󰂺
+	{ "readme"							, IC_BOOK					}, // 󰂺
+	{ "readme.md"						, IC_BOOK					}, // 󰂺
 	{ "release.toml"					, IC_LANG_RUST				}, // 
-	{ "renovate.json"					, IC_RENOVATE				}, // 󰉼
+	{ "renovate.json"					, IC_PAINT_ROLLER			}, // 
 	{ "requirements.txt"				, IC_LANG_PYTHON			}, // 
 	{ "robots.txt"						, IC_ROBOT					}, // 󰚩
 	{ "rubydoc"							, IC_LANG_RBRAILS			}, // 
 	{ "rvmrc"							, IC_LANG_RUBY_ALT			}, // 
-	{ "save"							, IC_SAVE					}, // 󰉉
-	{ "security"						, IC_SECURITY				}, // 󰒃
-	{ "security.md"						, IC_SECURITY				}, // 󰒃
+	{ "save"							, IC_FLOPPY_DISC			}, // 󰉉
+	{ "security"						, IC_SHIELD_CHEQUERED		}, // 󰒃
+	{ "security.md"						, IC_SHIELD_CHEQUERED		}, // 󰒃
 	{ "settings.gradle.kts"				, IC_GRADLE					}, // 
-	{ "settings.json"					, IC_JSON_ALT				}, // 󰘦
+	{ "settings.json"					, IC_LANG_JSON_ALT			}, // 󰘦
 	{ "shadow"							, IC_LOCK					}, // 
 	{ "shells"							, IC_FILE_CONFIG			}, // 󱁻
 	{ "sudoers"							, IC_LOCK					}, // 
@@ -568,14 +564,14 @@ const Icon FILENAME_ICONS[] = {
 	{ "timezone"						, IC_CLOCK					}, // 
 	{ "tmux.conf"						, IC_TMUX					}, // 
 	{ "tmux.conf.local"					, IC_TMUX					}, // 
-	{ "todo"							, IC_TODO					}, // 
-	{ "todo.md"							, IC_TODO					}, // 
+	{ "todo"							, IC_LIST_CHECKED			}, // 
+	{ "todo.md"							, IC_LIST_CHECKED			}, // 
 	{ "translators"						, IC_TRANSLATION			}, // 󰗊
 	{ "tsconfig.json"					, IC_LANG_TSCPT				}, // 
-	{ "vagrantfile"						, IC_VAGRANT				}, // ⍱
+	{ "vagrantfile"						, IC_VAGRANT				}, // 
 	{ "vlcrc"							, IC_VLC					}, // 󰕼
-	{ "webpack.config.js"				, IC_WEBPACK				}, // 󰜫
-	{ "weston.ini"						, IC_WESTON					}, // 
+	{ "webpack.config.js"				, IC_LANG_JS_WEBPACK		}, // 󰜫
+	{ "weston.ini"						, IC_OS_WAYLAND				}, // 
 	{ "xmobarrc"						, IC_XORG					}, // 
 	{ "xmobarrc.hs"						, IC_XORG					}, // 
 	{ "xmonad.hs"						, IC_XORG					}, // 
@@ -611,13 +607,14 @@ const Icon DIR_EXT_ICONS[] = {
 	{  "9+"								, IC_9P						}, // 󰿮
 	{ "10"								, IC_10						}, // 󰿩
 
-	{ "bak"								, IC_BACKUP_DIR				}, // 󰴋
-	{ "app"								, IC_APP					}, // 
-
-	{ "old"								, IC_TEMP					}, // 󰪺
-	{ "save"							, IC_SAVE					}, // 󰉉
-	{ "nosync"							, IC_CLOUD_OFF				}, // 󰅤
+	{ "app"								, IC_APPLE_APP				}, // 
+	{ "bak"								, IC_DIR_BACKUP				}, // 󰴋
 	{ "localsnapshots"					, IC_TIMELINE_CLOCK			}, // 󱇻
+	{ "nosync"							, IC_APPLE_NO_ICLOUD		}, // 󰅤
+	{ "old"								, IC_DIR_TEMP				}, // 󰪺
+	{ "save"							, IC_FLOPPY_DISC			}, // 󰉉
+	{ "temp"							, IC_DIR_TEMP				}, // 󰪺
+	{ "tmp"								, IC_DIR_TEMP				}, // 󰪺
 
 	END_OF_ICONS
 };
@@ -641,269 +638,164 @@ const Icon FILE_EXT_ICONS[] = {
 	{  "9+"								, IC_9P						}, // 󰿮
 	{ "10"								, IC_10						}, // 󰿩
 
-	{ "123dx"							, IC_CAD					}, // 󰻫
-	{ "3dm"								, IC_CAD					}, // 󰻫
+	{ "123dx"							, IC_FILE_CAD				}, // 󰻫
+	{ "3dm"								, IC_FILE_CAD				}, // 󰻫
 	{ "3g2"								, IC_VIDEOS					}, // 
 	{ "3gp"								, IC_VIDEOS					}, // 
 	{ "3gp2"							, IC_VIDEOS					}, // 
 	{ "3gpp"							, IC_VIDEOS					}, // 
 	{ "3gpp2"							, IC_VIDEOS					}, // 
-	{ "3mf"								, IC_FILE_3D				}, // 󰆧
-	{ "7z"								, IC_COMPRESSED				}, // 
-
-	{ "applescript"						, IC_LANG_ASCPT				}, // 󰯂
-	{ "asm"								, IC_LANG_ASSEMBLY			}, // 
-	{ "bash"							, IC_LANG_BASH				}, // 
-	{ "bash_history"					, IC_LANG_BASH				}, // 
-	{ "bib"								, IC_LANG_TEX				}, // 
-	{ "bst"								, IC_LANG_TEX				}, // 
-	{ "c"								, IC_LANG_C					}, // 
-	{ "c++"								, IC_LANG_CPP				}, // 
-	{ "cc"								, IC_LANG_CPP				}, // 
-	{ "cjs"								, IC_LANG_JSCPT				}, // 
-	{ "class"							, IC_LANG_JAVA				}, // 
-	{ "cls"								, IC_LANG_TEX				}, // 
-	{ "cp"								, IC_LANG_CPP				}, // 
-	{ "cpp"								, IC_LANG_CPP				}, // 
-	{ "cs"								, IC_LANG_CSHARP			}, // 󰌛
-	{ "csproj"							, IC_LANG_CSHARP			}, // 󰌛
-	{ "csx"								, IC_LANG_CSHARP			}, // 󰌛
-	{ "cts"								, IC_LANG_TSCPT				}, // 
-	{ "cxx"								, IC_LANG_CPP				}, // 
-	{ "d"								, IC_LANG_D					}, // 
-	{ "di"								, IC_LANG_D					}, // 
-	{ "eex"								, IC_LANG_ELIXIR			}, // 
-	{ "erb"								, IC_LANG_RBRAILS			}, // 
-	{ "ex"								, IC_LANG_ELIXIR			}, // 
-	{ "exs"								, IC_LANG_ELIXIR			}, // 
-	{ "f"								, IC_LANG_FORTRAN			}, // 󱈚
-	{ "f#"								, IC_LANG_FSHARP			}, // 
-	{ "f90"								, IC_LANG_FORTRAN			}, // 󱈚
-	{ "fnl"								, IC_LANG_FENNEL			}, // 
-	{ "for"								, IC_LANG_FORTRAN			}, // 󱈚
-	{ "fs"								, IC_LANG_FSHARP			}, // 
-	{ "fsi"								, IC_LANG_FSHARP			}, // 
-	{ "fsproj"							, IC_LANG_FSHARP			}, // 
-	{ "fsscript"						, IC_LANG_FSHARP			}, // 
-	{ "fsx"								, IC_LANG_FSHARP			}, // 
-	{ "gem"								, IC_LANG_RUBY				}, // 
-	{ "gemfile"							, IC_LANG_RUBY				}, // 
-	{ "gemspec"							, IC_LANG_RUBY				}, // 
-	{ "gleam"							, IC_LANG_GLEAM				}, // 󰦥
-	{ "go"								, IC_LANG_GO				}, // 
-	{ "groovy"							, IC_LANG_GROOVY			}, // 
-	{ "guardfile"						, IC_LANG_RUBY				}, // 
-	{ "gvy"								, IC_LANG_GROOVY			}, // 
-	{ "h"								, IC_LANG_C_HEADER			}, // 
-	{ "h++"								, IC_LANG_CPP				}, // 
-	{ "hc"								, IC_LANG_HOLYC				}, // 󰂢
-	{ "hh"								, IC_LANG_CPP				}, // 
-	{ "hpp"								, IC_LANG_CPP				}, // 
-	{ "hs"								, IC_LANG_HASKELL			}, // 
-	{ "hxx"								, IC_LANG_CPP				}, // 
-	{ "inl"								, IC_LANG_C					}, // 
-	{ "ino"								, IC_LANG_ARDUINO			}, // 
-	{ "jad"								, IC_LANG_JAVA				}, // 
-	{ "jar"								, IC_LANG_JAVA				}, // 
-	{ "java"							, IC_LANG_JAVA				}, // 
-	{ "js"								, IC_LANG_JSCPT				}, // 
-	{ "kt"								, IC_LANG_KOTLIN			}, // 
-	{ "kts"								, IC_LANG_KOTLIN			}, // 
-	{ "latex"							, IC_LANG_TEX				}, // 
-	{ "leex"							, IC_LANG_ELIXIR			}, // 
-	{ "lhs"								, IC_LANG_HASKELL			}, // 
-	{ "ltx"								, IC_LANG_TEX				}, // 
-	{ "lua"								, IC_LANG_LUA				}, // 
-	{ "luac"							, IC_LANG_LUA				}, // 
-	{ "luau"							, IC_LANG_LUA				}, // 
-	{ "m"								, IC_LANG_C					}, // 
-	{ "mjs"								, IC_LANG_JSCPT				}, // 
-	{ "ml"								, IC_LANG_OCAML				}, // 
-	{ "mli"								, IC_LANG_OCAML				}, // 
-	{ "mll"								, IC_LANG_OCAML				}, // 
-	{ "mly"								, IC_LANG_OCAML				}, // 
-	{ "mm"								, IC_LANG_CPP				}, // 
-	{ "mts"								, IC_LANG_TSCPT				}, // 
-	{ "nim"								, IC_LANG_NIM				}, // 
-	{ "nimble"							, IC_LANG_NIM				}, // 
-	{ "nims"							, IC_LANG_NIM				}, // 
-	{ "phar"							, IC_LANG_PHP				}, // 
-	{ "php"								, IC_LANG_PHP				}, // 
-	{ "pl"								, IC_LANG_PERL				}, // 
-	{ "plx"								, IC_LANG_PERL				}, // 
-	{ "pm"								, IC_LANG_PERL				}, // 
-	{ "pod"								, IC_LANG_PERL				}, // 
-	{ "procfile"						, IC_LANG_RUBY				}, // 
-	{ "pxd"								, IC_LANG_PYTHON			}, // 
-	{ "py"								, IC_LANG_PYTHON			}, // 
-	{ "pyc"								, IC_LANG_PYTHON			}, // 
-	{ "pyd"								, IC_LANG_PYTHON			}, // 
-	{ "pyi"								, IC_LANG_PYTHON			}, // 
-	{ "pyo"								, IC_LANG_PYTHON			}, // 
-	{ "python_history"					, IC_LANG_PYTHON			}, // 
-	{ "pyw"								, IC_LANG_PYTHON			}, // 
-	{ "pyx"								, IC_LANG_PYTHON			}, // 
-	{ "r"								, IC_LANG_R					}, // 
-	{ "rake"							, IC_LANG_RUBY_ALT			}, // 
-	{ "rakefile"						, IC_LANG_RUBY_ALT			}, // 
-	{ "rb"								, IC_LANG_RUBY				}, // 
-	{ "rdata"							, IC_LANG_R					}, // 
-	{ "rds"								, IC_LANG_R					}, // 
-	{ "rkt"								, IC_LANG_SCHEME			}, // 
-	{ "rlib"							, IC_LANG_RUST				}, // 
-	{ "rmeta"							, IC_LANG_RUST				}, // 
-	{ "rs"								, IC_LANG_RUST				}, // 
-	{ "rspec"							, IC_LANG_RUBY				}, // 
-	{ "rspec_parallel"					, IC_LANG_RUBY				}, // 
-	{ "rspec_status"					, IC_LANG_RUBY				}, // 
-	{ "ru"								, IC_LANG_RUBY				}, // 
-	{ "rubydoc"							, IC_LANG_RBRAILS			}, // 
-	{ "s"								, IC_LANG_ASSEMBLY			}, // 
-	{ "sass"							, IC_LANG_SASS				}, // 
-	{ "scm"								, IC_LANG_SCHEME			}, // 
-	{ "scpt"							, IC_LANG_ASCPT				}, // 󰯂
-	{ "scptd"							, IC_LANG_ASCPT				}, // 󰯂
-	{ "scss"							, IC_LANG_SASS				}, // 
-	{ "sld"								, IC_LANG_SCHEME			}, // 
-	{ "slim"							, IC_LANG_RBRAILS			}, // 
-	{ "ss"								, IC_LANG_SCHEME			}, // 
-	{ "sty"								, IC_LANG_TEX				}, // 
-	{ "styl"							, IC_LANG_STYLUS			}, // 
-	{ "stylus"							, IC_LANG_STYLUS			}, // 
-	{ "sv"								, IC_LANG_HDL				}, // 󰍛
-	{ "svh"								, IC_LANG_HDL				}, // 󰍛
-	{ "t"								, IC_LANG_PERL				}, // 
-	{ "tex"								, IC_LANG_TEX				}, // 
-	{ "ts"								, IC_LANG_TSCPT				}, // 
-	{ "v"								, IC_LANG_V					}, // 
-	{ "vhdl"							, IC_LANG_HDL				}, // 󰍛
-	{ "war"								, IC_LANG_JAVA				}, // 
-	{ "whl"								, IC_LANG_PYTHON			}, // 
-	{ "zig"								, IC_LANG_ZIG				}, // 
-	{ "zsh-theme"						, IC_LANG_ZSH				}, // 
-	{ "zsh"								, IC_LANG_ZSH				}, // 
-	{ "zsh_history"						, IC_LANG_ZSH				}, // 
+	{ "3mf"								, IC_3D_PRINTER				}, // 󰆧
+	{ "7z"								, IC_FILE_COMPRESSED		}, // 
 
 	{ "a"								, IC_OS_LINUX				}, // 
-	{ "aac"								, IC_AUDIO					}, // 
-	{ "acf"								, IC_ACF					}, // 
+	{ "aac"								, IC_MUSIC_QUAVERS			}, // 
+	{ "acf"								, IC_STEAM					}, // 
 	{ "age"								, IC_SHIELD_LOCK			}, // 󰦝
 	{ "agent"							, IC_AGENT					}, // 
-	{ "ai"								, IC_AI						}, // 
-	{ "aif"								, IC_AUDIO					}, // 
-	{ "aifc"							, IC_AUDIO					}, // 
-	{ "aiff"							, IC_AUDIO					}, // 
-	{ "alac"							, IC_AUDIO					}, // 
+	{ "ai"								, IC_ILLUSTRATOR			}, // 
+	{ "aif"								, IC_MUSIC_QUAVERS			}, // 
+	{ "aifc"							, IC_MUSIC_QUAVERS			}, // 
+	{ "aiff"							, IC_MUSIC_QUAVERS			}, // 
+	{ "alac"							, IC_MUSIC_QUAVERS			}, // 
 	{ "android"							, IC_OS_ANDROID				}, // 
-	{ "ape"								, IC_AUDIO					}, // 
+	{ "ape"								, IC_MUSIC_QUAVERS			}, // 
 	{ "apk"								, IC_OS_ANDROID				}, // 
-	{ "app"								, IC_BINARY					}, // 
+	{ "app"								, IC_FILE_BINARY			}, // 
 	{ "apple"							, IC_APPLE					}, // 
-	{ "ar"								, IC_COMPRESSED				}, // 
-	{ "arj"								, IC_COMPRESSED				}, // 
-	{ "arw"								, IC_IMAGE					}, // 
+	{ "applescript"						, IC_LANG_ASCPT				}, // 󰯂
+	{ "ar"								, IC_FILE_COMPRESSED		}, // 
+	{ "arj"								, IC_FILE_COMPRESSED		}, // 
+	{ "arw"								, IC_FILE_IMAGE				}, // 
 	{ "asc"								, IC_SHIELD_LOCK			}, // 󰦝
-	{ "asp"								, IC_ASP					}, // 
+	{ "asm"								, IC_LANG_ASSEMBLY			}, // 
+	{ "asp"								, IC_LANG_ASP				}, // 
 	{ "ass"								, IC_SUBTITLE				}, // 󰨖
-	{ "aup"								, IC_AUDIO_FILE				}, // 󰈣
-	{ "aup3"							, IC_AUDIO_FILE				}, // 󰈣
+	{ "aup"								, IC_FILE_MUSIC				}, // 󰈣
+	{ "aup3"							, IC_FILE_MUSIC				}, // 󰈣
 	{ "avi"								, IC_VIDEOS					}, // 
-	{ "avif"							, IC_IMAGE					}, // 
-	{ "avro"							, IC_JSON					}, // 
-	{ "awk"								, IC_SHELL_CMD				}, // 󰆍
-	{ "bak"								, IC_BACKUP_FILE			}, // 󰤘
-	{ "bat"								, IC_OS_WINDOWS_CMD			}, // 
-	{ "bats"							, IC_SHELL_CMD				}, // 󰆍
+	{ "avif"							, IC_FILE_IMAGE				}, // 
+	{ "avro"							, IC_LANG_JSON				}, // 
+	{ "awk"								, IC_TERM_UNIX				}, // 󰆍
+	{ "bak"								, IC_FILE_BACKUP			}, // 󰤘
+	{ "bash"							, IC_LANG_BASH				}, // 
+	{ "bash_history"					, IC_LANG_BASH				}, // 
+	{ "bat"								, IC_TERM_WINDOWS			}, // 
+	{ "bats"							, IC_TERM_UNIX				}, // 󰆍
 	{ "bdf"								, IC_FONT					}, // 
-	{ "bin"								, IC_BINARY					}, // 
-	{ "bkp"								, IC_BACKUP_FILE			}, // 󰁯
-	{ "blend"							, IC_BLEND					}, // 󰂫
-	{ "bmp"								, IC_IMAGE					}, // 
-	{ "br"								, IC_COMPRESSED				}, // 
-	{ "brd"								, IC_EDA_PCB				}, // 
-	{ "brep"							, IC_CAD					}, // 󰻫
+	{ "bib"								, IC_LANG_TEX				}, // 
+	{ "bin"								, IC_FILE_BINARY			}, // 
+	{ "bkp"								, IC_FILE_BACKUP			}, // 󰁯
+	{ "blend"							, IC_BLENDER				}, // 󰂫
+	{ "bmp"								, IC_FILE_IMAGE				}, // 
+	{ "br"								, IC_FILE_COMPRESSED		}, // 
+	{ "brd"								, IC_CIRCUIT_BOARD			}, // 
+	{ "brep"							, IC_FILE_CAD				}, // 󰻫
+	{ "bst"								, IC_LANG_TEX				}, // 
 	{ "bundle"							, IC_APPLE					}, // 
-	{ "bz"								, IC_COMPRESSED				}, // 
-	{ "bz2"								, IC_COMPRESSED				}, // 
-	{ "bz3"								, IC_COMPRESSED				}, // 
+	{ "bz"								, IC_FILE_COMPRESSED		}, // 
+	{ "bz2"								, IC_FILE_COMPRESSED		}, // 
+	{ "bz3"								, IC_FILE_COMPRESSED		}, // 
+	{ "c"								, IC_LANG_C					}, // 
+	{ "c++"								, IC_LANG_CPP				}, // 
 	{ "cab"								, IC_OS_WINDOWS				}, // 
 	{ "cache"							, IC_CACHE					}, // 
 	{ "cast"							, IC_VIDEOS					}, // 
-	{ "catpart"							, IC_CAD					}, // 󰻫
-	{ "catproduct"						, IC_CAD					}, // 󰻫
-	{ "cbr"								, IC_IMAGE					}, // 
-	{ "cbz"								, IC_IMAGE					}, // 
-	{ "cert"							, IC_GIST_SECRET			}, // 
+	{ "catpart"							, IC_FILE_CAD				}, // 󰻫
+	{ "catproduct"						, IC_FILE_CAD				}, // 󰻫
+	{ "cbr"								, IC_FILE_IMAGE				}, // 
+	{ "cbz"								, IC_FILE_IMAGE				}, // 
+	{ "cc"								, IC_LANG_CPP				}, // 
+	{ "cert"							, IC_FILE_LOCK				}, // 
 	{ "cfg"								, IC_FILE_CONFIG			}, // 󱁻
-	{ "clj"								, IC_CLOJURE_1				}, // 
-	{ "cljc"							, IC_CLOJURE_1				}, // 
-	{ "cljs"							, IC_CLOJURE_2				}, // 
+	{ "cjs"								, IC_LANG_JSCPT				}, // 
+	{ "class"							, IC_LANG_JAVA				}, // 
+	{ "clj"								, IC_LANG_CLOJURE			}, // 
+	{ "cljc"							, IC_LANG_CLOJURE			}, // 
+	{ "cljs"							, IC_LANG_CLOJURE_ALT		}, // 
+	{ "cls"								, IC_LANG_TEX				}, // 
 	{ "cmake"							, IC_CMAKE					}, // 
 	{ "cmd"								, IC_OS_WINDOWS				}, // 
 	{ "coffee"							, IC_COFFEE					}, // 
-	{ "com"								, IC_COM					}, // 
+	{ "com"								, IC_OS_MSDOS				}, // 
 	{ "conda"							, IC_CONDA					}, // 
 	{ "conf"							, IC_FILE_CONFIG			}, // 󱁻
 	{ "config"							, IC_FILE_CONFIG			}, // 󱁻
 	{ "cow"								, IC_COW					}, // 󰆚
-	{ "cpio"							, IC_COMPRESSED				}, // 
-	{ "cr"								, IC_CR						}, // 
-	{ "cr2"								, IC_IMAGE					}, // 
+	{ "cp"								, IC_LANG_CPP				}, // 
+	{ "cpio"							, IC_FILE_COMPRESSED		}, // 
+	{ "cpp"								, IC_LANG_CPP				}, // 
+	{ "cr"								, IC_LANG_CRYSTAL			}, // 
+	{ "cr2"								, IC_FILE_IMAGE				}, // 
 	{ "crdownload"						, IC_DOWNLOAD				}, // 󰇚
-	{ "crt"								, IC_GIST_SECRET			}, // 
-	{ "csh"								, IC_SHELL_CMD				}, // 󰆍
-	{ "cshtml"							, IC_RAZOR					}, // 
-	{ "css"								, IC_CSS3					}, // 
-	{ "csv"								, IC_CSV					}, // 
-	{ "cu"								, IC_CU						}, // 
+	{ "crt"								, IC_FILE_LOCK				}, // 
+	{ "cs"								, IC_LANG_CSHARP			}, // 󰌛
+	{ "csh"								, IC_TERM_UNIX				}, // 󰆍
+	{ "cshtml"							, IC_AT_SIGN				}, // 
+	{ "csproj"							, IC_LANG_CSHARP			}, // 󰌛
+	{ "css"								, IC_LANG_CSS3				}, // 
+	{ "csv"								, IC_FILE_CSV				}, // 
+	{ "csx"								, IC_LANG_CSHARP			}, // 󰌛
+	{ "cts"								, IC_LANG_TSCPT				}, // 
+	{ "cu"								, IC_CUDA					}, // 
 	{ "cue"								, IC_PLAYLIST				}, // 󰲹
-	{ "dart"							, IC_DART					}, // 
-	{ "dat"								, IC_DATA					}, // 󱔼
+	{ "cxx"								, IC_LANG_CPP				}, // 
+	{ "d"								, IC_LANG_D					}, // 
+	{ "dart"							, IC_LANG_DART				}, // 
+	{ "dat"								, IC_DATA_MATRIX			}, // 󱔼
 	{ "db"								, IC_DATABASE				}, // 
 	{ "db3"								, IC_SQLITE					}, // 
 	{ "dconf"							, IC_DATABASE				}, // 
-	{ "deb"								, IC_DEB					}, // 
-	{ "desktop"							, IC_DESKTOP_EXT			}, // 
-	{ "dic"								, IC_BOOK					}, // 
-	{ "diff"							, IC_DIFF					}, // 
-	{ "djv"								, IC_DOCUMENT				}, // 
-	{ "djvu"							, IC_DOCUMENT				}, // 
-	{ "dll"								, IC_LIBRARY				}, // 
-	{ "dmg"								, IC_DISK_IMAGE				}, // 
-	{ "doc"								, IC_DOCUMENT				}, // 
+	{ "deb"								, IC_OS_DEBIAN				}, // 
+	{ "desktop"							, IC_MONITOR_SMALL			}, // 󱡶
+	{ "di"								, IC_LANG_D					}, // 
+	{ "dic"								, IC_BOOK_OPEN				}, // 
+	{ "diff"							, IC_PLUS_MINUS				}, // 
+	{ "djv"								, IC_FILE_MS_WORD			}, // 
+	{ "djvu"							, IC_FILE_MS_WORD			}, // 
+	{ "dll"								, IC_BANK					}, // 
+	{ "dmg"								, IC_DISC					}, // 
+	{ "doc"								, IC_FILE_MS_WORD			}, // 
 	{ "dockerfile"						, IC_DOCKER					}, // 
 	{ "dockerignore"					, IC_DOCKER					}, // 
-	{ "docm"							, IC_DOCUMENT				}, // 
-	{ "docx"							, IC_DOCUMENT				}, // 
+	{ "docm"							, IC_FILE_MS_WORD			}, // 
+	{ "docx"							, IC_FILE_MS_WORD			}, // 
 	{ "dot"								, IC_GRAPH					}, // 󱁉
 	{ "download"						, IC_DOWNLOAD				}, // 󰇚
 	{ "drawio"							, IC_DRAWIO					}, // 
-	{ "dtb"								, IC_DEV_TREE_BLOB			}, // 󰚗
+	{ "dtb"								, IC_DEVELOPER_BOARD		}, // 󰚗
 	{ "dump"							, IC_DATABASE				}, // 
-	{ "dvi"								, IC_IMAGE					}, // 
-	{ "dwg"								, IC_CAD					}, // 󰻫
-	{ "dxf"								, IC_CAD					}, // 󰻫
+	{ "dvi"								, IC_FILE_IMAGE				}, // 
+	{ "dwg"								, IC_FILE_CAD				}, // 󰻫
+	{ "dxf"								, IC_FILE_CAD				}, // 󰻫
 	{ "dylib"							, IC_APPLE					}, // 
-	{ "ebook"							, IC_BOOK					}, // 
+	{ "ebook"							, IC_BOOK_OPEN				}, // 
 	{ "ebuild"							, IC_EBUILD					}, // 
-	{ "editorconfig"					, IC_EDITORCONFIG			}, // 
-	{ "edn"								, IC_CLOJURE_2				}, // 
-	{ "ejs"								, IC_EJS					}, // 
+	{ "editorconfig"					, IC_LANG_EDITORCONFIG		}, // 
+	{ "edn"								, IC_LANG_CLOJURE_ALT		}, // 
+	{ "eex"								, IC_LANG_ELIXIR			}, // 
+	{ "ejs"								, IC_LANG_JS_EJS			}, // 
 	{ "el"								, IC_EMACS					}, // 
 	{ "elc"								, IC_EMACS					}, // 
-	{ "elf"								, IC_BINARY					}, // 
-	{ "elm"								, IC_ELM					}, // 
-	{ "eml"								, IC_EML					}, // 
-	{ "env"								, IC_ENV					}, // 
+	{ "elf"								, IC_FILE_BINARY			}, // 
+	{ "elm"								, IC_LANG_ELM				}, // 
+	{ "eml"								, IC_EMAIL					}, // 
+	{ "env"								, IC_SLIDERS				}, // 
 	{ "eot"								, IC_FONT					}, // 
-	{ "eps"								, IC_VECTOR					}, // 󰜡
-	{ "epub"							, IC_BOOK					}, // 
-	{ "erl"								, IC_ERLANG					}, // 
+	{ "eps"								, IC_LANG_SVG				}, // 󰜡
+	{ "epub"							, IC_BOOK_OPEN				}, // 
+	{ "erb"								, IC_LANG_RBRAILS			}, // 
+	{ "erl"								, IC_LANG_ERLANG			}, // 
+	{ "ex"								, IC_LANG_ELIXIR			}, // 
 	{ "exc"								, IC_EXTRACT				}, // 󰆸
-	{ "exe"								, IC_OS_WINDOWS_CMD			}, // 
-	{ "f3d"								, IC_CAD					}, // 󰻫
-	{ "f3z"								, IC_CAD					}, // 󰻫
-	{ "fbx"								, IC_FILE_3D				}, // 󰆧
+	{ "exe"								, IC_TERM_WINDOWS			}, // 
+	{ "exs"								, IC_LANG_ELIXIR			}, // 
+	{ "f"								, IC_LANG_FORTRAN			}, // 󱈚
+	{ "f#"								, IC_LANG_FSHARP			}, // 
+	{ "f3d"								, IC_FILE_CAD				}, // 󰻫
+	{ "f3z"								, IC_FILE_CAD				}, // 󰻫
+	{ "f90"								, IC_LANG_FORTRAN			}, // 󱈚
+	{ "fbx"								, IC_3D_PRINTER				}, // 󰆧
 	{ "fcbak"							, IC_FREECAD				}, // 
 	{ "fcmacro"							, IC_FREECAD				}, // 
 	{ "fcmat"							, IC_FREECAD				}, // 
@@ -914,34 +806,46 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "fctb"							, IC_FREECAD				}, // 
 	{ "fctl"							, IC_FREECAD				}, // 
 	{ "fdmdownload"						, IC_DOWNLOAD				}, // 󰇚
-	{ "fifo"							, IC_FIFO_EXT				}, // 󰟥
+	{ "fifo"							, IC_PIPE					}, // 󰟥
 	{ "fish"							, IC_FISH					}, // 
-	{ "flac"							, IC_AUDIO					}, // 
+	{ "flac"							, IC_MUSIC_QUAVERS			}, // 
 	{ "flc"								, IC_FONT					}, // 
 	{ "flf"								, IC_FONT					}, // 
 	{ "flv"								, IC_VIDEOS					}, // 
+	{ "fnl"								, IC_LANG_FENNEL			}, // 
 	{ "fnt"								, IC_FONT					}, // 
-	{ "fodg"							, IC_ODG					}, // 
-	{ "fodp"							, IC_ODP					}, // 
-	{ "fods"							, IC_ODS					}, // 
-	{ "fodt"							, IC_ODT					}, // 
+	{ "fodg"							, IC_FILE_LO_DRAW			}, // 
+	{ "fodp"							, IC_FILE_LO_IMPRESS		}, // 
+	{ "fods"							, IC_FILE_LO_CALC			}, // 
+	{ "fodt"							, IC_FILE_LO_WRITER			}, // 
 	{ "fon"								, IC_FONT					}, // 
 	{ "font"							, IC_FONT					}, // 
+	{ "for"								, IC_LANG_FORTRAN			}, // 󱈚
+	{ "fs"								, IC_LANG_FSHARP			}, // 
+	{ "fsi"								, IC_LANG_FSHARP			}, // 
+	{ "fsproj"							, IC_LANG_FSHARP			}, // 
+	{ "fsscript"						, IC_LANG_FSHARP			}, // 
+	{ "fsx"								, IC_LANG_FSHARP			}, // 
 	{ "gba"								, IC_GBA					}, // 󱎓
-	{ "gbl"								, IC_EDA_PCB				}, // 
-	{ "gbo"								, IC_EDA_PCB				}, // 
-	{ "gbp"								, IC_EDA_PCB				}, // 
-	{ "gbr"								, IC_EDA_PCB				}, // 
-	{ "gbs"								, IC_EDA_PCB				}, // 
-	{ "gcode"							, IC_GCODE					}, // 󰫴
+	{ "gbl"								, IC_CIRCUIT_BOARD			}, // 
+	{ "gbo"								, IC_CIRCUIT_BOARD			}, // 
+	{ "gbp"								, IC_CIRCUIT_BOARD			}, // 
+	{ "gbr"								, IC_CIRCUIT_BOARD			}, // 
+	{ "gbs"								, IC_CIRCUIT_BOARD			}, // 
+	{ "gcode"							, IC_LANG_GCODE				}, // 󰫴
 	{ "gd"								, IC_GODOT					}, // 
-	{ "gdoc"							, IC_DOCUMENT				}, // 
+	{ "gdoc"							, IC_FILE_MS_WORD			}, // 
+	{ "gem"								, IC_LANG_RUBY				}, // 
+	{ "gemfile"							, IC_LANG_RUBY				}, // 
+	{ "gemspec"							, IC_LANG_RUBY				}, // 
 	{ "gform"							, IC_GFORM					}, // 
-	{ "gif"								, IC_IMAGE					}, // 
+	{ "gif"								, IC_FILE_IMAGE				}, // 
 	{ "git"								, IC_GIT					}, // 󰊢
-	{ "glade"							, IC_UI_GLADE				}, // 󰹑
-	{ "gm1"								, IC_EDA_PCB				}, // 
-	{ "gml"								, IC_EDA_PCB				}, // 
+	{ "glade"							, IC_MONITOR_SCREENSHOT		}, // 󰹑
+	{ "gleam"							, IC_LANG_GLEAM				}, // 󰦥
+	{ "gm1"								, IC_CIRCUIT_BOARD			}, // 
+	{ "gml"								, IC_CIRCUIT_BOARD			}, // 
+	{ "go"								, IC_LANG_GO				}, // 
 	{ "godot"							, IC_GODOT					}, // 
 	{ "gpg"								, IC_SHIELD_LOCK			}, // 󰦝
 	{ "gpl"								, IC_PALETTE				}, // 󰏘
@@ -949,72 +853,88 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "gradle"							, IC_GRADLE					}, // 
 	{ "graphql"							, IC_GRAPHQL				}, // 
 	{ "gresource"						, IC_GTK					}, // 
+	{ "groovy"							, IC_LANG_GROOVY			}, // 
 	{ "gs2"								, IC_FONTFORGE				}, // 
-	{ "gsheet"							, IC_SHEET					}, // 
-	{ "gslides"							, IC_SLIDE					}, // 
-	{ "gtl"								, IC_EDA_PCB				}, // 
-	{ "gto"								, IC_EDA_PCB				}, // 
-	{ "gtp"								, IC_EDA_PCB				}, // 
-	{ "gts"								, IC_EDA_PCB				}, // 
+	{ "gsheet"							, IC_FILE_MS_EXCEL			}, // 
+	{ "gslides"							, IC_FILE_MS_PPTX			}, // 
+	{ "gtl"								, IC_CIRCUIT_BOARD			}, // 
+	{ "gto"								, IC_CIRCUIT_BOARD			}, // 
+	{ "gtp"								, IC_CIRCUIT_BOARD			}, // 
+	{ "gts"								, IC_CIRCUIT_BOARD			}, // 
+	{ "guardfile"						, IC_LANG_RUBY				}, // 
 	{ "gv"								, IC_GRAPH					}, // 󱁉
-	{ "gz"								, IC_COMPRESSED				}, // 
+	{ "gvy"								, IC_LANG_GROOVY			}, // 
+	{ "gz"								, IC_FILE_COMPRESSED		}, // 
+	{ "h"								, IC_LANG_C_HEADER			}, // 
+	{ "h++"								, IC_LANG_CPP				}, // 
 	{ "h264"							, IC_VIDEOS					}, // 
-	{ "haml"							, IC_HAML					}, // 
-	{ "hbs"								, IC_MUSTACHE				}, // 
-	{ "heic"							, IC_IMAGE					}, // 
+	{ "haml"							, IC_LANG_HAML				}, // 
+	{ "hbs"								, IC_MOUSTACHE				}, // 
+	{ "hc"								, IC_LANG_HOLYC				}, // 󰂢
+	{ "heic"							, IC_FILE_IMAGE				}, // 
 	{ "heics"							, IC_VIDEOS					}, // 
-	{ "heif"							, IC_IMAGE					}, // 
+	{ "heif"							, IC_FILE_IMAGE				}, // 
 	{ "hex"								, IC_HEX					}, // 󱊧
-	{ "hi"								, IC_BINARY					}, // 
-	{ "hrl"								, IC_ERLANG					}, // 
-	{ "htm"								, IC_HTML5					}, // 
-	{ "html"							, IC_HTML5					}, // 
-	{ "iam"								, IC_CAD					}, // 󰻫
+	{ "hh"								, IC_LANG_CPP				}, // 
+	{ "hi"								, IC_FILE_BINARY			}, // 
+	{ "hpp"								, IC_LANG_CPP				}, // 
+	{ "hrl"								, IC_LANG_ERLANG			}, // 
+	{ "hs"								, IC_LANG_HASKELL			}, // 
+	{ "htm"								, IC_LANG_HTML5				}, // 
+	{ "html"							, IC_LANG_HTML5				}, // 
+	{ "hxx"								, IC_LANG_CPP				}, // 
+	{ "iam"								, IC_FILE_CAD				}, // 󰻫
 	{ "ical"							, IC_CALENDAR				}, // 
 	{ "icalendar"						, IC_CALENDAR				}, // 
-	{ "icns"							, IC_ICNS					}, // 
-	{ "ico"								, IC_IMAGE					}, // 
+	{ "icns"							, IC_ICONS					}, // 
+	{ "ico"								, IC_FILE_IMAGE				}, // 
 	{ "ics"								, IC_CALENDAR				}, // 
 	{ "ifb"								, IC_CALENDAR				}, // 
-	{ "ifc"								, IC_CAD					}, // 󰻫
-	{ "ige"								, IC_CAD					}, // 󰻫
-	{ "iges"							, IC_CAD					}, // 󰻫
-	{ "igs"								, IC_CAD					}, // 󰻫
-	{ "image"							, IC_DISK_IMAGE				}, // 
-	{ "img"								, IC_DISK_IMAGE				}, // 
+	{ "ifc"								, IC_FILE_CAD				}, // 󰻫
+	{ "ige"								, IC_FILE_CAD				}, // 󰻫
+	{ "iges"							, IC_FILE_CAD				}, // 󰻫
+	{ "igs"								, IC_FILE_CAD				}, // 󰻫
+	{ "image"							, IC_DISC					}, // 
+	{ "img"								, IC_DISC					}, // 
 	{ "iml"								, IC_INTELLIJ				}, // 
-	{ "in"								, IC_FIFO_EXT				}, // 󰟥
+	{ "in"								, IC_PIPE					}, // 󰟥
 	{ "info"							, IC_INFO					}, // 
 	{ "ini"								, IC_FILE_CONFIG			}, // 󱁻
-	{ "inx"								, IC_XPI					}, // 
-	{ "ipt"								, IC_CAD					}, // 󰻫
+	{ "inl"								, IC_LANG_C					}, // 
+	{ "ino"								, IC_LANG_ARDUINO			}, // 
+	{ "inx"								, IC_2X2_SQUARES			}, // 
+	{ "ipt"								, IC_FILE_CAD				}, // 󰻫
 	{ "ipynb"							, IC_NOTEBOOK				}, // 
-	{ "iso"								, IC_DISK_IMAGE				}, // 
-	{ "j2c"								, IC_IMAGE					}, // 
-	{ "j2k"								, IC_IMAGE					}, // 
-	{ "jfi"								, IC_IMAGE					}, // 
-	{ "jfif"							, IC_IMAGE					}, // 
-	{ "jif"								, IC_IMAGE					}, // 
-	{ "jl"								, IC_JL						}, // 
-	{ "jmd"								, IC_MARKDOWN				}, // 
-	{ "jp2"								, IC_IMAGE					}, // 
-	{ "jpe"								, IC_IMAGE					}, // 
-	{ "jpeg"							, IC_IMAGE					}, // 
-	{ "jpf"								, IC_IMAGE					}, // 
-	{ "jpg"								, IC_IMAGE					}, // 
-	{ "jpx"								, IC_IMAGE					}, // 
-	{ "json"							, IC_JSON					}, // 
-	{ "json5"							, IC_JSON					}, // 
-	{ "jsonc"							, IC_JSON					}, // 
-	{ "jsx"								, IC_REACT					}, // 
-	{ "jwmrc"							, IC_JWMRC					}, // 
-	{ "jxl"								, IC_IMAGE					}, // 
+	{ "iso"								, IC_DISC					}, // 
+	{ "j2c"								, IC_FILE_IMAGE				}, // 
+	{ "j2k"								, IC_FILE_IMAGE				}, // 
+	{ "jad"								, IC_LANG_JAVA				}, // 
+	{ "jar"								, IC_LANG_JAVA				}, // 
+	{ "java"							, IC_LANG_JAVA				}, // 
+	{ "jfi"								, IC_FILE_IMAGE				}, // 
+	{ "jfif"							, IC_FILE_IMAGE				}, // 
+	{ "jif"								, IC_FILE_IMAGE				}, // 
+	{ "jl"								, IC_LANG_JULIA				}, // 
+	{ "jmd"								, IC_LANG_MARKDOWN			}, // 
+	{ "jp2"								, IC_FILE_IMAGE				}, // 
+	{ "jpe"								, IC_FILE_IMAGE				}, // 
+	{ "jpeg"							, IC_FILE_IMAGE				}, // 
+	{ "jpf"								, IC_FILE_IMAGE				}, // 
+	{ "jpg"								, IC_FILE_IMAGE				}, // 
+	{ "jpx"								, IC_FILE_IMAGE				}, // 
+	{ "js"								, IC_LANG_JSCPT				}, // 
+	{ "json"							, IC_LANG_JSON				}, // 
+	{ "json5"							, IC_LANG_JSON				}, // 
+	{ "jsonc"							, IC_LANG_JSON				}, // 
+	{ "jsx"								, IC_LANG_JS_REACT			}, // 
+	{ "jwmrc"							, IC_JWM					}, // 
+	{ "jxl"								, IC_FILE_IMAGE				}, // 
 	{ "kbx"								, IC_SHIELD_KEY				}, // 󰯄
-	{ "kdb"								, IC_KEYPASS				}, // 
-	{ "kdbx"							, IC_KEYPASS				}, // 
+	{ "kdb"								, IC_LOCK_CIRCLE			}, // 
+	{ "kdbx"							, IC_LOCK_CIRCLE			}, // 
 	{ "kdenlive"						, IC_KDENLIVE				}, // 
 	{ "kdenlivetitle"					, IC_KDENLIVE				}, // 
-	{ "key"								, IC_KEY					}, // 
+	{ "key"								, IC_KEY_OUTLINE_DIAGONAL	}, // 
 	{ "kicad_dru"						, IC_KICAD					}, // 
 	{ "kicad_mod"						, IC_KICAD					}, // 
 	{ "kicad_pcb"						, IC_KICAD					}, // 
@@ -1023,196 +943,260 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "kicad_sch"						, IC_KICAD					}, // 
 	{ "kicad_sym"						, IC_KICAD					}, // 
 	{ "kicad_wks"						, IC_KICAD					}, // 
-	{ "kml"								, IC_KML					}, // 
-	{ "kmz"								, IC_KMZ					}, // 
+	{ "kml"								, IC_EARTH_GLOBE_EUROPE		}, // 
+	{ "kmz"								, IC_EARTH_GLOBE_SE_ASIA	}, // 
 	{ "ko"								, IC_OS_LINUX				}, // 
 	{ "kpp"								, IC_KRITA					}, // 
 	{ "kra"								, IC_KRITA					}, // 
 	{ "krz"								, IC_KRITA					}, // 
-	{ "ksh"								, IC_KORN					}, // 󰞸
+	{ "ksh"								, IC_CORN_COB				}, // 󰞸
+	{ "kt"								, IC_LANG_KOTLIN			}, // 
+	{ "kts"								, IC_LANG_KOTLIN			}, // 
 	{ "lang"							, IC_TRANSLATION			}, // 󰗊
+	{ "latex"							, IC_LANG_TEX				}, // 
 	{ "launchd"							, IC_APPLE					}, // 
-	{ "lbr"								, IC_LIBRARY				}, // 
+	{ "lbr"								, IC_BANK					}, // 
 	{ "lck"								, IC_LOCK					}, // 
 	{ "ldb"								, IC_DATABASE				}, // 
-	{ "less"							, IC_LESS					}, // 
+	{ "leex"							, IC_LANG_ELIXIR			}, // 
+	{ "less"							, IC_LANG_LESS				}, // 
 	{ "lff"								, IC_FONT					}, // 
-	{ "lib"								, IC_LIBRARY				}, // 
+	{ "lhs"								, IC_LANG_HASKELL			}, // 
+	{ "lib"								, IC_BANK					}, // 
 	{ "license"							, IC_LICENSE				}, // 
-	{ "lisp"							, IC_LISP					}, // 󰅲
+	{ "lisp"							, IC_LANG_LISP				}, // 󰅲
 	{ "localized"						, IC_APPLE					}, // 
 	{ "lock"							, IC_LOCK					}, // 
-	{ "log"								, IC_LOG					}, // 
-	{ "lpp"								, IC_EDA_PCB				}, // 
+	{ "log"								, IC_STACK_EXCHANGE			}, // 
+	{ "lpp"								, IC_CIRCUIT_BOARD			}, // 
 	{ "lrc"								, IC_SUBTITLE				}, // 󰨖
-	{ "lz"								, IC_COMPRESSED				}, // 
-	{ "lz4"								, IC_COMPRESSED				}, // 
-	{ "lzh"								, IC_COMPRESSED				}, // 
-	{ "lzma"							, IC_COMPRESSED				}, // 
-	{ "lzo"								, IC_COMPRESSED				}, // 
+	{ "ltx"								, IC_LANG_TEX				}, // 
+	{ "lua"								, IC_LANG_LUA				}, // 
+	{ "luac"							, IC_LANG_LUA				}, // 
+	{ "luau"							, IC_LANG_LUA				}, // 
+	{ "lz"								, IC_FILE_COMPRESSED		}, // 
+	{ "lz4"								, IC_FILE_COMPRESSED		}, // 
+	{ "lzh"								, IC_FILE_COMPRESSED		}, // 
+	{ "lzma"							, IC_FILE_COMPRESSED		}, // 
+	{ "lzo"								, IC_FILE_COMPRESSED		}, // 
+	{ "m"								, IC_LANG_C					}, // 
 	{ "m2ts"							, IC_VIDEOS					}, // 
 	{ "m2v"								, IC_VIDEOS					}, // 
 	{ "m3u"								, IC_PLAYLIST				}, // 󰲹
 	{ "m3u8"							, IC_PLAYLIST				}, // 󰲹
-	{ "m4a"								, IC_AUDIO					}, // 
+	{ "m4a"								, IC_MUSIC_QUAVERS			}, // 
 	{ "m4v"								, IC_VIDEOS					}, // 
 	{ "magnet"							, IC_MAGNET					}, // 
-	{ "markdown"						, IC_MARKDOWN				}, // 
-	{ "md"								, IC_MARKDOWN				}, // 
+	{ "markdown"						, IC_LANG_MARKDOWN			}, // 
+	{ "md"								, IC_LANG_MARKDOWN			}, // 
 	{ "md5"								, IC_SHIELD_CHECK			}, // 󰕥
 	{ "mdb"								, IC_DATABASE				}, // 
-	{ "mdx"								, IC_MARKDOWN				}, // 
-	{ "mid"								, IC_MID					}, // 󰣲
-	{ "mk"								, IC_MAKE					}, // 
-	{ "mka"								, IC_AUDIO					}, // 
-	{ "mkd"								, IC_MARKDOWN				}, // 
+	{ "mdx"								, IC_LANG_MARKDOWN			}, // 
+	{ "mid"								, IC_MIDI					}, // 󰣲
+	{ "midi"							, IC_MIDI					}, // 󰣲
+	{ "mjs"								, IC_LANG_JSCPT				}, // 
+	{ "mk"								, IC_MAKEFILE				}, // 
+	{ "mka"								, IC_MUSIC_QUAVERS			}, // 
+	{ "mkd"								, IC_LANG_MARKDOWN			}, // 
 	{ "mkv"								, IC_VIDEOS					}, // 
+	{ "ml"								, IC_LANG_OCAML				}, // 
+	{ "mli"								, IC_LANG_OCAML				}, // 
+	{ "mll"								, IC_LANG_OCAML				}, // 
+	{ "mly"								, IC_LANG_OCAML				}, // 
+	{ "mm"								, IC_LANG_CPP				}, // 
 	{ "mo"								, IC_TRANSLATION			}, // 󰗊
-	{ "mobi"							, IC_BOOK					}, // 
+	{ "mobi"							, IC_BOOK_OPEN				}, // 
 	{ "mov"								, IC_VIDEOS					}, // 
-	{ "mp2"								, IC_AUDIO					}, // 
-	{ "mp3"								, IC_AUDIO					}, // 
+	{ "mp2"								, IC_MUSIC_QUAVERS			}, // 
+	{ "mp3"								, IC_MUSIC_QUAVERS			}, // 
 	{ "mp4"								, IC_VIDEOS					}, // 
 	{ "mpeg"							, IC_VIDEOS					}, // 
 	{ "mpg"								, IC_VIDEOS					}, // 
-	{ "mscz"							, IC_AUDIO_FILE				}, // 󰈣
-	{ "msf"								, IC_MSF					}, // 
+	{ "mscz"							, IC_FILE_MUSIC				}, // 󰈣
+	{ "msf"								, IC_THUNDERBIRD			}, // 
 	{ "msi"								, IC_OS_WINDOWS				}, // 
 	{ "mss"								, IC_MUSIC_STYLE			}, // 󰽻
-	{ "mustache"						, IC_MUSTACHE				}, // 
-	{ "nef"								, IC_IMAGE					}, // 
+	{ "mts"								, IC_LANG_TSCPT				}, // 
+	{ "mustache"						, IC_MOUSTACHE				}, // 
+	{ "nef"								, IC_FILE_IMAGE				}, // 
 	{ "nfo"								, IC_INFO					}, // 
+	{ "nim"								, IC_LANG_NIM				}, // 
+	{ "nimble"							, IC_LANG_NIM				}, // 
+	{ "nims"							, IC_LANG_NIM				}, // 
 	{ "ninja"							, IC_NINJA					}, // 󰝴
-	{ "nix"								, IC_FLAKE					}, // 
-	{ "node"							, IC_NODEJS					}, // 
-	{ "node_repl_history"				, IC_NODEJS					}, // 
+	{ "nix"								, IC_OS_NIXOS				}, // 
+	{ "node"							, IC_LANG_JS_NODE			}, // 
+	{ "node_repl_history"				, IC_LANG_JS_NODE			}, // 
 	{ "norg"							, IC_NORG					}, // 
-	{ "nosync"							, IC_CLOUD_OFF				}, // 󰅤
+	{ "nosync"							, IC_APPLE_NO_ICLOUD		}, // 󰅤
 	{ "nsp"								, IC_SWITCH					}, // 󰟡
-	{ "nu"								, IC_SHELL_CMD				}, // 󰆍
-	{ "o"								, IC_BINARY					}, // 
-	{ "obj"								, IC_FILE_3D				}, // 󰆧
+	{ "nu"								, IC_TERM_UNIX				}, // 󰆍
+	{ "o"								, IC_FILE_BINARY			}, // 
+	{ "obj"								, IC_3D_PRINTER				}, // 󰆧
 	{ "odb"								, IC_DATABASE				}, // 
-	{ "odf"								, IC_ODF					}, // 
-	{ "odg"								, IC_ODG					}, // 
-	{ "odp"								, IC_ODP					}, // 
-	{ "ods"								, IC_ODS					}, // 
-	{ "odt"								, IC_ODT					}, // 
-	{ "ogg"								, IC_AUDIO					}, // 
+	{ "odf"								, IC_FILE_LO_MATHS			}, // 
+	{ "odg"								, IC_FILE_LO_DRAW			}, // 
+	{ "odp"								, IC_FILE_LO_IMPRESS		}, // 
+	{ "ods"								, IC_FILE_LO_CALC			}, // 
+	{ "odt"								, IC_FILE_LO_WRITER			}, // 
+	{ "ogg"								, IC_MUSIC_QUAVERS			}, // 
 	{ "ogm"								, IC_VIDEOS					}, // 
 	{ "ogv"								, IC_VIDEOS					}, // 
-	{ "old"								, IC_BACKUP_FILE			}, // 󰤘
-	{ "opam"							, IC_OPAM					}, // 󰘧
-	{ "opml"							, IC_XML					}, // 󰗀
-	{ "opus"							, IC_AUDIO					}, // 
-	{ "ordering"						, IC_ORDER					}, // 󰈍
-	{ "orf"								, IC_IMAGE					}, // 
+	{ "old"								, IC_FILE_BACKUP			}, // 󰤘
+	{ "opam"							, IC_LAMBDA					}, // 󰘧
+	{ "opml"							, IC_LANG_XML				}, // 󰗀
+	{ "opus"							, IC_MUSIC_QUAVERS			}, // 
+	{ "ordering"						, IC_LIST_ALPHABETICAL		}, // 󰈍
+	{ "orf"								, IC_FILE_IMAGE				}, // 
 	{ "org"								, IC_ORG					}, // 
 	{ "otf"								, IC_FONT					}, // 
-	{ "out"								, IC_FIFO_EXT				}, // 󰟥
-	{ "p12"								, IC_KEY					}, // 
-	{ "par"								, IC_COMPRESSED				}, // 
+	{ "out"								, IC_PIPE					}, // 󰟥
+	{ "p12"								, IC_KEY_OUTLINE_DIAGONAL	}, // 
+	{ "par"								, IC_FILE_COMPRESSED		}, // 
 	{ "part"							, IC_DOWNLOAD				}, // 󰇚
-	{ "patch"							, IC_DIFF					}, // 
-	{ "pbm"								, IC_IMAGE					}, // 
-	{ "pcbdoc"							, IC_EDA_PCB				}, // 
-	{ "pcm"								, IC_AUDIO					}, // 
-	{ "pdf"								, IC_PDF					}, // 
-	{ "pem"								, IC_KEY					}, // 
-	{ "pfx"								, IC_KEY					}, // 
-	{ "pgm"								, IC_IMAGE					}, // 
-	{ "pipe"							, IC_FIFO_EXT				}, // 󰟥
-	{ "pkg"								, IC_PKG					}, // 
+	{ "patch"							, IC_PLUS_MINUS				}, // 
+	{ "pbm"								, IC_FILE_IMAGE				}, // 
+	{ "pcbdoc"							, IC_CIRCUIT_BOARD			}, // 
+	{ "pcm"								, IC_MUSIC_QUAVERS			}, // 
+	{ "pdf"								, IC_FILE_PDF				}, // 
+	{ "pem"								, IC_KEY_OUTLINE_DIAGONAL	}, // 
+	{ "pfx"								, IC_KEY_OUTLINE_DIAGONAL	}, // 
+	{ "pgm"								, IC_FILE_IMAGE				}, // 
+	{ "phar"							, IC_LANG_PHP				}, // 
+	{ "php"								, IC_LANG_PHP				}, // 
+	{ "pipe"							, IC_PIPE					}, // 󰟥
+	{ "pkg"								, IC_PACKAGE				}, // 
+	{ "pl"								, IC_LANG_PERL				}, // 
 	{ "plist"							, IC_APPLE_ALT				}, // 󰀹
 	{ "pls"								, IC_PLAYLIST				}, // 󰲹
-	{ "ply"								, IC_FILE_3D				}, // 󰆧
-	{ "png"								, IC_IMAGE					}, // 
-	{ "pnm"								, IC_IMAGE					}, // 
+	{ "plx"								, IC_LANG_PERL				}, // 
+	{ "ply"								, IC_3D_PRINTER				}, // 󰆧
+	{ "pm"								, IC_LANG_PERL				}, // 
+	{ "png"								, IC_FILE_IMAGE				}, // 
+	{ "pnm"								, IC_FILE_IMAGE				}, // 
 	{ "po"								, IC_TRANSLATION			}, // 󰗊
+	{ "pod"								, IC_LANG_PERL				}, // 
 	{ "pot"								, IC_TRANSLATION			}, // 󰗊
-	{ "pov"								, IC_RAYTRACE				}, // 󱒄
-	{ "pp"								, IC_PP						}, // 
+	{ "pov"								, IC_LASER					}, // 󱒄
+	{ "pp"								, IC_PUPPET					}, // 
 	{ "ppd"								, IC_PRINTER				}, // 󰐪
-	{ "ppm"								, IC_IMAGE					}, // 
-	{ "pps"								, IC_SLIDE					}, // 
-	{ "ppsx"							, IC_SLIDE					}, // 
-	{ "ppt"								, IC_SLIDE					}, // 
-	{ "pptx"							, IC_SLIDE					}, // 
-	{ "prjpcb"							, IC_EDA_PCB				}, // 
-	{ "properties"						, IC_JSON					}, // 
+	{ "ppm"								, IC_FILE_IMAGE				}, // 
+	{ "pps"								, IC_FILE_MS_PPTX			}, // 
+	{ "ppsx"							, IC_FILE_MS_PPTX			}, // 
+	{ "ppt"								, IC_FILE_MS_PPTX			}, // 
+	{ "pptx"							, IC_FILE_MS_PPTX			}, // 
+	{ "prjpcb"							, IC_CIRCUIT_BOARD			}, // 
+	{ "procfile"						, IC_LANG_RUBY				}, // 
+	{ "properties"						, IC_LANG_JSON				}, // 
 	{ "prql"							, IC_DATABASE				}, // 
-	{ "ps"								, IC_VECTOR					}, // 󰜡
-	{ "ps1"								, IC_POWERSHELL				}, // 
+	{ "ps"								, IC_LANG_SVG				}, // 󰜡
+	{ "ps1"								, IC_LANG_POWERSHELL		}, // 
 	{ "psb"								, IC_PHOTOSHOP				}, // 
 	{ "psd"								, IC_PHOTOSHOP				}, // 
-	{ "psd1"							, IC_POWERSHELL				}, // 
+	{ "psd1"							, IC_LANG_POWERSHELL		}, // 
 	{ "psf"								, IC_FONT					}, // 
-	{ "psm"								, IC_CAD					}, // 󰻫
-	{ "psm1"							, IC_POWERSHELL				}, // 
-	{ "pub"								, IC_PUBLIC_KEY				}, // 󰷖
-	{ "purs"							, IC_PURS					}, // 
-	{ "pxm"								, IC_IMAGE					}, // 
-	{ "qcow"							, IC_DISK_IMAGE				}, // 
-	{ "qcow2"							, IC_DISK_IMAGE				}, // 
+	{ "psm"								, IC_FILE_CAD				}, // 󰻫
+	{ "psm1"							, IC_LANG_POWERSHELL		}, // 
+	{ "pub"								, IC_KEY_OUTLINE			}, // 󰷖
+	{ "purs"							, IC_LANG_PURESCRIPT		}, // 
+	{ "pxd"								, IC_LANG_PYTHON			}, // 
+	{ "pxm"								, IC_FILE_IMAGE				}, // 
+	{ "py"								, IC_LANG_PYTHON			}, // 
+	{ "pyc"								, IC_LANG_PYTHON			}, // 
+	{ "pyd"								, IC_LANG_PYTHON			}, // 
+	{ "pyi"								, IC_LANG_PYTHON			}, // 
+	{ "pyo"								, IC_LANG_PYTHON			}, // 
+	{ "python_history"					, IC_LANG_PYTHON			}, // 
+	{ "pyw"								, IC_LANG_PYTHON			}, // 
+	{ "pyx"								, IC_LANG_PYTHON			}, // 
+	{ "qcow"							, IC_DISC					}, // 
+	{ "qcow2"							, IC_DISC					}, // 
 	{ "qm"								, IC_TRANSLATION			}, // 󰗊
 	{ "qml"								, IC_QT						}, // 
 	{ "qrc"								, IC_QT						}, // 
 	{ "qss"								, IC_QT						}, // 
-	{ "rar"								, IC_COMPRESSED				}, // 
-	{ "raw"								, IC_IMAGE					}, // 
-	{ "razor"							, IC_RAZOR					}, // 
+	{ "r"								, IC_LANG_R					}, // 
+	{ "rake"							, IC_LANG_RUBY_ALT			}, // 
+	{ "rakefile"						, IC_LANG_RUBY_ALT			}, // 
+	{ "rar"								, IC_FILE_COMPRESSED		}, // 
+	{ "raw"								, IC_FILE_IMAGE				}, // 
+	{ "razor"							, IC_AT_SIGN				}, // 
+	{ "rb"								, IC_LANG_RUBY				}, // 
+	{ "rdata"							, IC_LANG_R					}, // 
 	{ "rdb"								, IC_RDB					}, // 
-	{ "rdoc"							, IC_MARKDOWN				}, // 
-	{ "re"								, IC_REGEX					}, // 󰑑
-	{ "readme"							, IC_README					}, // 󰂺
-	{ "regex"							, IC_REGEX					}, // 󰑑
-	{ "rmd"								, IC_MARKDOWN				}, // 
+	{ "rdoc"							, IC_LANG_MARKDOWN			}, // 
+	{ "rds"								, IC_LANG_R					}, // 
+	{ "re"								, IC_LANG_REGEX				}, // 󰑑
+	{ "readme"							, IC_BOOK					}, // 󰂺
+	{ "regex"							, IC_LANG_REGEX				}, // 󰑑
+	{ "rkt"								, IC_LANG_SCHEME			}, // 
+	{ "rlib"							, IC_LANG_RUST				}, // 
+	{ "rmd"								, IC_LANG_MARKDOWN			}, // 
+	{ "rmeta"							, IC_LANG_RUST				}, // 
 	{ "rpi"								, IC_RASPBERRY_PI			}, // 
 	{ "rpm"								, IC_RPM					}, // 
+	{ "rs"								, IC_LANG_RUST				}, // 
+	{ "rspec"							, IC_LANG_RUBY				}, // 
+	{ "rspec_parallel"					, IC_LANG_RUBY				}, // 
+	{ "rspec_status"					, IC_LANG_RUBY				}, // 
 	{ "rss"								, IC_RSS					}, // 
 	{ "rst"								, IC_FILE_TEXT				}, // 
 	{ "rtf"								, IC_FILE_TEXT				}, // 
+	{ "ru"								, IC_LANG_RUBY				}, // 
+	{ "rubydoc"							, IC_LANG_RBRAILS			}, // 
+	{ "s"								, IC_LANG_ASSEMBLY			}, // 
 	{ "s3db"							, IC_SQLITE					}, // 
 	{ "sal"								, IC_SQ_WAVE				}, // 󱑻
 	{ "sample"							, IC_FILE_MULTIPLE			}, // 󰈢
-	{ "sav"								, IC_SAVE					}, // 󰉉
-	{ "save"							, IC_SAVE					}, // 󰉉
+	{ "sass"							, IC_LANG_SASS				}, // 
+	{ "sav"								, IC_FLOPPY_DISC			}, // 󰉉
+	{ "save"							, IC_FLOPPY_DISC			}, // 󰉉
 	{ "sbt"								, IC_SUBTITLE				}, // 󰨖
 	{ "scad"							, IC_SCAD					}, // 
-	{ "scala"							, IC_SCALA					}, // 
-	{ "sch"								, IC_EDA_SCH				}, // 󰭅
-	{ "schdoc"							, IC_EDA_SCH				}, // 󰭅
-	{ "service"							, IC_SERVICE				}, // 
+	{ "scala"							, IC_LANG_SCALA				}, // 
+	{ "sch"								, IC_RESISTOR_NODES			}, // 󰭅
+	{ "schdoc"							, IC_RESISTOR_NODES			}, // 󰭅
+	{ "scm"								, IC_LANG_SCHEME			}, // 
+	{ "scpt"							, IC_LANG_ASCPT				}, // 󰯂
+	{ "scptd"							, IC_LANG_ASCPT				}, // 󰯂
+	{ "scss"							, IC_LANG_SASS				}, // 
+	{ "service"							, IC_SERVER_PROCESS			}, // 
 	{ "sf2"								, IC_TREB_CLEF				}, // 󰽰
 	{ "sfz"								, IC_TREB_CLEF				}, // 󰽰
-	{ "sh"								, IC_SHELL_CMD				}, // 󰆍
-	{ "sh_history"						, IC_SHELL					}, // 󱆃
+	{ "sh"								, IC_TERM_UNIX				}, // 󰆍
+	{ "sh_history"						, IC_SHEBANG				}, // 󱆃
 	{ "sha1"							, IC_SHIELD_CHECK			}, // 󰕥
 	{ "sha224"							, IC_SHIELD_CHECK			}, // 󰕥
 	{ "sha256"							, IC_SHIELD_CHECK			}, // 󰕥
 	{ "sha384"							, IC_SHIELD_CHECK			}, // 󰕥
 	{ "sha512"							, IC_SHIELD_CHECK			}, // 󰕥
-	{ "shell"							, IC_SHELL_CMD				}, // 󰆍
-	{ "shtml"							, IC_HTML5					}, // 
-	{ "sig"								, IC_SIGNED_FILE			}, // 󱧃
-	{ "signature"						, IC_SIGNED_FILE			}, // 󱧃
-	{ "skp"								, IC_CAD					}, // 󰻫
+	{ "shell"							, IC_TERM_UNIX				}, // 󰆍
+	{ "shtml"							, IC_LANG_HTML5				}, // 
+	{ "sig"								, IC_FILE_SIGNED			}, // 󱧃
+	{ "signature"						, IC_FILE_SIGNED			}, // 󱧃
+	{ "skp"								, IC_FILE_CAD				}, // 󰻫
 	{ "sl3"								, IC_SQLITE					}, // 
-	{ "sldasm"							, IC_CAD					}, // 󰻫
-	{ "sldprt"							, IC_CAD					}, // 󰻫
+	{ "sld"								, IC_LANG_SCHEME			}, // 
+	{ "sldasm"							, IC_FILE_CAD				}, // 󰻫
+	{ "sldprt"							, IC_FILE_CAD				}, // 󰻫
+	{ "slim"							, IC_LANG_RBRAILS			}, // 
 	{ "sln"								, IC_VSCODE					}, // 󰨞
-	{ "slvs"							, IC_CAD					}, // 󰻫
+	{ "slvs"							, IC_FILE_CAD				}, // 󰻫
 	{ "so"								, IC_OS_LINUX				}, // 
 	{ "sql"								, IC_DATABASE				}, // 
 	{ "sqlite"							, IC_SQLITE					}, // 
 	{ "sqlite3"							, IC_SQLITE					}, // 
 	{ "sr"								, IC_SQ_WAVE				}, // 󱑻
 	{ "srt"								, IC_SUBTITLE				}, // 󰨖
+	{ "ss"								, IC_LANG_SCHEME			}, // 
 	{ "ssa"								, IC_SUBTITLE				}, // 󰨖
-	{ "ste"								, IC_CAD					}, // 󰻫
-	{ "step"							, IC_CAD					}, // 󰻫
-	{ "stl"								, IC_FILE_3D				}, // 󰆧
-	{ "stp"								, IC_CAD					}, // 󰻫
+	{ "ste"								, IC_FILE_CAD				}, // 󰻫
+	{ "step"							, IC_FILE_CAD				}, // 󰻫
+	{ "stl"								, IC_3D_PRINTER				}, // 󰆧
+	{ "stp"								, IC_FILE_CAD				}, // 󰻫
+	{ "sty"								, IC_LANG_TEX				}, // 
+	{ "styl"							, IC_LANG_STYLUS			}, // 
+	{ "stylus"							, IC_LANG_STYLUS			}, // 
 	{ "sub"								, IC_SUBTITLE				}, // 󰨖
 	{ "sublime-build"					, IC_SUBLIME				}, // 
 	{ "sublime-keymap"					, IC_SUBLIME				}, // 
@@ -1225,94 +1209,107 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "sublime-snippet"					, IC_SUBLIME				}, // 
 	{ "sublime-theme"					, IC_SUBLIME				}, // 
 	{ "suo"								, IC_VSCODE					}, // 󰨞
+	{ "sv"								, IC_LANG_HDL				}, // 󰍛
 	{ "svelte"							, IC_SVELTE					}, // 
-	{ "svg"								, IC_VECTOR					}, // 󰜡
-	{ "svgz"							, IC_VECTOR_COMP			}, // 󰕙
-	{ "swf"								, IC_AUDIO					}, // 
-	{ "swift"							, IC_SWIFT					}, // 
-	{ "tar"								, IC_COMPRESSED				}, // 
-	{ "taz"								, IC_COMPRESSED				}, // 
-	{ "tbc"								, IC_TCL					}, // 󰛓
-	{ "tbz"								, IC_COMPRESSED				}, // 
-	{ "tbz2"							, IC_COMPRESSED				}, // 
-	{ "tc"								, IC_DISK_IMAGE				}, // 
-	{ "tcl"								, IC_TCL					}, // 󰛓
+	{ "svg"								, IC_LANG_SVG				}, // 󰜡
+	{ "svgz"							, IC_VECTOR_CURVE			}, // 󰕙
+	{ "svh"								, IC_LANG_HDL				}, // 󰍛
+	{ "swf"								, IC_MUSIC_QUAVERS			}, // 
+	{ "swift"							, IC_LANG_SWIFT				}, // 
+	{ "t"								, IC_LANG_PERL				}, // 
+	{ "tar"								, IC_FILE_COMPRESSED		}, // 
+	{ "taz"								, IC_FILE_COMPRESSED		}, // 
+	{ "tbc"								, IC_LANG_TCL				}, // 󰛓
+	{ "tbz"								, IC_FILE_COMPRESSED		}, // 
+	{ "tbz2"							, IC_FILE_COMPRESSED		}, // 
+	{ "tc"								, IC_DISC					}, // 
+	{ "tcl"								, IC_LANG_TCL				}, // 󰛓
+	{ "tex"								, IC_LANG_TEX				}, // 
 	{ "tf"								, IC_TERRAFORM				}, // 󱁢
 	{ "tfstate"							, IC_TERRAFORM				}, // 󱁢
 	{ "tfvars"							, IC_TERRAFORM				}, // 󱁢
-	{ "tgz"								, IC_COMPRESSED				}, // 
-	{ "tif"								, IC_IMAGE					}, // 
-	{ "tiff"							, IC_IMAGE					}, // 
-	{ "tlz"								, IC_COMPRESSED				}, // 
+	{ "tgz"								, IC_FILE_COMPRESSED		}, // 
+	{ "tif"								, IC_FILE_IMAGE				}, // 
+	{ "tiff"							, IC_FILE_IMAGE				}, // 
+	{ "tlz"								, IC_FILE_COMPRESSED		}, // 
 	{ "tml"								, IC_FILE_CONFIG			}, // 󱁻
-	{ "tmp"								, IC_HIDDEN_FILE			}, // 󰘓
+	{ "tmp"								, IC_FILE_HIDDEN			}, // 󰘓
 	{ "tmux"							, IC_TMUX					}, // 
-	{ "toml"							, IC_TOML					}, // 
-	{ "torrent"							, IC_TORRENT				}, // 
+	{ "toml"							, IC_LANG_TOML				}, // 
+	{ "torrent"							, IC_TEARDROP				}, // 
 	{ "tres"							, IC_GODOT					}, // 
+	{ "ts"								, IC_LANG_TSCPT				}, // 
 	{ "tscn"							, IC_GODOT					}, // 
-	{ "tsv"								, IC_SHEET					}, // 
-	{ "tsx"								, IC_REACT					}, // 
+	{ "tsv"								, IC_FILE_MS_EXCEL			}, // 
+	{ "tsx"								, IC_LANG_JS_REACT			}, // 
 	{ "ttc"								, IC_FONT					}, // 
 	{ "ttf"								, IC_FONT					}, // 
-	{ "twig"							, IC_TWIG					}, // 
+	{ "twig"							, IC_LANG_PHP_TWIG			}, // 
 	{ "txt"								, IC_FILE_TEXT				}, // 
-	{ "txz"								, IC_COMPRESSED				}, // 
-	{ "typ"								, IC_TYPST					}, // 
+	{ "txz"								, IC_FILE_COMPRESSED		}, // 
+	{ "typ"								, IC_LANG_TYPST				}, // 
 	{ "typed"							, IC_KEYBOARD				}, // 
-	{ "tz"								, IC_COMPRESSED				}, // 
-	{ "tzo"								, IC_COMPRESSED				}, // 
+	{ "tz"								, IC_FILE_COMPRESSED		}, // 
+	{ "tzo"								, IC_FILE_COMPRESSED		}, // 
 	{ "ui"								, IC_UI						}, // 
 	{ "unity"							, IC_UNITY					}, // 
 	{ "unity3d"							, IC_UNITY					}, // 
 	{ "upp"								, IC_PRINTER				}, // 󰐪
-	{ "url"								, IC_URL					}, // 󱅷
-	{ "vala"							, IC_VALA					}, // 
-	{ "vdi"								, IC_DISK_IMAGE				}, // 
-	{ "vhd"								, IC_DISK_IMAGE				}, // 
+	{ "url"								, IC_FILE_URL				}, // 󱅷
+	{ "v"								, IC_LANG_V					}, // 
+	{ "vala"							, IC_LANG_VALA				}, // 
+	{ "vdi"								, IC_DISC					}, // 
+	{ "vhd"								, IC_DISC					}, // 
+	{ "vhdl"							, IC_LANG_HDL				}, // 󰍛
 	{ "vhs"								, IC_VHS					}, // 󰨛
 	{ "vi"								, IC_VI						}, // 
 	{ "video"							, IC_VIDEOS					}, // 
 	{ "vim"								, IC_VIM					}, // 
-	{ "vmdk"							, IC_DISK_IMAGE				}, // 
+	{ "vmdk"							, IC_DISC					}, // 
 	{ "vob"								, IC_VIDEOS					}, // 
 	{ "vsix"							, IC_VSIX					}, // 
-	{ "vue"								, IC_VUE					}, // 󰡄
-	{ "wav"								, IC_AUDIO					}, // 
+	{ "vue"								, IC_LANG_JS_VUE			}, // 󰡄
+	{ "war"								, IC_LANG_JAVA				}, // 
+	{ "wav"								, IC_MUSIC_QUAVERS			}, // 
 	{ "webm"							, IC_VIDEOS					}, // 
-	{ "webmanifest"						, IC_JSON					}, // 
-	{ "webp"							, IC_IMAGE					}, // 
+	{ "webmanifest"						, IC_LANG_JSON				}, // 
+	{ "webp"							, IC_FILE_IMAGE				}, // 
+	{ "whl"								, IC_LANG_PYTHON			}, // 
 	{ "windows"							, IC_OS_WINDOWS				}, // 
-	{ "wma"								, IC_AUDIO					}, // 
+	{ "wma"								, IC_MUSIC_QUAVERS			}, // 
 	{ "wmv"								, IC_VIDEOS					}, // 
 	{ "woff"							, IC_FONT					}, // 
 	{ "woff2"							, IC_FONT					}, // 
-	{ "wrl"								, IC_FILE_3D				}, // 󰆧
-	{ "wrz"								, IC_FILE_3D				}, // 󰆧
-	{ "wv"								, IC_AUDIO					}, // 
-	{ "x_b"								, IC_CAD					}, // 󰻫
-	{ "x_t"								, IC_CAD					}, // 󰻫
-	{ "xaml"							, IC_XAML					}, // 󰙳
+	{ "wrl"								, IC_3D_PRINTER				}, // 󰆧
+	{ "wrz"								, IC_3D_PRINTER				}, // 󰆧
+	{ "wv"								, IC_MUSIC_QUAVERS			}, // 
+	{ "x_b"								, IC_FILE_CAD				}, // 󰻫
+	{ "x_t"								, IC_FILE_CAD				}, // 󰻫
+	{ "xaml"							, IC_LANG_XAML				}, // 󰙳
 	{ "xcf"								, IC_GIMP					}, // 
 	{ "xci"								, IC_SWITCH					}, // 󰟡
-	{ "xcplayground"					, IC_SWIFT					}, // 
-	{ "xhtml"							, IC_HTML5					}, // 
-	{ "xlr"								, IC_SHEET					}, // 
-	{ "xls"								, IC_SHEET					}, // 
-	{ "xlsm"							, IC_SHEET					}, // 
-	{ "xlsx"							, IC_SHEET					}, // 
-	{ "xml"								, IC_XML					}, // 󰗀
-	{ "xpi"								, IC_XPI					}, // 
-	{ "xpm"								, IC_IMAGE					}, // 
-	{ "xsl"								, IC_XML					}, // 󰗀
-	{ "xul"								, IC_XML					}, // 󰗀
-	{ "xz"								, IC_COMPRESSED				}, // 
-	{ "yaml"							, IC_YAML					}, // 
-	{ "yml"								, IC_YAML					}, // 
-	{ "z"								, IC_COMPRESSED				}, // 
+	{ "xcplayground"					, IC_LANG_SWIFT				}, // 
+	{ "xhtml"							, IC_LANG_HTML5				}, // 
+	{ "xlr"								, IC_FILE_MS_EXCEL			}, // 
+	{ "xls"								, IC_FILE_MS_EXCEL			}, // 
+	{ "xlsm"							, IC_FILE_MS_EXCEL			}, // 
+	{ "xlsx"							, IC_FILE_MS_EXCEL			}, // 
+	{ "xml"								, IC_LANG_XML				}, // 󰗀
+	{ "xpi"								, IC_2X2_SQUARES			}, // 
+	{ "xpm"								, IC_FILE_IMAGE				}, // 
+	{ "xsl"								, IC_LANG_XML				}, // 󰗀
+	{ "xul"								, IC_LANG_XML				}, // 󰗀
+	{ "xz"								, IC_FILE_COMPRESSED		}, // 
+	{ "yaml"							, IC_LANG_YAML				}, // 
+	{ "yml"								, IC_LANG_YAML				}, // 
+	{ "z"								, IC_FILE_COMPRESSED		}, // 
 	{ "z64"								, IC_GBA					}, // 󱎓
-	{ "zip"								, IC_COMPRESSED				}, // 
-	{ "zst"								, IC_COMPRESSED				}, // 
+	{ "zig"								, IC_LANG_ZIG				}, // 
+	{ "zip"								, IC_FILE_COMPRESSED		}, // 
+	{ "zsh"								, IC_LANG_ZSH				}, // 
+	{ "zsh-theme"						, IC_LANG_ZSH				}, // 
+	{ "zsh_history"						, IC_LANG_ZSH				}, // 
+	{ "zst"								, IC_FILE_COMPRESSED		}, // 
 
 	END_OF_ICONS
 };
