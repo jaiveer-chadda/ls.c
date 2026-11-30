@@ -8,12 +8,11 @@
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 #include <string.h> // strlcpy()
+
+#include "iconfig.h" // DEFAULT_..._NAME
 #include "features/features.h" // getHOME()
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
-
-#define DEFAULT_CONFIG_DIR_NAME	"looksee"
-#define DEFAULT_ICON_FILE_NAME	"icons.conf"
 
 #define XDG_CONFIG_HOME			"XDG_CONFIG_HOME"
 #define LKS_CONFIG_DIR			"LKS_CONFIG_DIR"
@@ -53,9 +52,9 @@ const char *getIconConfigPath(void) {
 
 	/* ——————————————————————————————————————————————————————————————— */
 
-	mk_xdg_dir: ADD_TO_BUFFER("/" ".config"				 ); // we have `$HOME`			  - append `/.config`
-	mk_lks_dir: ADD_TO_BUFFER("/" DEFAULT_CONFIG_DIR_NAME); // we have `$XDG_CONFIG_HOME` - append `/looksee`
-	mk_ic_path: ADD_TO_BUFFER("/" DEFAULT_ICON_FILE_NAME ); // we have `$LKS_CONFIG_DIR`  - append `/icons.conf`
+	mk_xdg_dir: ADD_TO_BUFFER("/" ".config"			); // we have `$HOME`			 - append `/.config`
+	mk_lks_dir: ADD_TO_BUFFER("/" DEFAULT_CONFIG_DIR); // we have `$XDG_CONFIG_HOME` - append `/looksee`
+	mk_ic_path: ADD_TO_BUFFER("/" DEFAULT_ICON_FILE ); // we have `$LKS_CONFIG_DIR`  - append `/icons.conf`
 	icon_conf_file = buffer;
 	complete  :												// we have `$LKS_ICON_CONFIG` - success !
 
