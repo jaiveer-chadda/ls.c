@@ -203,13 +203,17 @@ static inline TargetInfo *getLink_internal(
 	// when statting the file, use the absolute target path - we won't be able to guarantee the information otherwise
 	if (lstat(targ_abspath, &targ_stat) == -1) RETURN_TARGET;
 
-	target->mount  = getMountPoint(targ_abspath, S_ISDIR(targ_stat.st_mode));
+	// as opposed to `is_dir`, which depends on the `LINKS_AS_DIRS()` option, `target_is_dir` is based only on `stat`
+	const bool target_is_dir = S_ISDIR(targ_stat.st_mode);
+
+	target->mount  = getMountPoint(targ_abspath, target_is_dir);
 	target->colour = setFileColour(target->abspath, targ_stat.st_mode, target->mount, &targ_stat);
 	target->suffix = getTypeSuffix(targ_stat.st_mode);
+	target->is_hln = (!target_is_dir) && (targ_stat.st_nlink > 1);
 
 	// if any of the files encountered while recursing (usually the last one) is a directory,
 	//	then set `pFS->is_dir` to `true`
-	*is_dir |= S_ISDIR(targ_stat.st_mode) & LINKS_AS_DIRS();
+	*is_dir |= target_is_dir & LINKS_AS_DIRS();
 
 	/* —— Verify Recursion ———————————————————————————————————— */
 

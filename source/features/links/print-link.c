@@ -75,7 +75,7 @@ static inline void print_link_internal(
 
 	/* —— Looping Symlinks ———————————————————————————————————— */
 
-	// ├─ 󰪹 xx@ --> yyy@ --> zz@ ─╮
+	// ├─  xx@ --> yyy@ --> zz@ ─╮
 	// │			╰◀────────────╯
 
 	// if there's a loop
@@ -143,6 +143,9 @@ static inline void print_link_internal(
 
 	const char *const basename = getBasename(path);
 
+	Colour basename_colour = file_colour_esc[file->colour];
+	if (file->is_hln) basename_colour.style |= G_HARDLINK;
+
 	// print the arrow differently based on whether it's an apple link or normal symlink
 	printf("%s%ls", getcol(VALID_ARROW_COLOUR), arrow);
 
@@ -153,11 +156,11 @@ static inline void print_link_internal(
 		strncpy(dirname, path, (basename + 1) - path);
 
 		printEscdNameLen(dirname, LINK_PATH_COLOUR, false, line_len);
-		printEscdNameLen(basename + 1, file_colour_esc[file->colour], false, line_len);
+		printEscdNameLen(basename + 1, basename_colour, false, line_len);
 
 	} else {
 		// if we didn't find a basename, then the path is relative, and we should just print it all at once
-		printEscdNameLen(path, file_colour_esc[file->colour], false, line_len);
+		printEscdNameLen(path, basename_colour, false, line_len);
 	}
 
 	/* —— Print Suffix & Mount Info ——————————————————————————— */
