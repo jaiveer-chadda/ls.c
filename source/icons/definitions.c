@@ -64,7 +64,7 @@ const Icon DIRNAME_ICONS[] = {
 	{ ".trash"							, IC_DUSTBIN				}, // 
 	{ ".vol"							, IC_DISC_PLAYER			}, // 󰥠
 	{ ".vscode"							, IC_VSCODE					}, // 󰨞
-	{ ".vscode-shared"					, IC_VSC_SHARED				}, // 
+	{ ".vscode-shared"					, IC_VSCODIUM				}, // 
 
 	{ "__filepaths__"					, IC_DIR_TREE				}, // 󰙅
 
@@ -97,16 +97,16 @@ const Icon DIRNAME_ICONS[] = {
 	{ "command"							, IC_APPLE_CMD				}, // 󰘳
 	{ "commands"						, IC_APPLE_CMD				}, // 󰘳
 	{ "conda"							, IC_CONDA					}, // 
-	{ "config"							, IC_DIR_CONFIG				}, // 
+	{ "config"							, IC_DIR_CONFIG				}, // 󱁿
 	{ "configstore"						, IC_GEAR_COG				}, // 
-	{ "contacts"						, IC_DIR_CONTACTS			}, // 󰉌
+	{ "contacts"						, IC_DIR_USER				}, // 󰉌
 	{ "cores"							, IC_DUMPSTER				}, // 
-	{ "cron.d"							, IC_DIR_CONFIG				}, // 
-	{ "cron.daily"						, IC_DIR_CONFIG				}, // 
-	{ "cron.hourly"						, IC_DIR_CONFIG				}, // 
-	{ "cron.minutely"					, IC_DIR_CONFIG				}, // 
-	{ "cron.monthly"					, IC_DIR_CONFIG				}, // 
-	{ "cron.weekly"						, IC_DIR_CONFIG				}, // 
+	{ "cron.d"							, IC_DIR_CONFIG				}, // 󱁿
+	{ "cron.daily"						, IC_DIR_CONFIG				}, // 󱁿
+	{ "cron.hourly"						, IC_DIR_CONFIG				}, // 󱁿
+	{ "cron.minutely"					, IC_DIR_CONFIG				}, // 󱁿
+	{ "cron.monthly"					, IC_DIR_CONFIG				}, // 󱁿
+	{ "cron.weekly"						, IC_DIR_CONFIG				}, // 󱁿
 	{ "cs"								, IC_CHIP					}, // 
 	{ "debug"							, IC_BUG					}, // 
 	{ "debugging"						, IC_BUG					}, // 
@@ -119,7 +119,7 @@ const Icon DIRNAME_ICONS[] = {
 	{ "downloads"						, IC_DIR_DOWNLOAD			}, // 󰉍
 	{ "drop box"						, IC_DROPBOX				}, // 
 	{ "dropbox"							, IC_DROPBOX				}, // 
-	{ "etc"								, IC_DIR_ETC				}, // 󱧶
+	{ "etc"								, IC_DIR_FILE				}, // 󱧶
 	{ "expressvpn"						, IC_NETWORK				}, // 󰲝
 	{ "ey"								, IC_BUILDING				}, // 󱔟
 	{ "eza"								, IC_LIST_NUMBERED			}, // 󰉻
@@ -143,7 +143,7 @@ const Icon DIRNAME_ICONS[] = {
 	{ "hooks"							, IC_HOOK					}, // 󰛢
 	{ "house of lords"					, IC_CROWN					}, // 
 	{ "htop"							, IC_MONITOR_CONTENT		}, // 󰨇
-	{ "include"							, IC_DIR_CONFIG				}, // 
+	{ "include"							, IC_DIR_CONFIG				}, // 󱁿
 	{ "info"							, IC_DIR_INFO				}, // 󱂷
 	{ "ipython"							, IC_LANG_PYTHON			}, // 
 	{ "irb"								, IC_LANG_RUBY_ALT			}, // 
@@ -191,7 +191,7 @@ const Icon DIRNAME_ICONS[] = {
 	{ "origin"							, IC_DIR_HOME				}, // 󱂵
 	{ "out"								, IC_DIR_BUILD				}, // 󱧼
 	{ "pack"							, IC_DIR_MULT				}, // 󰉓
-	{ "pacman.d"						, IC_DIR_CONFIG				}, // 
+	{ "pacman.d"						, IC_DIR_CONFIG				}, // 󱁿
 	{ "pam.d"							, IC_DIR_KEY				}, // 󰢬
 	{ "pictures"						, IC_DIR_PICTURES			}, // 󰉏
 	{ "pip"								, IC_LANG_PYTHON_ALT		}, // 
@@ -208,7 +208,7 @@ const Icon DIRNAME_ICONS[] = {
 	{ "raycast"							, IC_DIAMOND				}, // 
 	{ "rbenv"							, IC_LANG_RUBY_ALT			}, // 
 	{ "rdoc"							, IC_LANG_RUBY				}, // 
-	{ "refs"							, IC_DIR_REFS				}, // 󱧬
+	{ "refs"							, IC_DIR_LEFT_RIGHT			}, // 󱧬
 	{ "regex"							, IC_LANG_REGEX				}, // 󰑑
 	{ "remotes"							, IC_REMOTES				}, // 󰌘
 	{ "resources"						, IC_DIR_FILE				}, // 󱂸
@@ -255,18 +255,22 @@ const Icon DIRNAME_ICONS[] = {
 	{ "vim"								, IC_VIM					}, // 
 	{ "volumes"							, IC_DISC_PLAYER			}, // 󰥠
 	{ "vs_code"							, IC_VSCODE					}, // 󰨞
-	{ "vsc-shared"						, IC_VSC_SHARED				}, // 
+	{ "vsc-shared"						, IC_VSCODIUM				}, // 
 	{ "vscode"							, IC_VSCODE					}, // 󰨞
-	{ "vscode-custom"					, IC_VSCODE					}, // 󰨞
-	{ "vscode-shared"					, IC_VSC_SHARED				}, // 
+	{ "vscode-custom"					, IC_VS						}, // 
+	{ "vscode-shared"					, IC_VSCODIUM				}, // 
 	{ "web"								, IC_WEB_GLOBE				}, // 󰖟
-	{ "xbps.d"							, IC_DIR_CONFIG				}, // 
+	{ "xbps.d"							, IC_DIR_CONFIG				}, // 󱁿
 	{ "xonsh"							, IC_SHEBANG				}, // 󱆃
-	{ "xorg.conf.d"						, IC_DIR_CONFIG				}, // 
+	{ "xorg.conf.d"						, IC_DIR_CONFIG				}, // 󱁿
 	{ "yazi"							, IC_DIR_TREE				}, // 󰙅
 	{ "ytop"							, IC_MONITOR_CONTENT		}, // 󰨇
 	{ "zsh"								, IC_LANG_ZSH				}, // 
 	{ "zsh-autocomplete"				, IC_LANG_ZSH_ALT			}, // 
+	{ "grammar"							, IC_CODESPELL				}, // 󰓆
+	{ "grammars"						, IC_CODESPELL				}, // 󰓆
+	{ "syntax"							, IC_CODESPELL				}, // 󰓆
+	{ "syntaxes"						, IC_CODESPELL				}, // 󰓆
 
 	END_OF_ICONS
 };
@@ -372,7 +376,8 @@ const Icon FILENAME_ICONS[] = {
 	{ ".viminfo"						, IC_VIM					}, // 
 	{ ".vimrc"							, IC_VIM					}, // 
 	{ ".vivaldi_reporting_data"			, IC_VIMEO					}, //   (looks similar enough to the vivaldi logo)
-	{ ".volumeicon.icns"				, IC_FILE_IMAGE				}, // 
+	{ ".volumeicon.icns"				, IC_FILE_IMAGE				}, // 󰈟
+	{ ".vscodeignore"					, IC_VSCODE					}, // 󰨞
 	{ ".xauthority"						, IC_XORG					}, // 
 	{ ".xinitrc"						, IC_XORG					}, // 
 	{ ".xresources"						, IC_XORG					}, // 
@@ -666,7 +671,7 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "applescript"						, IC_LANG_ASCPT				}, // 󰯂
 	{ "ar"								, IC_FILE_COMPRESSED		}, // 
 	{ "arj"								, IC_FILE_COMPRESSED		}, // 
-	{ "arw"								, IC_FILE_IMAGE				}, // 
+	{ "arw"								, IC_FILE_IMAGE				}, // 󰈟
 	{ "asc"								, IC_SHIELD_LOCK			}, // 󰦝
 	{ "asm"								, IC_LANG_ASSEMBLY			}, // 
 	{ "asp"								, IC_LANG_ASP				}, // 
@@ -674,7 +679,7 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "aup"								, IC_FILE_MUSIC				}, // 󰈣
 	{ "aup3"							, IC_FILE_MUSIC				}, // 󰈣
 	{ "avi"								, IC_VIDEOS					}, // 
-	{ "avif"							, IC_FILE_IMAGE				}, // 
+	{ "avif"							, IC_FILE_IMAGE				}, // 󰈟
 	{ "avro"							, IC_LANG_JSON				}, // 
 	{ "awk"								, IC_TERM_UNIX				}, // 󰆍
 	{ "bak"								, IC_FILE_BACKUP			}, // 󰤘
@@ -687,7 +692,7 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "bin"								, IC_FILE_BINARY			}, // 
 	{ "bkp"								, IC_FILE_BACKUP			}, // 󰁯
 	{ "blend"							, IC_BLENDER				}, // 󰂫
-	{ "bmp"								, IC_FILE_IMAGE				}, // 
+	{ "bmp"								, IC_FILE_IMAGE				}, // 󰈟
 	{ "br"								, IC_FILE_COMPRESSED		}, // 
 	{ "brd"								, IC_CIRCUIT_BOARD			}, // 
 	{ "brep"							, IC_FILE_CAD				}, // 󰻫
@@ -703,10 +708,10 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "cast"							, IC_VIDEOS					}, // 
 	{ "catpart"							, IC_FILE_CAD				}, // 󰻫
 	{ "catproduct"						, IC_FILE_CAD				}, // 󰻫
-	{ "cbr"								, IC_FILE_IMAGE				}, // 
-	{ "cbz"								, IC_FILE_IMAGE				}, // 
+	{ "cbr"								, IC_FILE_IMAGE				}, // 󰈟
+	{ "cbz"								, IC_FILE_IMAGE				}, // 󰈟
 	{ "cc"								, IC_LANG_CPP				}, // 
-	{ "cert"							, IC_FILE_LOCK				}, // 
+	{ "cert"							, IC_FILE_LOCK				}, // 󰈡
 	{ "cfg"								, IC_FILE_CONFIG			}, // 󱁻
 	{ "cjs"								, IC_LANG_JSCPT				}, // 
 	{ "class"							, IC_LANG_JAVA				}, // 
@@ -726,15 +731,15 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "cpio"							, IC_FILE_COMPRESSED		}, // 
 	{ "cpp"								, IC_LANG_CPP				}, // 
 	{ "cr"								, IC_LANG_CRYSTAL			}, // 
-	{ "cr2"								, IC_FILE_IMAGE				}, // 
+	{ "cr2"								, IC_FILE_IMAGE				}, // 󰈟
 	{ "crdownload"						, IC_DOWNLOAD				}, // 󰇚
-	{ "crt"								, IC_FILE_LOCK				}, // 
+	{ "crt"								, IC_FILE_LOCK				}, // 󰈡
 	{ "cs"								, IC_LANG_CSHARP			}, // 󰌛
 	{ "csh"								, IC_TERM_UNIX				}, // 󰆍
 	{ "cshtml"							, IC_AT_SIGN				}, // 
 	{ "csproj"							, IC_LANG_CSHARP			}, // 󰌛
 	{ "css"								, IC_LANG_CSS3				}, // 
-	{ "csv"								, IC_FILE_CSV				}, // 
+	{ "csv"								, IC_FILE_COMMA				}, // 󰈘
 	{ "csx"								, IC_LANG_CSHARP			}, // 󰌛
 	{ "cts"								, IC_LANG_TSCPT				}, // 
 	{ "cu"								, IC_CUDA					}, // 
@@ -751,21 +756,21 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "di"								, IC_LANG_D					}, // 
 	{ "dic"								, IC_BOOK_OPEN				}, // 
 	{ "diff"							, IC_PLUS_MINUS				}, // 
-	{ "djv"								, IC_FILE_MS_WORD			}, // 
-	{ "djvu"							, IC_FILE_MS_WORD			}, // 
+	{ "djv"								, IC_FILE_MS_WORD			}, // 󰈬
+	{ "djvu"							, IC_FILE_MS_WORD			}, // 󰈬
 	{ "dll"								, IC_BANK					}, // 
 	{ "dmg"								, IC_DISC					}, // 
-	{ "doc"								, IC_FILE_MS_WORD			}, // 
+	{ "doc"								, IC_FILE_MS_WORD			}, // 󰈬
 	{ "dockerfile"						, IC_DOCKER					}, // 
 	{ "dockerignore"					, IC_DOCKER					}, // 
-	{ "docm"							, IC_FILE_MS_WORD			}, // 
-	{ "docx"							, IC_FILE_MS_WORD			}, // 
+	{ "docm"							, IC_FILE_MS_WORD			}, // 󰈬
+	{ "docx"							, IC_FILE_MS_WORD			}, // 󰈬
 	{ "dot"								, IC_GRAPH					}, // 󱁉
 	{ "download"						, IC_DOWNLOAD				}, // 󰇚
 	{ "drawio"							, IC_DRAWIO					}, // 
 	{ "dtb"								, IC_DEVELOPER_BOARD		}, // 󰚗
 	{ "dump"							, IC_DATABASE				}, // 
-	{ "dvi"								, IC_FILE_IMAGE				}, // 
+	{ "dvi"								, IC_FILE_IMAGE				}, // 󰈟
 	{ "dwg"								, IC_FILE_CAD				}, // 󰻫
 	{ "dxf"								, IC_FILE_CAD				}, // 󰻫
 	{ "dylib"							, IC_APPLE					}, // 
@@ -834,12 +839,12 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "gbs"								, IC_CIRCUIT_BOARD			}, // 
 	{ "gcode"							, IC_LANG_GCODE				}, // 󰫴
 	{ "gd"								, IC_GODOT					}, // 
-	{ "gdoc"							, IC_FILE_MS_WORD			}, // 
+	{ "gdoc"							, IC_FILE_MS_WORD			}, // 󰈬
 	{ "gem"								, IC_LANG_RUBY				}, // 
 	{ "gemfile"							, IC_LANG_RUBY				}, // 
 	{ "gemspec"							, IC_LANG_RUBY				}, // 
 	{ "gform"							, IC_GFORM					}, // 
-	{ "gif"								, IC_FILE_IMAGE				}, // 
+	{ "gif"								, IC_FILE_IMAGE				}, // 󰈟
 	{ "git"								, IC_GIT					}, // 󰊢
 	{ "glade"							, IC_MONITOR_SCREENSHOT		}, // 󰹑
 	{ "gleam"							, IC_LANG_GLEAM				}, // 󰦥
@@ -855,8 +860,8 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "gresource"						, IC_GTK					}, // 
 	{ "groovy"							, IC_LANG_GROOVY			}, // 
 	{ "gs2"								, IC_FONTFORGE				}, // 
-	{ "gsheet"							, IC_FILE_MS_EXCEL			}, // 
-	{ "gslides"							, IC_FILE_MS_PPTX			}, // 
+	{ "gsheet"							, IC_FILE_MS_EXCEL			}, // 󰈛
+	{ "gslides"							, IC_FILE_MS_PPTX			}, // 󰈧
 	{ "gtl"								, IC_CIRCUIT_BOARD			}, // 
 	{ "gto"								, IC_CIRCUIT_BOARD			}, // 
 	{ "gtp"								, IC_CIRCUIT_BOARD			}, // 
@@ -871,9 +876,9 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "haml"							, IC_LANG_HAML				}, // 
 	{ "hbs"								, IC_MOUSTACHE				}, // 
 	{ "hc"								, IC_LANG_HOLYC				}, // 󰂢
-	{ "heic"							, IC_FILE_IMAGE				}, // 
+	{ "heic"							, IC_FILE_IMAGE				}, // 󰈟
 	{ "heics"							, IC_VIDEOS					}, // 
-	{ "heif"							, IC_FILE_IMAGE				}, // 
+	{ "heif"							, IC_FILE_IMAGE				}, // 󰈟
 	{ "hex"								, IC_HEX					}, // 󱊧
 	{ "hh"								, IC_LANG_CPP				}, // 
 	{ "hi"								, IC_FILE_BINARY			}, // 
@@ -887,7 +892,7 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "ical"							, IC_CALENDAR				}, // 
 	{ "icalendar"						, IC_CALENDAR				}, // 
 	{ "icns"							, IC_ICONS					}, // 
-	{ "ico"								, IC_FILE_IMAGE				}, // 
+	{ "ico"								, IC_FILE_IMAGE				}, // 󰈟
 	{ "ics"								, IC_CALENDAR				}, // 
 	{ "ifb"								, IC_CALENDAR				}, // 
 	{ "ifc"								, IC_FILE_CAD				}, // 󰻫
@@ -906,29 +911,29 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "ipt"								, IC_FILE_CAD				}, // 󰻫
 	{ "ipynb"							, IC_NOTEBOOK				}, // 
 	{ "iso"								, IC_DISC					}, // 
-	{ "j2c"								, IC_FILE_IMAGE				}, // 
-	{ "j2k"								, IC_FILE_IMAGE				}, // 
+	{ "j2c"								, IC_FILE_IMAGE				}, // 󰈟
+	{ "j2k"								, IC_FILE_IMAGE				}, // 󰈟
 	{ "jad"								, IC_LANG_JAVA				}, // 
 	{ "jar"								, IC_LANG_JAVA				}, // 
 	{ "java"							, IC_LANG_JAVA				}, // 
-	{ "jfi"								, IC_FILE_IMAGE				}, // 
-	{ "jfif"							, IC_FILE_IMAGE				}, // 
-	{ "jif"								, IC_FILE_IMAGE				}, // 
+	{ "jfi"								, IC_FILE_IMAGE				}, // 󰈟
+	{ "jfif"							, IC_FILE_IMAGE				}, // 󰈟
+	{ "jif"								, IC_FILE_IMAGE				}, // 󰈟
 	{ "jl"								, IC_LANG_JULIA				}, // 
 	{ "jmd"								, IC_LANG_MARKDOWN			}, // 
-	{ "jp2"								, IC_FILE_IMAGE				}, // 
-	{ "jpe"								, IC_FILE_IMAGE				}, // 
-	{ "jpeg"							, IC_FILE_IMAGE				}, // 
-	{ "jpf"								, IC_FILE_IMAGE				}, // 
-	{ "jpg"								, IC_FILE_IMAGE				}, // 
-	{ "jpx"								, IC_FILE_IMAGE				}, // 
+	{ "jp2"								, IC_FILE_IMAGE				}, // 󰈟
+	{ "jpe"								, IC_FILE_IMAGE				}, // 󰈟
+	{ "jpeg"							, IC_FILE_IMAGE				}, // 󰈟
+	{ "jpf"								, IC_FILE_IMAGE				}, // 󰈟
+	{ "jpg"								, IC_FILE_IMAGE				}, // 󰈟
+	{ "jpx"								, IC_FILE_IMAGE				}, // 󰈟
 	{ "js"								, IC_LANG_JSCPT				}, // 
 	{ "json"							, IC_LANG_JSON				}, // 
 	{ "json5"							, IC_LANG_JSON				}, // 
 	{ "jsonc"							, IC_LANG_JSON				}, // 
 	{ "jsx"								, IC_LANG_JS_REACT			}, // 
 	{ "jwmrc"							, IC_JWM					}, // 
-	{ "jxl"								, IC_FILE_IMAGE				}, // 
+	{ "jxl"								, IC_FILE_IMAGE				}, // 󰈟
 	{ "kbx"								, IC_SHIELD_KEY				}, // 󰯄
 	{ "kdb"								, IC_LOCK_CIRCLE			}, // 
 	{ "kdbx"							, IC_LOCK_CIRCLE			}, // 
@@ -1018,7 +1023,7 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "mss"								, IC_MUSIC_STYLE			}, // 󰽻
 	{ "mts"								, IC_LANG_TSCPT				}, // 
 	{ "mustache"						, IC_MOUSTACHE				}, // 
-	{ "nef"								, IC_FILE_IMAGE				}, // 
+	{ "nef"								, IC_FILE_IMAGE				}, // 󰈟
 	{ "nfo"								, IC_INFO					}, // 
 	{ "nim"								, IC_LANG_NIM				}, // 
 	{ "nimble"							, IC_LANG_NIM				}, // 
@@ -1047,7 +1052,7 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "opml"							, IC_LANG_XML				}, // 󰗀
 	{ "opus"							, IC_MUSIC_QUAVERS			}, // 
 	{ "ordering"						, IC_LIST_ALPHABETICAL		}, // 󰈍
-	{ "orf"								, IC_FILE_IMAGE				}, // 
+	{ "orf"								, IC_FILE_IMAGE				}, // 󰈟
 	{ "org"								, IC_ORG					}, // 
 	{ "otf"								, IC_FONT					}, // 
 	{ "out"								, IC_PIPE					}, // 󰟥
@@ -1055,13 +1060,13 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "par"								, IC_FILE_COMPRESSED		}, // 
 	{ "part"							, IC_DOWNLOAD				}, // 󰇚
 	{ "patch"							, IC_PLUS_MINUS				}, // 
-	{ "pbm"								, IC_FILE_IMAGE				}, // 
+	{ "pbm"								, IC_FILE_IMAGE				}, // 󰈟
 	{ "pcbdoc"							, IC_CIRCUIT_BOARD			}, // 
 	{ "pcm"								, IC_MUSIC_QUAVERS			}, // 
 	{ "pdf"								, IC_FILE_PDF				}, // 
 	{ "pem"								, IC_KEY_OUTLINE_DIAGONAL	}, // 
 	{ "pfx"								, IC_KEY_OUTLINE_DIAGONAL	}, // 
-	{ "pgm"								, IC_FILE_IMAGE				}, // 
+	{ "pgm"								, IC_FILE_IMAGE				}, // 󰈟
 	{ "phar"							, IC_LANG_PHP				}, // 
 	{ "php"								, IC_LANG_PHP				}, // 
 	{ "pipe"							, IC_PIPE					}, // 󰟥
@@ -1072,19 +1077,19 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "plx"								, IC_LANG_PERL				}, // 
 	{ "ply"								, IC_3D_PRINTER				}, // 󰆧
 	{ "pm"								, IC_LANG_PERL				}, // 
-	{ "png"								, IC_FILE_IMAGE				}, // 
-	{ "pnm"								, IC_FILE_IMAGE				}, // 
+	{ "png"								, IC_FILE_IMAGE				}, // 󰈟
+	{ "pnm"								, IC_FILE_IMAGE				}, // 󰈟
 	{ "po"								, IC_TRANSLATION			}, // 󰗊
 	{ "pod"								, IC_LANG_PERL				}, // 
 	{ "pot"								, IC_TRANSLATION			}, // 󰗊
 	{ "pov"								, IC_LASER					}, // 󱒄
 	{ "pp"								, IC_PUPPET					}, // 
 	{ "ppd"								, IC_PRINTER				}, // 󰐪
-	{ "ppm"								, IC_FILE_IMAGE				}, // 
-	{ "pps"								, IC_FILE_MS_PPTX			}, // 
-	{ "ppsx"							, IC_FILE_MS_PPTX			}, // 
-	{ "ppt"								, IC_FILE_MS_PPTX			}, // 
-	{ "pptx"							, IC_FILE_MS_PPTX			}, // 
+	{ "ppm"								, IC_FILE_IMAGE				}, // 󰈟
+	{ "pps"								, IC_FILE_MS_PPTX			}, // 󰈧
+	{ "ppsx"							, IC_FILE_MS_PPTX			}, // 󰈧
+	{ "ppt"								, IC_FILE_MS_PPTX			}, // 󰈧
+	{ "pptx"							, IC_FILE_MS_PPTX			}, // 󰈧
 	{ "prjpcb"							, IC_CIRCUIT_BOARD			}, // 
 	{ "procfile"						, IC_LANG_RUBY				}, // 
 	{ "properties"						, IC_LANG_JSON				}, // 
@@ -1100,7 +1105,7 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "pub"								, IC_KEY_OUTLINE			}, // 󰷖
 	{ "purs"							, IC_LANG_PURESCRIPT		}, // 
 	{ "pxd"								, IC_LANG_PYTHON			}, // 
-	{ "pxm"								, IC_FILE_IMAGE				}, // 
+	{ "pxm"								, IC_FILE_IMAGE				}, // 󰈟
 	{ "py"								, IC_LANG_PYTHON			}, // 
 	{ "pyc"								, IC_LANG_PYTHON			}, // 
 	{ "pyd"								, IC_LANG_PYTHON			}, // 
@@ -1119,7 +1124,7 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "rake"							, IC_LANG_RUBY_ALT			}, // 
 	{ "rakefile"						, IC_LANG_RUBY_ALT			}, // 
 	{ "rar"								, IC_FILE_COMPRESSED		}, // 
-	{ "raw"								, IC_FILE_IMAGE				}, // 
+	{ "raw"								, IC_FILE_IMAGE				}, // 󰈟
 	{ "razor"							, IC_AT_SIGN				}, // 
 	{ "rb"								, IC_LANG_RUBY				}, // 
 	{ "rdata"							, IC_LANG_R					}, // 
@@ -1140,8 +1145,8 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "rspec_parallel"					, IC_LANG_RUBY				}, // 
 	{ "rspec_status"					, IC_LANG_RUBY				}, // 
 	{ "rss"								, IC_RSS					}, // 
-	{ "rst"								, IC_FILE_TEXT				}, // 
-	{ "rtf"								, IC_FILE_TEXT				}, // 
+	{ "rst"								, IC_FILE_TEXT				}, // 󰈙
+	{ "rtf"								, IC_FILE_TEXT				}, // 󰈙
 	{ "ru"								, IC_LANG_RUBY				}, // 
 	{ "rubydoc"							, IC_LANG_RBRAILS			}, // 
 	{ "s"								, IC_LANG_ASSEMBLY			}, // 
@@ -1229,8 +1234,8 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "tfstate"							, IC_TERRAFORM				}, // 󱁢
 	{ "tfvars"							, IC_TERRAFORM				}, // 󱁢
 	{ "tgz"								, IC_FILE_COMPRESSED		}, // 
-	{ "tif"								, IC_FILE_IMAGE				}, // 
-	{ "tiff"							, IC_FILE_IMAGE				}, // 
+	{ "tif"								, IC_FILE_IMAGE				}, // 󰈟
+	{ "tiff"							, IC_FILE_IMAGE				}, // 󰈟
 	{ "tlz"								, IC_FILE_COMPRESSED		}, // 
 	{ "tml"								, IC_FILE_CONFIG			}, // 󱁻
 	{ "tmp"								, IC_FILE_HIDDEN			}, // 󰘓
@@ -1240,12 +1245,12 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "tres"							, IC_GODOT					}, // 
 	{ "ts"								, IC_LANG_TSCPT				}, // 
 	{ "tscn"							, IC_GODOT					}, // 
-	{ "tsv"								, IC_FILE_MS_EXCEL			}, // 
+	{ "tsv"								, IC_FILE_COMMA				}, // 󰈘
 	{ "tsx"								, IC_LANG_JS_REACT			}, // 
 	{ "ttc"								, IC_FONT					}, // 
 	{ "ttf"								, IC_FONT					}, // 
 	{ "twig"							, IC_LANG_PHP_TWIG			}, // 
-	{ "txt"								, IC_FILE_TEXT				}, // 
+	{ "txt"								, IC_FILE_TEXT				}, // 󰈙
 	{ "txz"								, IC_FILE_COMPRESSED		}, // 
 	{ "typ"								, IC_LANG_TYPST				}, // 
 	{ "typed"							, IC_KEYBOARD				}, // 
@@ -1262,18 +1267,18 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "vhd"								, IC_DISC					}, // 
 	{ "vhdl"							, IC_LANG_HDL				}, // 󰍛
 	{ "vhs"								, IC_VHS					}, // 󰨛
-	{ "vi"								, IC_VI						}, // 
+	{ "vi"								, IC_LABVIEW				}, // 
 	{ "video"							, IC_VIDEOS					}, // 
 	{ "vim"								, IC_VIM					}, // 
 	{ "vmdk"							, IC_DISC					}, // 
 	{ "vob"								, IC_VIDEOS					}, // 
-	{ "vsix"							, IC_VSIX					}, // 
+	{ "vsix"							, IC_VS						}, // 
 	{ "vue"								, IC_LANG_JS_VUE			}, // 󰡄
 	{ "war"								, IC_LANG_JAVA				}, // 
 	{ "wav"								, IC_MUSIC_QUAVERS			}, // 
 	{ "webm"							, IC_VIDEOS					}, // 
 	{ "webmanifest"						, IC_LANG_JSON				}, // 
-	{ "webp"							, IC_FILE_IMAGE				}, // 
+	{ "webp"							, IC_FILE_IMAGE				}, // 󰈟
 	{ "whl"								, IC_LANG_PYTHON			}, // 
 	{ "windows"							, IC_OS_WINDOWS				}, // 
 	{ "wma"								, IC_MUSIC_QUAVERS			}, // 
@@ -1290,13 +1295,13 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "xci"								, IC_SWITCH					}, // 󰟡
 	{ "xcplayground"					, IC_LANG_SWIFT				}, // 
 	{ "xhtml"							, IC_LANG_HTML5				}, // 
-	{ "xlr"								, IC_FILE_MS_EXCEL			}, // 
-	{ "xls"								, IC_FILE_MS_EXCEL			}, // 
-	{ "xlsm"							, IC_FILE_MS_EXCEL			}, // 
-	{ "xlsx"							, IC_FILE_MS_EXCEL			}, // 
+	{ "xlr"								, IC_FILE_MS_EXCEL			}, // 󰈛
+	{ "xls"								, IC_FILE_MS_EXCEL			}, // 󰈛
+	{ "xlsm"							, IC_FILE_MS_EXCEL			}, // 󰈛
+	{ "xlsx"							, IC_FILE_MS_EXCEL			}, // 󰈛
 	{ "xml"								, IC_LANG_XML				}, // 󰗀
 	{ "xpi"								, IC_2X2_SQUARES			}, // 
-	{ "xpm"								, IC_FILE_IMAGE				}, // 
+	{ "xpm"								, IC_FILE_IMAGE				}, // 󰈟
 	{ "xsl"								, IC_LANG_XML				}, // 󰗀
 	{ "xul"								, IC_LANG_XML				}, // 󰗀
 	{ "xz"								, IC_FILE_COMPRESSED		}, // 

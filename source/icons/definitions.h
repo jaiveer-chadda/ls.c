@@ -8,26 +8,26 @@
 /** The icon displayed when the value of an icon is `NO_ICON`/`((icon_t)L'\0')`. */
 #define IC_ERROR					L''
 #define IC_ELOOP					L''
-#define IC_DIR_ERROR				L'󱧸'
+#define IC_DIR_ERROR				L'󱧸' // 󱧸 / 󱧹
 
 /* —— Generic —————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-#define IC_FILE						L'' // 
-#define IC_FILE_UNKNOWN				L'󰡯' // 󰡯
+#define IC_FILE						L'' //  / 󰈤
+#define IC_FILE_UNKNOWN				L'󰡯' // 󰡯 / 󱀶
 
-#define IC_FOLDER					L'󰉋' // 󰉋
-#define IC_FOLDER_OPEN				L'󰝰' // 󰝰
+#define IC_FOLDER					L'󰉋' // 󰉋 / 󰉖
+#define IC_FOLDER_OPEN				L'󰝰' // 󰝰 / 󰷏
 
 /* —— File Types ——————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-#define IC_FIFO						L'󰢪' // or   󰤼  󰟥  󰞘  ⇌  ⇆  ⇉  ↔
-#define IC_CHRDEV					L'󰥛' // or 󰬊  󰈍  
-#define IC_BLKDEV					L'' // or 󰬉      
-#define IC_SYMLINK					L'󰪹' // or 󱚂  󱪓      󱅷
-#define IC_SYMLINK_DIR				L'󰉒' // or 󱧮  󱧯    
-#define IC_SOCKET					L'󱇰' // or 󱇰  󰟨
-#define IC_WHITEOUT					L'󰟢' // or 󰉘  󰮘
-#define IC_MOUNT_POINT				L'󱋤' // or 󰉉  󱇰  󱊞  󱛟    󰡰
+#define IC_FIFO						L'󰢪' // 󰢪			or   󰤼  󰟥  󰞘  ⇌  ⇆  ⇉  ↔
+#define IC_CHRDEV					L'󰥛' //			or 󰬊  󰈍  
+#define IC_BLKDEV					L'' //			or 󰬉      
+#define IC_SYMLINK					L'󰪹' // 󰪹 / 󱀱	or 󱚂  󱪓      󱅷
+#define IC_SYMLINK_DIR				L'󰉒' // 󰉒 / 󱉆			or 󱧮  󱧯    
+#define IC_SOCKET					L'󱇰' //			or 󱇰  󰟨
+#define IC_WHITEOUT					L'󰟢' //			or 󰉘  󰮘
+#define IC_MOUNT_POINT				L'󱋤' //			or 󰉉  󱇰  󱊞  󱛟    󰡰
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 /* —— Languages ———————————————————————————————————————————————————————————————————————————————————————————————————— */
@@ -174,15 +174,15 @@
 
 /* —— Computer-Based Representations ——————————————————————————————————————————————————————————————————————————————— */
 
-#define IC_NETWORK					L'󰲝'
-#define IC_SERVER_PROCESS			L''
-#define IC_SHARE					L'' // or 󱒃    󱇴 󱆭  󰒗 󱔔  
-#define IC_SUBTITLE					L'󰨖'
+#define IC_NETWORK					L'󰲝' // 󰛳 / 󰲝
+#define IC_SERVER_PROCESS			L'' //			[cod-server_process]
+#define IC_SHARE					L'' //			[cod-share] // or 󱒃    󱇴 󱆭  󰒗 󱔔  
+#define IC_SUBTITLE					L'󰨖' // 󰨖 / 󰨗
 #define IC_TERM_UNIX				L'󰆍'
-#define IC_TERM_WINDOWS				L''
-#define IC_TEXT_BOX					L'󰈚'
-#define IC_TIMELINE					L'󰯑'
-#define IC_TIMELINE_CLOCK			L'󱇻'
+#define IC_TERM_WINDOWS				L'' //			[cod-terminal_cmd]
+#define IC_TEXT_BOX					L'󰈚' // 󰈚 / 󰧭
+#define IC_TIMELINE					L'󰯑' // 󰯑 / 󰯒
+#define IC_TIMELINE_CLOCK			L'󱇻' // 󱇻 / 󱇼
 
 /* —— Database Tools ——————————————————————————————————————————————————————————————————————————————————————————————— */
 
@@ -191,65 +191,63 @@
 
 /* —— Files ———————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-#define IC_FILE_BACKUP				L'󰤘'
-#define IC_FILE_BINARY				L''
-#define IC_FILE_CAD					L'󰻫'
-#define IC_FILE_COMPRESSED			L''
-#define IC_FILE_CONFIG				L'󱁻'
-#define IC_FILE_CSV					L''
-#define IC_FILE_HIDDEN				L'󰘓'
-#define IC_FILE_IMAGE				L''
-#define IC_FILE_LO_CALC				L''
-#define IC_FILE_LO_DRAW				L''
-#define IC_FILE_LO_IMPRESS			L''
-#define IC_FILE_LO_MATHS			L''
-#define IC_FILE_LO_WRITER			L''
-#define IC_FILE_LOCK				L''
-#define IC_FILE_MINUS				L'󱪛'
-#define IC_FILE_MS_EXCEL			L''
-#define IC_FILE_MS_PPTX				L''
-#define IC_FILE_MS_WORD				L''
-#define IC_FILE_MULTIPLE			L'󰈢'
-#define IC_FILE_MUSIC				L'󰈣'
-#define IC_FILE_PDF					L''
-#define IC_FILE_PLUS				L'󱪝'
-#define IC_FILE_SIGNED				L'󱧃'
-#define IC_FILE_TEXT				L''
-#define IC_FILE_URL					L'󱅷'
+#define IC_FILE_BACKUP				L'󰤘' // 󰤘 / 󰕁
+#define IC_FILE_BINARY				L'' //		 	 [oct-file_binary]
+#define IC_FILE_CAD					L'󰻫' // 󰻫
+#define IC_FILE_COMMA				L'󰈘' // 󰈘 / 󰺥
+#define IC_FILE_COMPRESSED			L'' //			 [oct-file_zip]
+#define IC_FILE_CONFIG				L'󱁻' // 󱁻 / 󱁼
+#define IC_FILE_HIDDEN				L'󰘓' // 󰘓
+#define IC_FILE_IMAGE				L'󰈟' // 󰈟 / 󰺰
+#define IC_FILE_LO_CALC				L'' // 		 [linux-libreofficecalc]
+#define IC_FILE_LO_DRAW				L'' // 		 [linux-libreofficedraw]
+#define IC_FILE_LO_IMPRESS			L'' // 		 [linux-libreofficeimpress]
+#define IC_FILE_LO_MATHS			L'' // 		 [linux-libreofficemath]
+#define IC_FILE_LO_WRITER			L'' // 		 [linux-libreofficewriter]
+#define IC_FILE_LOCK				L'󰈡' // 󰈡 / 󱀰
+#define IC_FILE_MINUS				L'󱪛' // 󱪛 / 󱪜
+#define IC_FILE_MS_EXCEL			L'󰈛' // 󰈛 / 󱀭
+#define IC_FILE_MS_PPTX				L'󰈧' // 󰈧 / 󱀵
+#define IC_FILE_MS_WORD				L'󰈬' // 󰈬 / 󱀾
+#define IC_FILE_MULTIPLE			L'󰈢' // 󰈢 / 󱀲
+#define IC_FILE_MUSIC				L'󰈣' // 󰈣 / 󰸪
+#define IC_FILE_PDF					L'' // 		 [fa-file_pdf]
+#define IC_FILE_PLUS				L'󱪝' // 󱪝 / 󱪞
+#define IC_FILE_SIGNED				L'󱧃' // 󱧃		   // or 󱇧 / 󱇨
+#define IC_FILE_TEXT				L'󰈙' // 󰈙 / 󰧮
+#define IC_FILE_URL					L'󱅷' // 󱅷 / 󱅸
 
 /* —— Folders —————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-#define IC_DIR_BACKUP				L'󰝉'
-#define IC_DIR_BUILD				L'󱧼'
-#define IC_DIR_CONFIG				L''
-#define IC_DIR_CONTACTS				L'󰉌'
-#define IC_DIR_DOCUMENT				L'󰲂'
-#define IC_DIR_DOWNLOAD				L'󰉍'
-#define IC_DIR_ETC					L'󱧶'
-#define IC_DIR_FILE					L'󱧶'
-#define IC_DIR_GIT					L''
-#define IC_DIR_GITHUB				L''
-#define IC_DIR_HASH					L'󰴉'
-#define IC_DIR_HIDDEN				L'󱞞'
-#define IC_DIR_HOME					L'󱂵'
-#define IC_DIR_INFO					L'󱂷'
-#define IC_DIR_KEY					L'󰢬'
-#define IC_DIR_MARKER				L'󱉭'
-#define IC_DIR_MULT					L'󰉓'
-#define IC_DIR_MUSIC				L'󱍙'
-#define IC_DIR_NPM					L''
-#define IC_DIR_OBJECTS				L'󱋣'
-#define IC_DIR_OUTLINE_OFF			L'󱧹'
-#define IC_DIR_PENCIL				L'󰣞'
-#define IC_DIR_PICTURES				L'󰉏'
-#define IC_DIR_QUESTION				L'󱧋'
-#define IC_DIR_REFS					L'󱧬'
-#define IC_DIR_SHARE				L'󱧳' // or 󱧰 󱧳 󱆭
-#define IC_DIR_STAR					L'󰚝'
-#define IC_DIR_STAR_MULT			L'󱏓'
-#define IC_DIR_TEMP					L'󰪺'
-#define IC_DIR_TREE					L'󰙅'
-#define IC_DIR_USER					L'󰉌'
+#define IC_DIR_BACKUP				L'󰝉' // 󰝉 / 󰕂
+#define IC_DIR_BUILD				L'󱧼' // 󱧼 / 󱧽
+#define IC_DIR_CONFIG				L'󱁿' // 󱁿 / 󱂀
+#define IC_DIR_DOCUMENT				L'󰲂' // 󰲂 / 󰲃
+#define IC_DIR_DOWNLOAD				L'󰉍' // 󰉍 / 󱃩
+#define IC_DIR_FILE					L'󱧶' // 󱧶 / 󱧷
+#define IC_DIR_GIT					L'' // 		 [custom-folder_git]
+#define IC_DIR_GITHUB				L'' // 		 [custom-folder_github]
+#define IC_DIR_HASH					L'󰴉' // 󰴉 / 󰴊
+#define IC_DIR_HIDDEN				L'󱞞' // 󱞞 
+#define IC_DIR_HOME					L'󱂵' // 󱂵 / 󱂶
+#define IC_DIR_INFO					L'󱂷' // 󱂷 / 󱂸
+#define IC_DIR_KEY					L'󰢬' // 󰢬 / 󱃬
+#define IC_DIR_LEFT_RIGHT			L'󱧬' // 󱧬 / 󱧭
+#define IC_DIR_MARKER				L'󱉭' // 󱉭 / 󱉮
+#define IC_DIR_MULT					L'󰉓' // 󰉓 / 󰉕
+#define IC_DIR_MUSIC				L'󱍙' // 󱍙 / 󱍚
+#define IC_DIR_NPM					L'' // 		 [custom-folder_npm]
+#define IC_DIR_OBJECTS				L'󱋣' // 󱋣 / 󱋤
+#define IC_DIR_OUTLINE_OFF			L'󱧹' // 󱧸 / 󱧹
+#define IC_DIR_PENCIL				L'󰣞' // 󰣞 / 󰷎
+#define IC_DIR_PICTURES				L'󰉏' // 󰉏		   // also 󰥶
+#define IC_DIR_QUESTION				L'󱧋' // 󱧊 / 󱧋
+#define IC_DIR_SHARE				L'󱧳' // 󱧰 / 󱧳	// or 󱧰 󱧳 󱆭
+#define IC_DIR_STAR					L'󰚝' // 󰚝 / 󰮟
+#define IC_DIR_STAR_MULT			L'󱏓' // 󱏓 / 󱏔
+#define IC_DIR_TEMP					L'󰪺' // 󰪺 / 󰪻
+#define IC_DIR_TREE					L'󰙅' // 󰙅 / 󱏒
+#define IC_DIR_USER					L'󰉌' // 󰉌 / 󰮜
 
 /* —— Gaming / Social —————————————————————————————————————————————————————————————————————————————————————————————— */
 
@@ -499,15 +497,15 @@
 #define IC_ATOM						L''
 #define IC_EMACS					L''
 #define IC_INTELLIJ					L''
+#define IC_LABVIEW					L''
 #define IC_NANO						L''
 #define IC_NEOVIM					L''
 #define IC_ORG						L'' // emacs addon
 #define IC_SUBLIME					L''
-#define IC_VI						L''
 #define IC_VIM						L''
+#define IC_VS						L'' // or 󰘐
 #define IC_VSCODE					L'󰨞'
-#define IC_VSC_SHARED				L'' // or 
-#define IC_VSIX						L''
+#define IC_VSCODIUM					L'' // or 
 
 /* —— UI / GUI Managers ———————————————————————————————————————————————————————————————————————————————————————————— */
 
