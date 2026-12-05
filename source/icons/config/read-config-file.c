@@ -110,15 +110,15 @@ static inline int8_t parseEscapeSeq(char *const bufptr, const char *const p_back
 	/* ——————————————————————————————————————————————————————————————— */
 
 	switch(*chr) {
-		case'\\': *bufptr ='\\'; return 1;
-		case 'a': *bufptr = 'A'; return 1;
-		case 'b': *bufptr = 'B'; return 1;
-		case 't': *bufptr = 'T'; return 1;
-		case 'n': *bufptr = 'N'; return 1;
-		case 'v': *bufptr = 'V'; return 1;
-		case 'f': *bufptr = 'F'; return 1;
-		case 'r': *bufptr = 'R'; return 1;
-		case 'e': *bufptr = 'E'; return 1;
+		case'\\': *bufptr = '\\' ; return 1;
+		case 'a': *bufptr = '\a' ; return 1;
+		case 'b': *bufptr = '\b' ; return 1;
+		case 't': *bufptr = '\t' ; return 1;
+		case 'n': *bufptr = '\n' ; return 1;
+		case 'v': *bufptr = '\v' ; return 1;
+		case 'f': *bufptr = '\f' ; return 1;
+		case 'r': *bufptr = '\r' ; return 1;
+		case 'e': *bufptr = '\33'; return 1;
 
 		case 'x': maxlen = 2; goto hex_esc;
 		case 'u': maxlen = 4; goto hex_esc;
