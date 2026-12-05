@@ -3,7 +3,6 @@
  * @file main.c
  */
 
-#include <stdio.h> // printf()
 #include <string.h> // strrchr()
 #include <locale.h> // setlocale()
 
@@ -11,6 +10,7 @@
 #include "strings.h" // strends()
 #include "debugging.h" // initDebugging(), debug()
 
+#include "icons/icons.h" // deinitIconConfig()
 #include "model/global.h" // argv0
 #include "sorting/sort.h" // sortFiles()
 #include "output/output.h" // printFile()
@@ -102,6 +102,7 @@ int main(const int argc, char *argv[]) {
 	freeInums();
 	freeGitState();
 	freeFirmlinks();
+	deinitIconConfig();
 
 	/* —— Return ————————————————————————————————————————————————————————————————————————————————— */
 

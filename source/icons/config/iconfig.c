@@ -1,12 +1,17 @@
 /// @file icons/config/iconfig.c
 
+#include "malloc.h"
 #include "iconfig.h"
 #include "debugging.h"
+
+/* ——————————————————————————————————————————————————————————————— */
+
+Icon *ICON_DEFINITIONS = NULL;
+size_t ICON_DEFS_COUNT = 0;
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 void initIconConfig(void) {
-	// exit(0);
 	// return;
 
 	static bool did_init = false;
@@ -19,13 +24,21 @@ void initIconConfig(void) {
 	const char *const config_path = getIconConfigPath();
 	if (!config_path) return;
 
+	/* ——————————————————————————————————————————————————————————————— */
+
 	const bool read_success = readIconConfigFile(config_path);
 	if (!read_success) return;
 
 	/* ——————————————————————————————————————————————————————————————— */
 
-	// fflush(stdout); fflush(stderr); dline();
 	// exit(0);
+}
+
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+void deinitIconConfig(void) {
+	for (size_t i = 0; i < ICON_DEFS_COUNT; i++) efree(ICON_DEFINITIONS[i].pattern);
+	efree(ICON_DEFINITIONS);
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */

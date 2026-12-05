@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "malloc.h"
+#include "iconfig.h"
 #include "debugging.h"
 #include "icons/icons.h"
 #include "model/global.h"
@@ -156,7 +158,7 @@ hex_esc:
 /* —— parseByte() —————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 enum ParsingState parseByte(
-	char linebuf[BUFSIZE], char namebuf[BUFSIZE], size_t *const pat_raw_len, size_t *const pat_trim_len,
+	char linebuf[BUFSIZE], char patbuf[BUFSIZE], size_t *const pat_raw_len, size_t *const pat_trim_len,
 	size_t *const b_read, uwchar_t *const icon, const enum ParsingState state, const char **const error_msg
 ) {
 	const char chr = linebuf[*b_read];
@@ -189,7 +191,7 @@ enum ParsingState parseByte(
 				case ASSIGNMENT_CHAR: return STATE_ICON_INDENT;
 
 				case '\\': { // escape sequence
-					const int8_t esc_len = parseEscapeSeq(&namebuf[(*pat_raw_len)++], &linebuf[*b_read], error_msg);
+					const int8_t esc_len = parseEscapeSeq(&patbuf[(*pat_raw_len)++], &linebuf[*b_read], error_msg);
 
 					if (esc_len == -1) return STATE_INVALID; // error message set by `parseEscapeSeq`
 
@@ -200,12 +202,12 @@ enum ParsingState parseByte(
 				}
 
 				case ' ': case '\t': { // parse spaces normally, except don't increment `pat_trim_len`
-					namebuf[(*pat_raw_len)++] = chr;
+					patbuf[(*pat_raw_len)++] = chr;
 					break;
 				}
 
 				default: { // non-space, non-escaped character
-					namebuf[(*pat_raw_len)++] = chr;
+					patbuf[(*pat_raw_len)++] = chr;
 					// only increment `pat_trim_len` once we know that there's definitely a non-space char
 					*pat_trim_len = *pat_raw_len;
 				}
@@ -290,6 +292,8 @@ bool readIconConfigFile(const char *const config_path) {
 		return false;
 	}
 
+	size_t icon_alloc_count = 0;
+
 	/* ——————————————————————————————————————————————————————————————— */
 
 	char linebuf[BUFSIZE] = {0};
@@ -299,7 +303,7 @@ bool readIconConfigFile(const char *const config_path) {
 	while (errno = 0, fgets(linebuf, sizeof(linebuf), config_file) != NULL) {
 		lineno++;
 
-		char namebuf[BUFSIZE] = {0};
+		char patbuf[BUFSIZE] = {0};
 
 		size_t pat_raw_len	= 0; /** Length of the pattern, including any trailing spaces. */
 		size_t pat_trim_len	= 0; /** Length of the pattern, excluding all trailing spaces. */
@@ -314,7 +318,7 @@ bool readIconConfigFile(const char *const config_path) {
 		/// Number of bytes read.
 		size_t b_read;
 		for (b_read = 0; linebuf[b_read] != '\n' && linebuf[b_read] != '\0'; b_read++) {
-			state = parseByte(linebuf, namebuf, &pat_raw_len, &pat_trim_len, &b_read, &icon, state, &error_msg);
+			state = parseByte(linebuf, patbuf, &pat_raw_len, &pat_trim_len, &b_read, &icon, state, &error_msg);
 
 			if (state == STATE_IGNORE || state == STATE_INVALID ||	// failed to read pattern/icon
 				state == STATE_PARSING_SUCCESS						// pattern/icon successfully read
@@ -337,10 +341,21 @@ bool readIconConfigFile(const char *const config_path) {
 			continue;
 		}
 
+		patbuf[pat_trim_len] = '\0';
+
 		/* ——————————————————————————————————————————————————————————————— */
 
-		namebuf[pat_trim_len] = '\0';
-		/* TEMP */ debug(INFO, "%-10s\t%lc", namebuf, (wchar_t)icon);
+		if (ICON_DEFS_COUNT + 1 > icon_alloc_count) {
+			icon_alloc_count = icon_alloc_count == 0 ? ICON_DEFS_INIT_SIZE : TIMES_1_5(icon_alloc_count);
+			ICON_DEFINITIONS = erealloc(ICON_DEFINITIONS, icon_alloc_count * sizeof(Icon));
+		}
+
+		Icon *const icon_obj = &ICON_DEFINITIONS[ICON_DEFS_COUNT++];
+
+		icon_obj->icon = (icon_t)icon;
+		icon_obj->pattern = memcpy(emalloc(pat_trim_len + 1), patbuf, pat_trim_len + 1);
+
+		/* TEMP */ if (ICON_DEFS_COUNT < 16) debug(INFO, "%-26s\t%lc", icon_obj->pattern, icon_obj->icon);
 	}
 
 	/* ——————————————————————————————————————————————————————————————— */

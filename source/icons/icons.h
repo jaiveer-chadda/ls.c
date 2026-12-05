@@ -23,6 +23,7 @@
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 void initIconConfig(void);
+void deinitIconConfig(void);
 
 icon_t getIcon(const FileStat *const pFS);
 void print_icon(const FileStat *const pFS);
