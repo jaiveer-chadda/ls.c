@@ -1,15 +1,12 @@
 /// @file icons/config/get-config-path.c
 
-#if defined(DEBUG_MODE) && defined(PROJ_ROOT)
-	const char *getIconConfigPath(void) { return PROJ_ROOT "/store/icons.conf"; }
-#else
-
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 #include <string.h> // strlcpy()
 
 #include "iconfig.h" // DEFAULT_..._NAME
+#include "options/options.h" // getHOME()
 #include "features/features.h" // getHOME()
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
@@ -37,6 +34,16 @@ const char *getIconConfigPath(void) {
 
 	/* ——————————————————————————————————————————————————————————————— */
 
+	if (ICONFIG_PATH() != NULL) {
+		return ( icon_conf_file = ICONFIG_PATH() );
+	}
+
+	#if defined(DEBUG_MODE) && defined(PROJ_ROOT)
+		return ( icon_conf_file = PROJ_ROOT "/store/icons.conf" );
+	#endif
+
+	/* ——————————————————————————————————————————————————————————————— */
+
 	// note: `icon_conf_file` will point to `buffer` iff the `$LKS_ICON_CONFIG` environment variable is unset
 	//			otherwise, `icon_conf_file` will just point to the `$LKS_ICON_CONFIG` variable itself
 
@@ -52,11 +59,11 @@ const char *getIconConfigPath(void) {
 
 	/* ——————————————————————————————————————————————————————————————— */
 
-	mk_xdg_dir: ADD_TO_BUFFER("/" ".config"			); // we have `$HOME`			 - append `/.config`
-	mk_lks_dir: ADD_TO_BUFFER("/" DEFAULT_CONFIG_DIR); // we have `$XDG_CONFIG_HOME` - append `/looksee`
-	mk_ic_path: ADD_TO_BUFFER("/" DEFAULT_ICON_FILE ); // we have `$LKS_CONFIG_DIR`  - append `/icons.conf`
+	mk_xdg_dir: ADD_TO_BUFFER("/" ".config"			);	// we have `$HOME`			  - append `/.config`
+	mk_lks_dir: ADD_TO_BUFFER("/" DEFAULT_CONFIG_DIR);	// we have `$XDG_CONFIG_HOME` - append `/looksee`
+	mk_ic_path: ADD_TO_BUFFER("/" DEFAULT_ICON_FILE );	// we have `$LKS_CONFIG_DIR`  - append `/icons.conf`
 	icon_conf_file = buffer;
-	complete  :												// we have `$LKS_ICON_CONFIG` - success !
+	complete  :											// we have `$LKS_ICON_CONFIG` - success !
 
 	/* ——————————————————————————————————————————————————————————————— */
 
@@ -64,5 +71,3 @@ const char *getIconConfigPath(void) {
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
-
-#endif

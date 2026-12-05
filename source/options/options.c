@@ -18,11 +18,12 @@ static inline void allOptsOn(void), allFieldsOn(void);
 /// @note `U_DO_COLOUR` doesn't need a default - it's the only option that'll will _always_ be set by `setOptions`.
 static bool			U_DO_COLOUR;
 
-static uint8_t		U_DEPTH		= 1;
-static uint8_t		U_MAX_LINKS	= MAXSYMLINKS;
-static TimeType		U_SB_TIME	= M_TIME;
-static FlagType		U_FLAG_TYPE	= FT_SHRT;
-static SortByField	U_SORT_BY	= SB_DEFAULT;
+static uint8_t		U_DEPTH			= 1;
+static TimeType		U_SB_TIME		= M_TIME;
+static SortByField	U_SORT_BY		= SB_DEFAULT;
+static uint8_t		U_MAX_LINKS		= MAXSYMLINKS;
+static FlagType		U_FLAG_TYPE		= FT_SHRT;
+static const char  *U_ICONFIG_PATH	= NULL;
 
 #define X(name, default, isfield, setall, s_flag, ...)	\
 	[(BO_ ## name)] = (binopt_t){		\
@@ -215,8 +216,8 @@ int setOptions(const int argc, char *const *const argv) {
 				//	either the argument options or binary options
 				THROW_ERR("unknown option: `%c%c`", opt[0], *chr);
 
-				next_char:
-					continue;
+			next_char:
+				continue;
 			}
 
 			// if a string of single-char options was passed and parsed, then move on to the next arg in `argv`
@@ -260,7 +261,7 @@ int setOptions(const int argc, char *const *const argv) {
 				VALUE_OF(DO_REVERSE_SORT) = !VALUE_OF(DO_REVERSE_SORT);
 			}
 
-			parse_sort_by:
+		parse_sort_by:
 
 			if		(OPTARG_IS("none" )						 ) U_SORT_BY = SB_NONE	;
 			else if	(OPTARG_IS("name" )						 ) U_SORT_BY = SB_NAME	;
@@ -337,7 +338,8 @@ int setOptions(const int argc, char *const *const argv) {
 		/* —— --depth ———————————————————————————————————————————————————— */
 
 		if (OPTION_IS("--depth", "--level")) {
-			parse_depth:
+
+		parse_depth:
 
 			if (!HAS_ARG) ERR_TAKES_ARG();
 
@@ -377,6 +379,16 @@ int setOptions(const int argc, char *const *const argv) {
 			continue;
 		}
 
+		/* —— --iconfig-path ————————————————————————————————————————————— */
+
+		if (OPTION_IS("--iconfig", "--iconfig-path", "--icon-config")) {
+			if (!HAS_ARG) ERR_TAKES_ARG();
+			U_ICONFIG_PATH = optarg;
+
+			CONSUME_ARG;
+			continue;
+		}
+
 		/* —— All Fields ————————————————————————————————————————————————— */
 
 		if (OPTION_IS("--all-fields"))	{ allFieldsOn();			  continue; }
@@ -408,9 +420,9 @@ int setOptions(const int argc, char *const *const argv) {
 
 		/* —— `label_continue` ——————————————————————————————————————————— */
 
-		// this label is used to break out of nested loops, like the one above that parses binary opts
-		label_continue:
-			continue;
+	// this label is used to break out of nested loops, like the one above that parses binary opts
+	label_continue:
+		continue;
 	}
 
 	/* —— Post-Loop Logic & Return ——————————————————————————————————— */
@@ -465,12 +477,13 @@ static inline void allFieldsOn(void) {
 
 /* —— Define Getter Functions —————————————————————————————————————————————————————————————————————————————————————— */
 
-SortByField SORT_BY	(void) { return U_SORT_BY		; }
-TimeType SORT_TIME	(void) { return U_SB_TIME		; }
-FlagType FLAG_TYPE	(void) { return U_FLAG_TYPE		; }
-uint8_t MAX_LINKS	(void) { return U_MAX_LINKS		; }
-uint8_t O__DEPTH	(void) { return U_DEPTH			; }
-bool DO_COLOUR		(void) { return U_DO_COLOUR		; }
+const char *ICONFIG_PATH(void) { return U_ICONFIG_PATH	; }
+SortByField SORT_BY		(void) { return U_SORT_BY		; }
+TimeType SORT_TIME		(void) { return U_SB_TIME		; }
+FlagType FLAG_TYPE		(void) { return U_FLAG_TYPE		; }
+uint8_t MAX_LINKS		(void) { return U_MAX_LINKS		; }
+uint8_t O__DEPTH		(void) { return U_DEPTH			; }
+bool DO_COLOUR			(void) { return U_DO_COLOUR		; }
 
 // create very basic getter functions for each of the binary options
 #define X(name, ...) inline bool name(void) { return VALUE_OF(name); }

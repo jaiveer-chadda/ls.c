@@ -119,13 +119,14 @@ I just assigned flags to them cos there was one available - not cos I want it to
 // declare the argument-option functions
 #define SORT_BY_CHR_FLAG 's'
 #define DEPTH_CHR_FLAG	 'L'
-//							   default		│ short	│ long				│ options
-//							  ──────────────┼───────┼───────────────────┼──────────────────────────
-SortByField SORT_BY (void);	// name			│ 's'	│ "sort"  "sort-by"	│ [see `SortByField`]
-FlagType FLAG_TYPE	(void); // FT_SHRT		│ NSF	│ "flags"			│ "raw", "long", "short", "tiny"
-uint8_t MAX_LINKS	(void);	// MAXSYMLINKS	│ NSF	│ "max-links"		│ 1 -> MAXSYMLINKS
-uint8_t O__DEPTH	(void);	// 1			│ 'L'	│ "depth" "level"	│ 0 -> 16
-bool DO_COLOUR		(void);	// auto			│ NSF	│ "color" "colour"	│ "", "always", "never"
+//								   default		│ short	│ long					│ options
+//								  ──────────────┼───────┼───────────────────────┼──────────────────────────
+const char *ICONFIG_PATH(void); // NULL			│ NSF	│ "iconfig-path", etc.	│ [any]
+SortByField SORT_BY		(void);	// name			│ 's'	│ "sort"  "sort-by"		│ [see `SortByField`]
+FlagType FLAG_TYPE		(void); // FT_SHRT		│ NSF	│ "flags"				│ "raw", "long", "short", "tiny"
+uint8_t MAX_LINKS		(void);	// MAXSYMLINKS	│ NSF	│ "max-links"			│ 1 -> MAXSYMLINKS
+uint8_t O__DEPTH		(void);	// 1			│ 'L'	│ "depth" "level"		│ 0 -> 16
+bool DO_COLOUR			(void);	// auto			│ NSF	│ "color" "colour"		│ "", "always", "never"
 
 #define MAX_DEPTH O__DEPTH()
 
