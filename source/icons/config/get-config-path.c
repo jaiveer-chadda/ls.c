@@ -1,4 +1,4 @@
-/// @file icons/config/config-path.c
+/// @file icons/config/get-config-path.c
 
 #if defined(DEBUG_MODE) && defined(PROJ_ROOT)
 	const char *getIconConfigPath(void) { return PROJ_ROOT "/store/icons.conf"; }
