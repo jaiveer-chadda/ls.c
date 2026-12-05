@@ -1,13 +1,364 @@
 /// @file icons/config/iconfig.c
 
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 #include "iconfig.h"
+#include "debugging.h"
 #include "icons/icons.h"
+
+typedef unsigned char uchar_t;
+typedef uint32_t uwchar_t;
+
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+#define RETURN_ERROR(msg) do {					\
+	/** @todo create a proper error message */	\
+	debug(ERROR, (msg));						\
+	return -1;									\
+} while (0)
+
+/* ——————————————————————————————————————————————————————————————— */
+
+static inline int8_t parseUTF8Seq(const uchar_t seq[4], size_t line_chars_left, uwchar_t *const icon) {
+
+	if (line_chars_left == 0) RETURN_ERROR("line too long - UTF-8 sequence truncated");
+
+	/* ——————————————————————————————————————————————————————————————— */
+
+	int8_t seq_len = 0;
+
+	if		((seq[0] >> 7) == ((1 << 1) - 2) /* 00000 */) { *icon = seq[0]; return 1; } // short-circuit ASCII chars
+	else if	((seq[0] >> 6) == ((1 << 2) - 2) /* 00010 */) RETURN_ERROR("unexpected continuation byte in 1st position");
+	else if	((seq[0] >> 5) == ((1 << 3) - 2) /* 00110 */) seq_len = 2;
+	else if	((seq[0] >> 4) == ((1 << 4) - 2) /* 01110 */) seq_len = 3;
+	else if	((seq[0] >> 3) == ((1 << 5) - 2) /* 11110 */) seq_len = 4;
+	else RETURN_ERROR("invalid UTF-8 byte encountered");
+
+	// equivalent to: `if (seq[0] == 0b11000000 || seq[0] == 0b11000001)`
+	if ((seq[0] >> 1) == 0x60 /* 1100000 */) RETURN_ERROR("2-byte overlong encoding");
+	if ((size_t)(seq_len) > line_chars_left) RETURN_ERROR("line too long - UTF-8 sequence truncated");
+
+	/* ——————————————————————————————————————————————————————————————— */
+
+	// make sure there are enough continuation bytes after the header
+	for (int8_t i = 1; i < seq_len; i++) {
+		// if `seq[i] != 0b10xxxxxx`
+		if (seq[i] >> 6 != 0x02) RETURN_ERROR("invalid UTF-8 continuation byte");
+	}
+
+	/* ——————————————————————————————————————————————————————————————— */
+
+	// reject overlong encodings and UTF-16 surrogate codepoints
+	if (seq_len == 3) {
+		// the sequence `E0 A0 xx` (U+0800) is the smallest possible 3-byte sequence that isn't overlong
+		if (seq[0] == 0xE0 && seq[1] <	0xA0) RETURN_ERROR("3-byte overlong encoding");
+		if (seq[0] == 0xED && seq[1] >=	0xA0) RETURN_ERROR("UTF-16 surrogate codepoint (U+D800 <= cp <= U+DFFF)");
+
+	// reject overlong encodings and codepoints above U+10FFFF
+	} else if (seq_len == 4) {
+		// the sequence `F0 90 xx xx` (U+1'0000) is the smallest possible 4-byte sequence that isn't overlong
+		if (seq[0] == 0xF0 && seq[1] <	0x90) RETURN_ERROR("4-byte overlong encoding");
+		if (seq[0] == 0xF4 && seq[1] >=	0x90) RETURN_ERROR("UTF-8 codepoint too large (cp > U+10FFFF)");
+	}
+
+	/* ——————————————————————————————————————————————————————————————— */
+
+	/*	*/ const uwchar_t head_byte_mask = (1 << (7 - seq_len)) - 1;
+	static const uwchar_t cont_byte_mask = (1 << (7 - 1		 )) - 1; /* = `0x3F` = `0b00111111` */
+
+	// this line can be considered the 0ᵗʰ iteration (i.e. where `i=0`)
+	*icon = ((uwchar_t)(seq[0]) & head_byte_mask);
+
+	for (int8_t i = 1; i < seq_len; i++) {
+		*icon = (*icon << 6) | (seq[i] & cont_byte_mask);
+	}
+
+	/* ——————————————————————————————————————————————————————————————— */
+
+	return seq_len;
+}
+
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+static inline int8_t parseEscapeSeq(char *const bufptr, const char *const p_backsl) {
+
+	uint8_t maxlen = 0;
+	const char *chr = p_backsl + 1; // note that the underlying data at `p_backsl` and `chr` is readonly
+
+	/* ——————————————————————————————————————————————————————————————— */
+
+	switch(*chr) {
+		case'\\': *bufptr ='\\'; return 1;
+		case 'a': *bufptr = 'A'; return 1;
+		case 'b': *bufptr = 'B'; return 1;
+		case 't': *bufptr = 'T'; return 1;
+		case 'n': *bufptr = 'N'; return 1;
+		case 'v': *bufptr = 'V'; return 1;
+		case 'f': *bufptr = 'F'; return 1;
+		case 'r': *bufptr = 'R'; return 1;
+		case 'e': *bufptr = 'E'; return 1;
+
+		case 'x': maxlen = 2; goto hex_esc;
+		case 'u': maxlen = 4; goto hex_esc;
+		case 'U': maxlen = 8; goto hex_esc;
+
+		case '0': case '1': case '2': case '3': case '4': case '5': case '6': case '7':
+			goto oct_esc;
+
+		default	: *bufptr = *chr; return 1;
+	}
+
+	/* ——————————————————————————————————————————————————————————————— */
+
+oct_esc:
+
+	/// @todo implement
+	debug(ERROR, "`\\%c` escape not implemented", *chr);
+
+	*bufptr = *chr;
+	return -1;
+
+	/* ——————————————————————————————————————————————————————————————— */
+
+hex_esc:
+
+	/// @todo implement
+	(void)maxlen;
+	debug(ERROR, "`\\%c` escape not implemented", *chr);
+
+	*bufptr = *(++chr);
+	return -1;
+}
+
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+#define BUFSIZE	(1 << 12)
+
+#define COMMENT_CHAR	'#'
+#define ASSIGNMENT_CHAR	'='
+
+#define END_LINE_PARSING(...) do {		\
+	__VA_OPT__(state = (__VA_ARGS__);)	\
+	goto end_line_parsing;				\
+} while (0)
+
+#define PARSING_ERROR(...) do {																			\
+	/** @todo create a proper error message */															\
+	__VA_OPT__(debug(ERROR, "invalid line: %s\n`%.*s`", (__VA_ARGS__), strlen(linebuf) - 1, linebuf));	\
+	END_LINE_PARSING(STATE_INVALID);																	\
+} while (0)
+
+#define PARSING_WARNING(msg) do {												\
+	/** @todo create a proper warning message */								\
+	debug(WARNING, "warning: %s\n`%.*s`", (msg), strlen(linebuf) - 1, linebuf);	\
+	END_LINE_PARSING(STATE_PARSING_SUCCESS);									\
+} while (0)
+
+/* ——————————————————————————————————————————————————————————————— */
+
+static inline bool readConfigFile(const char *const config_path) {
+
+	FILE *const config_file = fopen(config_path, "r");
+
+	if (config_file == NULL) {
+		debug(ERROR, "could not open config file '%s': %s", config_path, strerror(errno));
+		return false;
+	}
+
+	/* ——————————————————————————————————————————————————————————————— */
+
+	enum ParsingState {
+		STATE_PARSING_SUCCESS,
+		STATE_PATTERN_INDENT,
+		STATE_PATTERN_READ,
+		STATE_ICON_INDENT,
+		STATE_ICON_READ,
+		STATE_LINE_END,
+
+		STATE_INVALID,
+		STATE_IGNORE,
+		STATE_EXTRA,
+	};
+
+	/* ——————————————————————————————————————————————————————————————— */
+
+	char linebuf[BUFSIZE];
+
+	// read until fgets() returns NULL (EOF or error)
+	while (errno = 0, fgets(linebuf, sizeof(linebuf), config_file) != NULL) {
+
+		char namebuf[BUFSIZE] =	{0};
+		size_t pat_raw_len	= 0; /** Length of the pattern, including any trailing spaces. */
+		size_t pat_trim_len	= 0; /** Length of the pattern, excluding all trailing spaces. */
+
+		uwchar_t icon = L'\0';
+
+		enum ParsingState state = STATE_PATTERN_INDENT;
+
+		/// Number of bytes read.
+		for (size_t b_read = 0; linebuf[b_read] != '\n' && linebuf[b_read] != '\0'; b_read++) {
+			const char chr = linebuf[b_read];
+
+			switch (state) {
+
+				/* ——————————————————————————————————————————————————————————————— */
+
+				case STATE_PATTERN_INDENT: {
+					switch (chr) {
+						case ' ': case '\t': continue; // ignore any leading spaces
+
+						// break if the first character after the leading spaces is ...
+						case COMMENT_CHAR	: END_LINE_PARSING(STATE_IGNORE); // a comment
+						case ASSIGNMENT_CHAR: PARSING_ERROR("no pattern found"); // an equals sign
+
+						default: {
+							b_read--;					// un-consume this character
+							state = STATE_PATTERN_READ;	// re-parse this char with the `STATE_PATTERN_READ` state set
+						} 
+					}
+
+					break;
+				}
+
+				/* ————————————————————————————————————————————— */
+
+				case STATE_PATTERN_READ: {
+					switch (chr) {
+						// if we hit an equals sign, the pattern is over - start parsing the icon
+						case ASSIGNMENT_CHAR: {
+							state = STATE_ICON_INDENT;
+							break;
+						}
+
+						case '\\': { // escape sequence
+							const int8_t esc_len = parseEscapeSeq(&namebuf[pat_raw_len++], &linebuf[b_read]);
+
+							if (esc_len == -1) PARSING_ERROR(/* error message printed by `parseEscapeSeq` */);
+
+							b_read += esc_len;
+							pat_trim_len = pat_raw_len;
+
+							break;
+						}
+
+						case ' ': case '\t': { // parse spaces normally, except don't increment `pat_trim_len`
+							namebuf[pat_raw_len++] = chr;
+							break;
+						}
+
+						default: { // non-space, non-escaped character
+							namebuf[pat_raw_len++] = chr;
+							// only increment `pat_trim_len` once we know that there's definitely a non-space char
+							pat_trim_len = pat_raw_len;
+						}
+					}
+
+					break;
+				}
+
+				/* ——————————————————————————————————————————————————————————————— */
+
+				case STATE_ICON_INDENT: {
+					switch (chr) {
+						case ' ': case '\t': continue; // ignore any spaces between the equals and the icon
+						// break if the first character after the leading spaces is a comment
+						case COMMENT_CHAR: PARSING_ERROR("no icon found");
+
+						default: {
+							b_read--;				 // un-consume this character
+							state = STATE_ICON_READ; // and re-parse this char with the `STATE_ICON_READ` state set
+						}
+					}
+
+					break;
+				}
+
+				/* ————————————————————————————————————————————— */
+
+				case STATE_ICON_READ: {
+					// now parse the next wchar we see
+					/// @todo implement interpreting backslashes
+
+					const size_t line_chars_left = sizeof(linebuf) - b_read;
+					const int8_t wchar_len = parseUTF8Seq((uchar_t*)&linebuf[b_read], line_chars_left, &icon);
+
+					if (wchar_len == -1) PARSING_ERROR(/* error message printed by `parseUTF8Seq` */);
+
+					b_read += wchar_len - 1;
+					state = STATE_LINE_END;
+
+					break;
+				}
+
+				/* ————————————————————————————————————————————— */
+
+				case STATE_LINE_END: {
+					switch (chr) {
+						case ' ': case '\t': continue; // ignore any spaces after the icon
+
+						case COMMENT_CHAR: { // successfully end parsing if the char after the icon is a comment
+							END_LINE_PARSING(STATE_PARSING_SUCCESS);
+						}
+
+						default: PARSING_WARNING("icon may only be 1 character long - ignoring excess characters");
+					}
+				}
+
+				/* ——————————————————————————————————————————————————————————————— */
+
+				default: __builtin_unreachable(); // impossible case
+
+				/* ——————————————————————————————————————————————————————————————— */
+
+			}
+
+		}
+
+		/* ——————————————————————————————————————————————————————————————— */
+
+	end_line_parsing:
+
+		if (state == STATE_INVALID ) continue;
+		if (state == STATE_LINE_END) state = STATE_PARSING_SUCCESS;
+
+		/* ——————————————————————————————————————————————————————————————— */
+
+		if (pat_raw_len == 0) continue;
+
+		/* ——————————————————————————————————————————————————————————————— */
+
+		namebuf[pat_trim_len] = '\0';
+		debug(INFO, "%-10s\t%lc", namebuf, (wchar_t)icon);
+	}
+
+	/* ——————————————————————————————————————————————————————————————— */
+
+	if (errno != 0) {
+		/// @todo create a proper error message
+		debug(ERROR, "error occurred while reading config file");
+
+		fclose(config_file);
+		return false;
+	}
+
+	if (fclose(config_file) == EOF) {
+		/// @todo create a proper warning message
+		debug(WARNING, "failed to close config file: %s", strerror(errno));
+		return false;
+	}
+
+	/* ——————————————————————————————————————————————————————————————— */
+
+	return true;
+}
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 void initIconConfig(void) {
+	// exit(0);
+	// return;
 
 	static bool did_init = false;
 
@@ -18,10 +369,15 @@ void initIconConfig(void) {
 
 	const char *const config_path = getIconConfigPath();
 
-	printf("%s\n", config_path);
-
 	/* ——————————————————————————————————————————————————————————————— */
 
+	readConfigFile(config_path);
+
+	fflush(stdout); fflush(stderr);
+	dline();
+	exit(0);
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+// spell:ignore backsl
