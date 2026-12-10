@@ -435,9 +435,12 @@ bool readIconConfigFile(const char *const config_path) {
 	if (DO_DEBUG_ICONS) {
 		dline();
 		for (IconType ic_type = 0; ic_type < ICTYPE_COUNT; ic_type++) {
+			const size_t max_len = DEBUG_N_ICONS == -1 ? ICON_DEFS_COUNTS[ic_type] : DEBUG_N_ICONS;
+			if (max_len == 0) continue;
+
 			debug(DEBUG, "%s : %3zu", STRINGIFY_IC_TYPE(ic_type), ICON_DEFS_COUNTS[ic_type]);
 
-			for (size_t i = 0; i < ICON_DEFS_COUNTS[ic_type]; i++) {
+			for (size_t i = 0; i < max_len; i++) {
 				const Icon icon = ICON_DEFINITIONS[ic_type][i];
 				debug(INFO, "%-*s = %lc", 20, icon.pattern, icon.icon); (void)icon;
 			}

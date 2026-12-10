@@ -8,6 +8,8 @@ if [[ "$ZSH_EVAL_CONTEXT" != 'toplevel' ]] return 1
 
 function -- () {
 
+  setopt local_options warn_create_global warn_nested_var multibyte
+
   # ————————————————————————————————————————————————————————————————————————— #
   # —— Process CLI Args ————————————————————————————————————————————————————— #
 
@@ -37,7 +39,7 @@ function -- () {
         shift
       } ;;
 
-      ( --(clang|arg) | -[A›] ) {
+      ( --(clang|arg) | -(›|A) ) {
         if [[ $2 == -* ]] { EXTRA_ARGS+="$2" } \
         else { print -ru2 -- "invalid argument: \`$2\`"; return 1 }
         shift

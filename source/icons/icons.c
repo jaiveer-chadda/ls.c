@@ -106,15 +106,16 @@ icon_t getIcon(const FileStat *const pFS) {
 	const char *const filename = pFS->abspath != NULL ? pFS->abspath : pFS->name;
 	const bool is_dir = isFSDir(pFS);
 
+	// `toLower` makes `filename` lowercase, pasting the result into `name_buf`
 	path_t name_buf = {0};
 	toLower(name_buf, filename);
 
 	// find the basename of the file, since that's the only part that needs to be matched
-	const char *name = getBasename(name_buf);
+	const char *const basename = getBasename(name_buf);
 
 	// if there's no `/` in the name, then just revert to the normal name
 	//	if there _is_ a `/`, then move the pointer over by one, so the `/` isn't included
-	name = (name != NULL) ? name + 1 : name_buf;
+	const char *const name = (basename == NULL) ? name_buf : basename + 1;
 
 	/* ——————————————————————————————————————————————————————————————— */
 
