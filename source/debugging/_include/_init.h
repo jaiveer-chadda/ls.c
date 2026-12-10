@@ -14,7 +14,6 @@
 			fputs(CLEAR_SCREEN, stderr);								\
 			fflush(stderr);												\
 		}																\
-		dline();														\
 	} while (0)
 #else
 #	define initDebugging(argv)

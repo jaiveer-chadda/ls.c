@@ -6,7 +6,7 @@
 #ifdef DEBUG_MODE
 	void d__line(const uint8_t len);
 
-#	define DEFAULT_DLINE_LEN 150
+#	define DEFAULT_DLINE_LEN 100
 
 #	ifndef TTYCOLUMNS
 #		define arg1__dline(len)	d__line((uint8_t)(len))

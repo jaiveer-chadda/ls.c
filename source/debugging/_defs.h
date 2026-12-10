@@ -46,8 +46,8 @@
 
 #define NAME_LEN 8
 #define TIME_LEN (int)(sizeof("19:47:42") - 1)
-#define FUNC_LEN 17
-#define FILE_LEN 26
+#define FUNC_LEN 20
+#define FILE_LEN 32
 #define LNNO_LEN 3
 
 #define TOTAL_LEN (int)(\
