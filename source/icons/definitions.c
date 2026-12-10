@@ -10,7 +10,7 @@
 //	- have a way to turn on/off checking for leading
 //		- . dots
 //		- _ underscores
-//		- _. both
+//		- ._ both
 //	- have a way to specify escape codes (\n, \r, \x1b, etc.)
 //	- [maybe] add the ability to define glob patterns
 
@@ -29,20 +29,6 @@ const Icon DIRNAME_ICONS[] = {
 
 	{ DEFAULT_CONFIG_DIR				, IC_LIST_ICONS				}, // 󰉺
 
-	{ "-1"								, IC_N1						}, // 󱁒
-	{  "0"								, IC_00						}, // 󰬹
-	{  "1"								, IC_01						}, // 󰬺
-	{  "2"								, IC_02						}, // 󰬻
-	{  "3"								, IC_03						}, // 󰬼
-	{  "4"								, IC_04						}, // 󰬽
-	{  "5"								, IC_05						}, // 󰬾
-	{  "6"								, IC_06						}, // 󰬿
-	{  "7"								, IC_07						}, // 󰭀
-	{  "8"								, IC_08						}, // 󰭁
-	{  "9"								, IC_09						}, // 󰭂
-	{  "9+"								, IC_9P						}, // 󰿮
-	{ "10"								, IC_10						}, // 󰿩
-
 	{ "/"								, IC_DIR_HASH				}, // 󰴉
 
 	{ ".archive"						, IC_ARCHIVE_BOX_CLOCK		}, // 󱝏
@@ -54,37 +40,23 @@ const Icon DIRNAME_ICONS[] = {
 	{ ".history"						, IC_CLOCK					}, // 
 	{ ".idea"							, IC_INTELLIJ				}, // 
 	{ ".local"							, IC_LAPTOP					}, // 
-	{ ".nofollow"						, IC_DIR_OUTLINE_OFF		}, // 󱧹
 	{ ".npm"							, IC_DIR_NPM				}, // 
 	{ ".opam"							, IC_LANG_OCAML				}, // 
 	{ ".resolve"						, IC_VECTOR_POINT			}, // 󰕟
 	{ ".ssh"							, IC_DIR_KEY				}, // 󰢬
 	{ ".swiftpm"						, IC_LANG_SWIFT				}, // 
-	{ ".timemachine"					, IC_TIMELINE				}, // 󰯑
 	{ ".trash"							, IC_DUSTBIN				}, // 
 	{ ".vol"							, IC_DISC_PLAYER			}, // 󰥠
 	{ ".vscode"							, IC_VSCODE					}, // 󰨞
-	{ ".vscode-shared"					, IC_VSCODIUM				}, // 
-
-	{ "__filepaths__"					, IC_DIR_TREE				}, // 󰙅
 
 	{ "agent"							, IC_AGENT					}, // 
 	{ "agents"							, IC_AGENT					}, // 
-	{ "alias"							, IC_COPY					}, // 󰆏
-	{ "aliases"							, IC_COPY					}, // 󰆏
 	{ "anaconda"						, IC_CONDA					}, // 
-	{ "applescript"						, IC_LANG_ASCPT				}, // 󰯂
 	{ "applications"					, IC_APPLE_APPS				}, // 
-	{ "apps"							, IC_APPLE_APPS				}, // 
 	{ "archive"							, IC_ARCHIVE_BOX_CLOCK		}, // 󱝏
 	{ "archives"						, IC_ARCHIVE_BOX_CLOCK		}, // 󱝏
 	{ "audio"							, IC_DIR_MUSIC				}, // 󱍙
-	{ "automation"						, IC_ROBOT					}, // 󰚩
-	{ "bash"							, IC_LANG_BASH				}, // 
-	{ "bat"								, IC_BAT					}, // 󰡓
 	{ "bin"								, IC_FILE_BINARY			}, // 
-	{ "bottom"							, IC_MONITOR_CONTENT		}, // 󰨇
-	{ "bpytop"							, IC_MONITOR_CONTENT		}, // 󰨇
 	{ "brew"							, IC_HOMEBREW				}, // 󱄖
 	{ "build"							, IC_DIR_BUILD				}, // 󱧼
 	{ "c"								, IC_LANG_C					}, // 
@@ -93,13 +65,10 @@ const Icon DIRNAME_ICONS[] = {
 	{ "cargo"							, IC_LANG_RUST				}, // 
 	{ "clang"							, IC_LANG_C					}, // 
 	{ "cmaketools"						, IC_CMAKE					}, // 
-	{ "code"							, IC_LANG_GENERIC			}, // 
 	{ "command"							, IC_APPLE_CMD				}, // 󰘳
 	{ "commands"						, IC_APPLE_CMD				}, // 󰘳
 	{ "conda"							, IC_CONDA					}, // 
 	{ "config"							, IC_DIR_CONFIG				}, // 󱁿
-	{ "configstore"						, IC_GEAR_COG				}, // 
-	{ "contacts"						, IC_DIR_USER				}, // 󰉌
 	{ "cores"							, IC_DUMPSTER				}, // 
 	{ "cron.d"							, IC_DIR_CONFIG				}, // 󱁿
 	{ "cron.daily"						, IC_DIR_CONFIG				}, // 󱁿
@@ -107,26 +76,18 @@ const Icon DIRNAME_ICONS[] = {
 	{ "cron.minutely"					, IC_DIR_CONFIG				}, // 󱁿
 	{ "cron.monthly"					, IC_DIR_CONFIG				}, // 󱁿
 	{ "cron.weekly"						, IC_DIR_CONFIG				}, // 󱁿
-	{ "cs"								, IC_CHIP					}, // 
 	{ "debug"							, IC_BUG					}, // 
 	{ "debugging"						, IC_BUG					}, // 
 	{ "deno"							, IC_LANG_SCRIPT			}, // 󰯁
 	{ "desktop"							, IC_MONITOR				}, // 
 	{ "dev"								, IC_DEVICES				}, // 󰾰
 	{ "dircolors"						, IC_PALETTE				}, // 󰏘
-	{ "discord"							, IC_DISCORD				}, // 
 	{ "documents"						, IC_DIR_DOCUMENT			}, // 󰲂
 	{ "downloads"						, IC_DIR_DOWNLOAD			}, // 󰉍
 	{ "drop box"						, IC_DROPBOX				}, // 
 	{ "dropbox"							, IC_DROPBOX				}, // 
 	{ "etc"								, IC_DIR_FILE				}, // 󱧶
-	{ "expressvpn"						, IC_NETWORK				}, // 󰲝
-	{ "ey"								, IC_BUILDING				}, // 󱔟
-	{ "eza"								, IC_LIST_NUMBERED			}, // 󰉻
 	{ "favorites"						, IC_DIR_STAR				}, // 󰚝
-	{ "fish"							, IC_FISH					}, // 
-	{ "fontforge"						, IC_FONTFORGE				}, // 
-	{ "fracjson"						, IC_LANG_JSON_ALT			}, // 󰘦
 	{ "functions"						, IC_FUNCTIONS				}, // 󰡱
 	{ "gem"								, IC_LANG_RUBY_ALT			}, // 
 	{ "gh"								, IC_GIT					}, // 󰊢
@@ -134,15 +95,11 @@ const Icon DIRNAME_ICONS[] = {
 	{ "ghostty"							, IC_GHOST					}, // 󱙝
 	{ "git"								, IC_GIT					}, // 󰊢
 	{ "go"								, IC_LANG_GO				}, // 
-	{ "goto"							, IC_RIGHT_ARR_TO_BRACK		}, // 
-	{ "hdd"								, IC_DISC_PLAYER			}, // 󰥠
 	{ "heads"							, IC_DIR_STAR_MULT			}, // 󱏓
 	{ "hidden"							, IC_DIR_HIDDEN				}, // 󱞞
 	{ "home"							, IC_DIR_HOME				}, // 󱂵
 	{ "homebrew"						, IC_HOMEBREW				}, // 󱄖
 	{ "hooks"							, IC_HOOK					}, // 󰛢
-	{ "house of lords"					, IC_CROWN					}, // 
-	{ "htop"							, IC_MONITOR_CONTENT		}, // 󰨇
 	{ "include"							, IC_DIR_CONFIG				}, // 󱁿
 	{ "info"							, IC_DIR_INFO				}, // 󱂷
 	{ "ipython"							, IC_LANG_PYTHON			}, // 
@@ -151,42 +108,29 @@ const Icon DIRNAME_ICONS[] = {
 	{ "java"							, IC_LANG_JAVA				}, // 
 	{ "jgit"							, IC_GIT					}, // 󰊢
 	{ "jupyter"							, IC_LANG_JUPYTER			}, // 
-	{ "jv"								, IC_JV						}, // ↧
 	{ "karabiner"						, IC_KEYBOARD				}, // 
 	{ "kitty"							, IC_TERM_WINDOWS			}, // 
-	{ "labour"							, IC_ROSE					}, // 󰧲
 	{ "lazygit"							, IC_GIT					}, // 󰊢
 	{ "lemminx"							, IC_LANG_XML				}, // 󰗀
 	{ "less"							, IC_PROJECTOR				}, // 
 	{ "lib"								, IC_BANK					}, // 
 	{ "libexec"							, IC_BANK_CHECK				}, // 󱙕
 	{ "library"							, IC_BANK					}, // 
-	{ "linearmouse"						, IC_MOUSE					}, // 󰍽
 	{ "link"							, IC_LINK					}, // 󰌹
 	{ "links"							, IC_LINK					}, // 󰌹
 	{ "local"							, IC_DIR_MARKER				}, // 󱉭
 	{ "logging"							, IC_DIR_DOCUMENT			}, // 󰲂
 	{ "logs"							, IC_DIR_DOCUMENT			}, // 󰲂
-	{ "lorem"							, IC_DIR_DOCUMENT			}, // 󰲂
-	{ "ls"								, IC_LIST_ICONS				}, // 󰉺
 	{ "mail"							, IC_MAIL					}, // 󰇰
-	{ "man pages"						, IC_BOOK_SEARCH			}, // 󰺄
-	{ "mapbox-cli"						, IC_MAP_LEGEND				}, // 󰨁
-	{ "mclaren"							, IC_RACING_HELMET			}, // 󰶓
 	{ "movies"							, IC_MOVIES					}, // 󰿎
 	{ "music"							, IC_DIR_MUSIC				}, // 󱍙
-	{ "neofetch"						, IC_DASHBOARD_EDIT			}, // 󱥈
-	{ "nnn"								, IC_DIR_TREE				}, // 󰙅
 	{ "node_modules"					, IC_DIR_NPM				}, // 
-	{ "notes"							, IC_PENCIL_BOX				}, // 
+	{ "notes"							, IC_DIR_PENCIL				}, // 󰣞
 	{ "npm"								, IC_DIR_NPM				}, // 
 	{ "npm_cache"						, IC_DIR_NPM				}, // 
 	{ "nvim"							, IC_NEOVIM					}, // 
 	{ "nvm"								, IC_LANG_JS_NODE			}, // 
 	{ "objects"							, IC_DIR_OBJECTS			}, // 󱋣
-	{ "oh-my-zsh"						, IC_LANG_ZSH_ALT			}, // 
-	{ "old desktop"						, IC_MONITOR				}, // 
-	{ "opencode"						, IC_LANG_GENERIC			}, // 
 	{ "opt"								, IC_QUESTION_CIRCLE		}, // 
 	{ "origin"							, IC_DIR_HOME				}, // 󱂵
 	{ "out"								, IC_DIR_BUILD				}, // 󱧼
@@ -195,25 +139,17 @@ const Icon DIRNAME_ICONS[] = {
 	{ "pam.d"							, IC_DIR_KEY				}, // 󰢬
 	{ "pictures"						, IC_DIR_PICTURES			}, // 󰉏
 	{ "pip"								, IC_LANG_PYTHON_ALT		}, // 
-	{ "pipes-rs"						, IC_PIPE_BROKEN			}, // 󰟦
 	{ "pkg"								, IC_PACKAGE				}, // 
-	{ "powershell"						, IC_LANG_POWERSHELL		}, // 
 	{ "prefs"							, IC_GEAR_COG				}, // 
 	{ "private"							, IC_LOCK					}, // 
 	{ "public"							, IC_EARTH_BOX_AMERICAS		}, // 󰛍
-	{ "puppeteer"						, IC_LANG_JS_PUPPETEER		}, // 
 	{ "python"							, IC_LANG_PYTHON			}, // 
-	{ "ra"								, IC_HAMMER					}, // 󰣪
-	{ "raspberry-pi"					, IC_RASPBERRY_PI			}, // 
-	{ "raycast"							, IC_DIAMOND				}, // 
 	{ "rbenv"							, IC_LANG_RUBY_ALT			}, // 
 	{ "rdoc"							, IC_LANG_RUBY				}, // 
 	{ "refs"							, IC_DIR_LEFT_RIGHT			}, // 󱧬
-	{ "regex"							, IC_LANG_REGEX				}, // 󰑑
 	{ "remotes"							, IC_REMOTES				}, // 󰌘
 	{ "resources"						, IC_DIR_FILE				}, // 󱂸
 	{ "rn"								, IC_SHIP					}, // 
-	{ "run-man-help"					, IC_BOOK_SEARCH			}, // 󰺄
 	{ "rust"							, IC_LANG_RUST				}, // 
 	{ "rustup"							, IC_LANG_RUST				}, // 
 	{ "save"							, IC_FLOPPY_DISC			}, // 󰉉
@@ -223,30 +159,19 @@ const Icon DIRNAME_ICONS[] = {
 	{ "share"							, IC_DIR_SHARE				}, // 󱧳
 	{ "shared"							, IC_SHARE					}, // 
 	{ "shellcheck"						, IC_SHEBANG				}, // 󱆃
-	{ "shellscript"						, IC_LANG_SHELL				}, // 
-	{ "shpotify"						, IC_SPOTIFY				}, // 
-	{ "source"							, IC_DIR_PENCIL				}, // 󰣞
-	{ "spicetify"						, IC_SPOTIFY				}, // 
-	{ "spotify-player"					, IC_SPOTIFY				}, // 
-	{ "src"								, IC_DIR_PENCIL				}, // 󰣞
+	{ "source"							, IC_DIR_HASH				}, // 󰴉
+	{ "src"								, IC_DIR_HASH				}, // 󰴉
 	{ "ssh"								, IC_DIR_KEY				}, // 󰢬
-	{ "standalone"						, IC_CIRCLE					}, // 󰝦
 	{ "state"							, IC_DIR_QUESTION			}, // 󱧋
 	{ "style"							, IC_LANG_CSS3				}, // 󰌜
 	{ "styles"							, IC_LANG_CSS3				}, // 󰌜
 	{ "sudoers.d"						, IC_DIR_KEY				}, // 󰢬
 	{ "svn"								, IC_SVN					}, // 
-	{ "swift"							, IC_LANG_SWIFT				}, // 
-	{ "swiftpm"							, IC_LANG_SWIFT				}, // 
 	{ "system"							, IC_SYSTEM					}, // 󰡀
 	{ "tags"							, IC_TAG_MULTIPLE			}, // 󰓻
 	{ "tests"							, IC_TEST_TUBE				}, // 󰙨
-	{ "tldr"							, IC_LIST_BULLETED			}, // 󰉹
 	{ "tmp"								, IC_DIR_TEMP				}, // 󰪺
-	{ "tooling"							, IC_TOOLS					}, // 󱁤
-	{ "tree-sitter"						, IC_CHART_TREE				}, // 󰺔
 	{ "typescript"						, IC_LANG_TSCPT				}, // 
-	{ "university work"					, IC_GRAD_CAP				}, // 
 	{ "users"							, IC_DIR_USER				}, // 󰉌
 	{ "usr"								, IC_PERSON					}, // 
 	{ "uv"								, IC_LANG_PYTHON			}, // 
@@ -254,23 +179,12 @@ const Icon DIRNAME_ICONS[] = {
 	{ "videos"							, IC_VIDEOS					}, // 
 	{ "vim"								, IC_VIM					}, // 
 	{ "volumes"							, IC_DISC_PLAYER			}, // 󰥠
-	{ "vs_code"							, IC_VSCODE					}, // 󰨞
-	{ "vsc-shared"						, IC_VSCODIUM				}, // 
 	{ "vscode"							, IC_VSCODE					}, // 󰨞
-	{ "vscode-custom"					, IC_VS						}, // 
-	{ "vscode-shared"					, IC_VSCODIUM				}, // 
 	{ "web"								, IC_WEB_GLOBE				}, // 󰖟
 	{ "xbps.d"							, IC_DIR_CONFIG				}, // 󱁿
 	{ "xonsh"							, IC_SHEBANG				}, // 󱆃
 	{ "xorg.conf.d"						, IC_DIR_CONFIG				}, // 󱁿
-	{ "yazi"							, IC_DIR_TREE				}, // 󰙅
-	{ "ytop"							, IC_MONITOR_CONTENT		}, // 󰨇
 	{ "zsh"								, IC_LANG_ZSH				}, // 
-	{ "zsh-autocomplete"				, IC_LANG_ZSH_ALT			}, // 
-	{ "grammar"							, IC_CODESPELL				}, // 󰓆
-	{ "grammars"						, IC_CODESPELL				}, // 󰓆
-	{ "syntax"							, IC_CODESPELL				}, // 󰓆
-	{ "syntaxes"						, IC_CODESPELL				}, // 󰓆
 
 	END_OF_ICONS
 };
@@ -281,20 +195,6 @@ const Icon DIRNAME_ICONS[] = {
 const Icon FILENAME_ICONS[] = {
 
 	{ DEFAULT_ICON_FILE					, IC_ICONS					}, // 
-
-	{ "-1"								, IC_N1						}, // 󱁒
-	{  "0"								, IC_00						}, // 󰬹
-	{  "1"								, IC_01						}, // 󰬺
-	{  "2"								, IC_02						}, // 󰬻
-	{  "3"								, IC_03						}, // 󰬼
-	{  "4"								, IC_04						}, // 󰬽
-	{  "5"								, IC_05						}, // 󰬾
-	{  "6"								, IC_06						}, // 󰬿
-	{  "7"								, IC_07						}, // 󰭀
-	{  "8"								, IC_08						}, // 󰭁
-	{  "9"								, IC_09						}, // 󰭂
-	{  "9+"								, IC_9P						}, // 󰿮
-	{ "10"								, IC_10						}, // 󰿩
 
 	{ "._ds_store"						, IC_APPLE					}, // 
 
@@ -369,13 +269,11 @@ const Icon FILENAME_ICONS[] = {
 	{ ".rustfmt.toml"					, IC_LANG_RUST				}, // 
 	{ ".rvm"							, IC_LANG_RUBY				}, // 
 	{ ".rvmrc"							, IC_LANG_RUBY_ALT			}, // 
-	{ ".sh_history"						, IC_SHEBANG				}, // 󱆃
 	{ ".srcinfo"						, IC_OS_ARCH				}, // 
 	{ ".stowrc"							, IC_COW_ALT				}, // 
 	{ ".tcshrc"							, IC_SHEBANG				}, // 󱆃
 	{ ".viminfo"						, IC_VIM					}, // 
 	{ ".vimrc"							, IC_VIM					}, // 
-	{ ".vivaldi_reporting_data"			, IC_VIMEO					}, //   (looks similar enough to the vivaldi logo)
 	{ ".volumeicon.icns"				, IC_FILE_IMAGE				}, // 󰈟
 	{ ".vscodeignore"					, IC_VSCODE					}, // 󰨞
 	{ ".xauthority"						, IC_XORG					}, // 
@@ -473,7 +371,6 @@ const Icon FILENAME_ICONS[] = {
 	{ "gulpfile.coffee"					, IC_LANG_JS_GULP			}, // 
 	{ "gulpfile.js"						, IC_LANG_JS_GULP			}, // 
 	{ "gulpfile.ls"						, IC_LANG_JS_GULP			}, // 
-	{ "hdd"								, IC_DISC_PLAYER			}, // 󰥠
 	{ "head"							, IC_GIT_HEAD				}, //   (actually `HEAD`)
 	{ "heroku.yml"						, IC_HEROKU					}, // 
 	{ "hostname"						, IC_FILE_CONFIG			}, // 󱁻
@@ -556,11 +453,9 @@ const Icon FILENAME_ICONS[] = {
 	{ "robots.txt"						, IC_ROBOT					}, // 󰚩
 	{ "rubydoc"							, IC_LANG_RBRAILS			}, // 
 	{ "rvmrc"							, IC_LANG_RUBY_ALT			}, // 
-	{ "save"							, IC_FLOPPY_DISC			}, // 󰉉
 	{ "security"						, IC_SHIELD_CHEQUERED		}, // 󰒃
 	{ "security.md"						, IC_SHIELD_CHEQUERED		}, // 󰒃
 	{ "settings.gradle.kts"				, IC_GRADLE					}, // 
-	{ "settings.json"					, IC_LANG_JSON_ALT			}, // 󰘦
 	{ "shadow"							, IC_LOCK					}, // 
 	{ "shells"							, IC_FILE_CONFIG			}, // 󱁻
 	{ "sudoers"							, IC_LOCK					}, // 
@@ -583,7 +478,6 @@ const Icon FILENAME_ICONS[] = {
 	{ "xorg.conf"						, IC_XORG					}, // 
 	{ "xsettingsd.conf"					, IC_XORG					}, // 
 	{ "yarn.lock"						, IC_YARN					}, // 
-	{ "zlog"							, IC_LANG_ZSH				}, // 
 	{ "zlogin"							, IC_LANG_ZSH				}, // 
 	{ "zlogout"							, IC_LANG_ZSH				}, // 
 	{ "zprofile"						, IC_LANG_ZSH				}, // 
@@ -598,28 +492,9 @@ const Icon FILENAME_ICONS[] = {
 /// Array of lowercase file extensions and their icons.
 const Icon DIR_EXT_ICONS[] = {
 
-	{ "-1"								, IC_N1						}, // 󱁒
-	{  "0"								, IC_00						}, // 󰬹
-	{  "1"								, IC_01						}, // 󰬺
-	{  "2"								, IC_02						}, // 󰬻
-	{  "3"								, IC_03						}, // 󰬼
-	{  "4"								, IC_04						}, // 󰬽
-	{  "5"								, IC_05						}, // 󰬾
-	{  "6"								, IC_06						}, // 󰬿
-	{  "7"								, IC_07						}, // 󰭀
-	{  "8"								, IC_08						}, // 󰭁
-	{  "9"								, IC_09						}, // 󰭂
-	{  "9+"								, IC_9P						}, // 󰿮
-	{ "10"								, IC_10						}, // 󰿩
-
 	{ "app"								, IC_APPLE_APP				}, // 
 	{ "bak"								, IC_DIR_BACKUP				}, // 󰴋
-	{ "localsnapshots"					, IC_TIMELINE_CLOCK			}, // 󱇻
-	{ "nosync"							, IC_APPLE_NO_ICLOUD		}, // 󰅤
 	{ "old"								, IC_DIR_TEMP				}, // 󰪺
-	{ "save"							, IC_FLOPPY_DISC			}, // 󰉉
-	{ "temp"							, IC_DIR_TEMP				}, // 󰪺
-	{ "tmp"								, IC_DIR_TEMP				}, // 󰪺
 
 	END_OF_ICONS
 };
@@ -628,20 +503,6 @@ const Icon DIR_EXT_ICONS[] = {
 
 /// Array of lowercase file extensions and their icons.
 const Icon FILE_EXT_ICONS[] = {
-
-	{ "-1"								, IC_N1						}, // 󱁒
-	{  "0"								, IC_00						}, // 󰬹
-	{  "1"								, IC_01						}, // 󰬺
-	{  "2"								, IC_02						}, // 󰬻
-	{  "3"								, IC_03						}, // 󰬼
-	{  "4"								, IC_04						}, // 󰬽
-	{  "5"								, IC_05						}, // 󰬾
-	{  "6"								, IC_06						}, // 󰬿
-	{  "7"								, IC_07						}, // 󰭀
-	{  "8"								, IC_08						}, // 󰭁
-	{  "9"								, IC_09						}, // 󰭂
-	{  "9+"								, IC_9P						}, // 󰿮
-	{ "10"								, IC_10						}, // 󰿩
 
 	{ "123dx"							, IC_FILE_CAD				}, // 󰻫
 	{ "3dm"								, IC_FILE_CAD				}, // 󰻫
@@ -667,7 +528,6 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "ape"								, IC_MUSIC_QUAVERS			}, // 
 	{ "apk"								, IC_OS_ANDROID				}, // 
 	{ "app"								, IC_FILE_BINARY			}, // 
-	{ "apple"							, IC_APPLE					}, // 
 	{ "applescript"						, IC_LANG_ASCPT				}, // 󰯂
 	{ "ar"								, IC_FILE_COMPRESSED		}, // 
 	{ "arj"								, IC_FILE_COMPRESSED		}, // 
@@ -684,7 +544,6 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "awk"								, IC_TERM_UNIX				}, // 󰆍
 	{ "bak"								, IC_FILE_BACKUP			}, // 󰤘
 	{ "bash"							, IC_LANG_BASH				}, // 
-	{ "bash_history"					, IC_LANG_BASH				}, // 
 	{ "bat"								, IC_TERM_WINDOWS			}, // 
 	{ "bats"							, IC_TERM_UNIX				}, // 󰆍
 	{ "bdf"								, IC_FONT					}, // 
@@ -704,7 +563,6 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "c"								, IC_LANG_C					}, // 
 	{ "c++"								, IC_LANG_CPP				}, // 
 	{ "cab"								, IC_OS_WINDOWS				}, // 
-	{ "cache"							, IC_CACHE					}, // 
 	{ "cast"							, IC_VIDEOS					}, // 
 	{ "catpart"							, IC_FILE_CAD				}, // 󰻫
 	{ "catproduct"						, IC_FILE_CAD				}, // 󰻫
@@ -752,7 +610,6 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "db3"								, IC_SQLITE					}, // 
 	{ "dconf"							, IC_DATABASE				}, // 
 	{ "deb"								, IC_OS_DEBIAN				}, // 
-	{ "desktop"							, IC_MONITOR_SMALL			}, // 󱡶
 	{ "di"								, IC_LANG_D					}, // 
 	{ "dic"								, IC_BOOK_OPEN				}, // 
 	{ "diff"							, IC_PLUS_MINUS				}, // 
@@ -811,8 +668,6 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "fctb"							, IC_FREECAD				}, // 
 	{ "fctl"							, IC_FREECAD				}, // 
 	{ "fdmdownload"						, IC_DOWNLOAD				}, // 󰇚
-	{ "fifo"							, IC_PIPE					}, // 󰟥
-	{ "fish"							, IC_FISH					}, // 
 	{ "flac"							, IC_MUSIC_QUAVERS			}, // 
 	{ "flc"								, IC_FONT					}, // 
 	{ "flf"								, IC_FONT					}, // 
@@ -902,7 +757,7 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "image"							, IC_DISC					}, // 
 	{ "img"								, IC_DISC					}, // 
 	{ "iml"								, IC_INTELLIJ				}, // 
-	{ "in"								, IC_PIPE					}, // 󰟥
+	{ "in"								, IC_FILE_CONFIG			}, // 󱁻
 	{ "info"							, IC_INFO					}, // 
 	{ "ini"								, IC_FILE_CONFIG			}, // 󱁻
 	{ "inl"								, IC_LANG_C					}, // 
@@ -1051,11 +906,9 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "opam"							, IC_LAMBDA					}, // 󰘧
 	{ "opml"							, IC_LANG_XML				}, // 󰗀
 	{ "opus"							, IC_MUSIC_QUAVERS			}, // 
-	{ "ordering"						, IC_LIST_ALPHABETICAL		}, // 󰈍
 	{ "orf"								, IC_FILE_IMAGE				}, // 󰈟
 	{ "org"								, IC_ORG					}, // 
 	{ "otf"								, IC_FONT					}, // 
-	{ "out"								, IC_PIPE					}, // 󰟥
 	{ "p12"								, IC_KEY_OUTLINE_DIAGONAL	}, // 
 	{ "par"								, IC_FILE_COMPRESSED		}, // 
 	{ "part"							, IC_DOWNLOAD				}, // 󰇚
@@ -1131,14 +984,11 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "rdb"								, IC_RDB					}, // 
 	{ "rdoc"							, IC_LANG_MARKDOWN			}, // 
 	{ "rds"								, IC_LANG_R					}, // 
-	{ "re"								, IC_LANG_REGEX				}, // 󰑑
 	{ "readme"							, IC_BOOK					}, // 󰂺
-	{ "regex"							, IC_LANG_REGEX				}, // 󰑑
 	{ "rkt"								, IC_LANG_SCHEME			}, // 
 	{ "rlib"							, IC_LANG_RUST				}, // 
 	{ "rmd"								, IC_LANG_MARKDOWN			}, // 
 	{ "rmeta"							, IC_LANG_RUST				}, // 
-	{ "rpi"								, IC_RASPBERRY_PI			}, // 
 	{ "rpm"								, IC_RPM					}, // 
 	{ "rs"								, IC_LANG_RUST				}, // 
 	{ "rspec"							, IC_LANG_RUBY				}, // 
@@ -1169,7 +1019,6 @@ const Icon FILE_EXT_ICONS[] = {
 	{ "sf2"								, IC_TREB_CLEF				}, // 󰽰
 	{ "sfz"								, IC_TREB_CLEF				}, // 󰽰
 	{ "sh"								, IC_TERM_UNIX				}, // 󰆍
-	{ "sh_history"						, IC_SHEBANG				}, // 󱆃
 	{ "sha1"							, IC_SHIELD_CHECK			}, // 󰕥
 	{ "sha224"							, IC_SHIELD_CHECK			}, // 󰕥
 	{ "sha256"							, IC_SHIELD_CHECK			}, // 󰕥

@@ -20,14 +20,14 @@
 
 /* —— File Types ——————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-#define IC_FIFO						L'󰢪' // 󰢪			or   󰤼  󰟥  󰞘  ⇌  ⇆  ⇉  ↔
-#define IC_CHRDEV					L'󰥛' //			or 󰬊  󰈍  
-#define IC_BLKDEV					L'' //			or 󰬉      
+#define IC_FIFO						L'󰢪' // 󰢪		   or   󰤼  󰟥  󰞘  ⇌  ⇆  ⇉  ↔
+#define IC_CHRDEV					L'󰥛' //		  or 󰬊  󰈍  
+#define IC_BLKDEV					L'' //			 or 󰬉      
 #define IC_SYMLINK					L'󰪹' // 󰪹 / 󱀱	or 󱚂  󱪓      󱅷
-#define IC_SYMLINK_DIR				L'󰉒' // 󰉒 / 󱉆			or 󱧮  󱧯    
-#define IC_SOCKET					L'󱇰' //			or 󱇰  󰟨
-#define IC_WHITEOUT					L'󰟢' //			or 󰉘  󰮘
-#define IC_MOUNT_POINT				L'󱋤' //			or 󰉉  󱇰  󱊞  󱛟    󰡰
+#define IC_SYMLINK_DIR				L'󰉒' // 󰉒 / 󱉆	or 󱧮  󱧯    
+#define IC_SOCKET					L'󱇰' //		  or 󱇰  󰟨
+#define IC_WHITEOUT					L'󰟢' //		  or 󰉘  󰮘
+#define IC_MOUNT_POINT				L'󱋤' //		  or 󰉉  󱇰  󱊞  󱛟    󰡰
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 /* —— Languages ———————————————————————————————————————————————————————————————————————————————————————————————————— */
@@ -192,7 +192,7 @@
 /* —— Files ———————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 #define IC_FILE_BACKUP				L'󰤘' // 󰤘 / 󰕁
-#define IC_FILE_BINARY				L'' //		 	 [oct-file_binary]
+#define IC_FILE_BINARY				L'' //			 [oct-file_binary]
 #define IC_FILE_CAD					L'󰻫' // 󰻫
 #define IC_FILE_COMMA				L'󰈘' // 󰈘 / 󰺥
 #define IC_FILE_COMPRESSED			L'' //			 [oct-file_zip]
@@ -228,7 +228,7 @@
 #define IC_DIR_GIT					L'' // 		 [custom-folder_git]
 #define IC_DIR_GITHUB				L'' // 		 [custom-folder_github]
 #define IC_DIR_HASH					L'󰴉' // 󰴉 / 󰴊
-#define IC_DIR_HIDDEN				L'󱞞' // 󱞞 
+#define IC_DIR_HIDDEN				L'󱞞' // 󱞞
 #define IC_DIR_HOME					L'󱂵' // 󱂵 / 󱂶
 #define IC_DIR_INFO					L'󱂷' // 󱂷 / 󱂸
 #define IC_DIR_KEY					L'󰢬' // 󰢬 / 󱃬
