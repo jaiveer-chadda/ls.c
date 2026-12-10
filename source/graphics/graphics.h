@@ -262,11 +262,10 @@ _Static_assert(STRLEN_(LOOP_BOT_RGT) <= STRLEN_(LOOP_TOP_RGT),
 
 /* —— UID/GID ——————————————————————————————————————————————————————————————— */
 
-#define INV_FILE_USRNAME		"-"		/** The string to display if a file's username	couldn't be found. */
-#define INV_FILE_GRPNAME		"-"		/** The string to display if a file's groupname couldn't be found. */
+#define INV_FILE_UG_NAME		"-"		/** The string to display if a file's user/group name couldn't be found. */
+#define INV_FILE_UGID_CHR		'-'		/** The character to display if a file's uid/gid couldn't be found. */
 
-#define INV_FILE_UID_CHR		'-'		/** The character to display if a file's uid couldn't be found. */
-#define INV_FILE_GID_CHR		'-'		/** The character to display if a file's gid couldn't be found. */
+/* —————————————————————————————————————— */
 
 #define USR_INV_COL				PUNCT									// \e[090m
 #define GRP_INV_COL				PUNCT									// \e[090m

@@ -100,7 +100,7 @@ const struct passwd *get_user_pw(void);
 
 char *	getUser(const uid_t uid, const bool do_set_len);
 char * getGroup(const gid_t gid);
-Colour get_usr_colour(const uid_t uid);
+Colour get_usr_colour(const uid_t uid, const char *const usrname);
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */

@@ -38,6 +38,12 @@
 	parseTime_t(A_TIME); parseTime_t(M_TIME); parseTime_t(C_TIME); parseTime_t(B_TIME); \
 } while (0)
 
+/* ——————————————————————————————————————————————————————————————— */
+
+#define	 DO_TIME() ((bool)(do_time_str() || do_time()))
+#define	 DO_USER() ((bool)(do_usr_name() || do_uid ()))
+#define	DO_GROUP() ((bool)(do_grp_name() || do_gid ()))
+
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 /**
@@ -112,12 +118,12 @@ void parseFile(FileStat *const pfile) {
 	// get all field info
 	if (DO_MOUNTDEV()) pfsf->mount		= getMountPoint(pfile->path, S_ISDIR(pfile->mode));
 	if (do_link_to ()) pfsf->target		= getLink(pfile);
-	if (do_usr_name()) pfsf->usr_name	= getUser(pstat->st_uid, true);
-	if (do_grp_name()) pfsf->grp_name	= getGroup(pstat->st_gid);
+	if (DO_USER	   ()) pfsf->usr_name	= getUser(pstat->st_uid, true);
+	if (DO_GROUP   ()) pfsf->grp_name	= getGroup(pstat->st_gid);
 	if (do_size_str()) pfsf->size_str	= parseSize(&pfsf->size_unit, pstat->st_size, pstat->st_rdev);
 	if (do_flag_str()) pfsf->flag_str	= parseFlags(pfile);
 	if (do_git_info()) pfsf->git		= getGitInfo(pfile);
-	if (do_time_str() || do_time())		  getAllTimes();
+	if (DO_TIME	   ())					  getAllTimes();
 
 	// get the graphical info last
 	if (do_icon	   ()) pfile->icon		= getIcon(pfile);

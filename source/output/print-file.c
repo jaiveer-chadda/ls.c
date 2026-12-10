@@ -107,8 +107,12 @@ static inline void printFields(const FileStat *const pFS) {
 	print_field(mode ); print_field(mode_str);
 	print_field(nlink);
 	print_field(size ); print_field(size_str);
-	print_field(uid	 ); print_field(usr_name);
-	print_field(gid	 ); print_field(grp_name);
+
+	// both the `print_[ug]id` and `print_(usr|grp)_name` functions need `f->..._name`,
+	//	so we only free them after both functions have run
+	print_field(uid	 ); print_field(usr_name); if (pFS->f != NULL) efree(pFS->f->usr_name);
+	print_field(gid	 ); print_field(grp_name); if (pFS->f != NULL) efree(pFS->f->grp_name);
+
 	print_field(flags); print_field(flag_str);
 
 	print_time(A_TIME); print_time(M_TIME);

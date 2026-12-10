@@ -23,7 +23,7 @@ void* e__strdup(const char *str DEBUG_ARGS);
 void* e__calloc(size_t count, size_t size DEBUG_ARGS);
 void* e__realloc(void *ptr, size_t size DEBUG_ARGS);
 
-#define efree(ptr)				e__free((ptr) DEBUG_PARAMS)
+#define efree(ptr)				e__free((void*)(ptr) DEBUG_PARAMS)
 #define estrdup(str)			e__strdup((str) DEBUG_PARAMS)
 #define emalloc(size)			e__malloc((size) DEBUG_PARAMS)
 #define ecalloc(num, size)		e__calloc((num), (size) DEBUG_PARAMS)
@@ -38,6 +38,10 @@ void* e__realloc(void *ptr, size_t size DEBUG_ARGS);
 /** @brief Approximately multiplies a number by 1.5, and returns the result. */
 #define TIMES_1_5(var) \
 	((var) + ((var) <= 1 ? 1 : (var) >> 1))
+
+/** @brief Approximately multiplies a number by 1.5, in place. If the number is <= 1, then set it to `default` */
+#define MULT_BY_1_5_DEFAULT(var, default) \
+	((var) = ((var) <= 1 ? (default) : ((var) + ((var) >> 1))))
 
 /* —————————————————————————————————————————————————————————— */
 
