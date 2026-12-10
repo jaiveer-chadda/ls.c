@@ -18,13 +18,22 @@ static_assert(sizeof(uid_t) == sizeof(gid_t), "`typedef uid_t ugid_t` should be 
 
 typedef uid_t ugid_t;
 
-#define ROOT_USR_UID ((uid_t)0)
-#define ROOT_GRP_GID ((gid_t)0)
+/* ——————————————————————————————————————————————————————————————— */
 
 #define INVALID_UGID ((ugid_t)(-1))
 
+#define ROOT_USR_UID ((uid_t)0)
+#define ROOT_GRP_GID ((gid_t)0)
+
+/* ——————————————————————————————————————————————————————————————— */
+
 #define PFS_FS_ASSERT() \
 	assert(!((pFS->f == NULL) ^ (pFS->s == NULL)), "either neither `pFS->f` or `pFS->s` are `NULL`, or both are");
+
+/* ——————————————————————————————————————————————————————————————— */
+
+#define USR_NONE_NAME "nobody"
+#define GRP_EONE_NAME "everyone"
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
@@ -98,22 +107,32 @@ static inline bool is_user_in_group(
 /* ———————————————————————————————————————————————————————— */
 
 Colour get_usr_colour(const uid_t uid, const char *const usrname) {
-	if (uid == ROOT_USR_UID  )	return USR_ROOT_COL	;
-	if (uid == get_user_uid())	return USR_YOU_COL	;
-	/**/						return USR_OTHER_COL;
-	(void)usrname;
+	const bool is_root_usr = uid == ROOT_USR_UID;
+	if (is_root_usr) return USR_ROOT_COL;
+
+	const bool is_curr_usr = uid == get_user_uid();
+	if (is_curr_usr) return USR_YOU_COL;
+
+	const bool is_none_usr = strcmp(usrname, USR_NONE_NAME) == 0;
+	if (is_none_usr) return USR_NONE_COL;
+
+	return USR_OTHER_COL;
 }
 
 static inline Colour get_grp_colour(const uid_t gid, const char *const grpname) {
+	// note: if running as the root user, this function will consider `root` to be _you_
 	const struct passwd *const pw = get_user_pw();
 
-	const bool in_root_grp = gid == ROOT_GRP_GID;
 	const bool in_user_grp = is_user_in_group(pw->pw_gid, pw->pw_name, gid, grpname);
+	if (in_user_grp) return GRP_YOU_COL;
 
-	// note: if running as the root user, the program will consider `root` to be _you_
-	if (in_user_grp) return GRP_YOU_COL	 ;
-	if (in_root_grp) return GRP_ROOT_COL ;
-	/**/			 return GRP_OTHER_COL;
+	const bool in_root_grp = gid == ROOT_GRP_GID;
+	if (in_root_grp) return GRP_ROOT_COL;
+
+	const bool in_eone_grp = strcmp(grpname, GRP_EONE_NAME) == 0;
+	if (in_eone_grp) return GRP_EONE_COL;
+
+	return GRP_OTHER_COL;
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
