@@ -3,8 +3,9 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "features/features.h"
+#include "options/options.h"
 #include "model/stat-model.h"
+#include "features/features.h"
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
@@ -50,6 +51,7 @@ static const char *const ALL_TMP_BACKUP_EXTS[] = {
 //	- `print_suff()` @ `output/print-file.c`
 //	- `print_name()` @ `features/path/path.c`
 bool doDimFile(const FileStat *const pFS) {
+	if (!DO_DIM_HIDDEN()					  ) return false; // don't dim files when the `--no-dim` option is set
 	if (pFS->parent == NULL					  ) return false; // never dim files at level 0 (passed from the cmd line)
 	if (pFS->s && pFS->s->st_flags & UF_HIDDEN) return true	; // dim files with the `UF_HIDDEN` flag
 	if (pFS->name[0] == '.'					  ) return true	; // dim dotfiles (files that start w/ `.`)
