@@ -14,9 +14,10 @@ function -- () {
   # dev mode is supposed to be halfway between the debug and production modes
   local mode=dev
   local -i 2 print_cmd=0 do_time=0 alloc_dbg=1 run_cmd=1 do_clear=1
+  local -i 10 icons=0
 
   # I know there's a better way to do this, but this is simple, and it works
-  while [[ -n "$1" ]] { #
+  while [[ -n "$1" ]] {
     case "$1" {
       ( --(print-|)cmd   ) print_cmd=1 ;;
       ( --no-clear       ) do_clear=0  ;;
@@ -28,6 +29,12 @@ function -- () {
       ( --debug          | -d ) mode=debug  ;;
       ( --prod           | -p ) mode=prod   ;;
       ( --dev            | -v ) mode=dev    ;;
+
+      ( --icons | -i ) {
+        if [[ $2 == (-1|<->) ]] { icons=$2 } \
+        else { print -ru2 -- "invalid number of icons: \`$2\`"; return 1 }
+        shift
+      } ;;
 
       ( -  ) ;;
       ( -- ) shift ;&
@@ -157,6 +164,7 @@ function -- () {
 
     DEFINITIONS+=(
       PROJ_ROOT="\"$_proj_root\""
+      DEBUG_N_ICONS="$icons"
       DEBUG_MODE
     )
     UNDEFINE+=( NDEBUG )
