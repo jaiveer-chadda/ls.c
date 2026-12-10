@@ -13,6 +13,7 @@ function -- () {
 
   # dev mode is supposed to be halfway between the debug and production modes
   local mode=dev
+  local -a EXTRA_ARGS=()
   local -i 2 print_cmd=0 do_time=0 alloc_dbg=1 run_cmd=1 do_clear=1
   local -i 10 icons=0
 
@@ -33,6 +34,12 @@ function -- () {
       ( --icons | -i ) {
         if [[ $2 == (-1|<->) ]] { icons=$2 } \
         else { print -ru2 -- "invalid number of icons: \`$2\`"; return 1 }
+        shift
+      } ;;
+
+      ( --(clang|arg) | -[A›] ) {
+        if [[ $2 == -* ]] { EXTRA_ARGS+="$2" } \
+        else { print -ru2 -- "invalid argument: \`$2\`"; return 1 }
         shift
       } ;;
 
@@ -62,7 +69,7 @@ function -- () {
 
   # —— Definitions/Undefinitions ——————————————————————— #
 
-  local -a DEFINITIONS=(
+  local -a DEFINES=(
     TTYCOLUMNS="$COLUMNS"
     LOG_FILE="\"$_log_file\""
     LOG_PIPE="\"$_log_pipe\""
@@ -156,13 +163,13 @@ function -- () {
 
   if (( $#NO_WARN )) WARNINGS+=( "no-${(@)^NO_WARN}" )
 
-  # —— $DEFINITIONS ———————————————————————————————————— #
+  # —— $DEFINES ———————————————————————————————————————— #
 
   # note: `NDEBUG` disables the `assert` macro
   if [[ "$mode" == 'debug' ]] {
-    if (( alloc_dbg )) DEFINITIONS+=( DEBUG_ALLOCATIONS )
+    if (( alloc_dbg )) DEFINES+=( DEBUG_ALLOCATIONS )
 
-    DEFINITIONS+=(
+    DEFINES+=(
       PROJ_ROOT="\"$_proj_root\""
       DEBUG_N_ICONS="$icons"
       DEBUG_MODE
@@ -170,8 +177,7 @@ function -- () {
     UNDEFINE+=( NDEBUG )
 
   } elif [[ "$mode" == 'prod' ]] {
-    DEFINITIONS+=( NDEBUG )
-    UNDEFINE+=( DEBUG_MODE )
+    DEFINES+=( NDEBUG ) UNDEFINE+=( DEBUG_MODE )
   }
 
   # —— $SANITISE ——————————————————————————————————————— #
@@ -188,17 +194,17 @@ function -- () {
   local -a BUILD_ARGS
 
   if (( $#CFLAGS      )) BUILD_ARGS+=(  "-${(@)^CFLAGS}"      )
-  if (( $#DEFINITIONS )) BUILD_ARGS+=( "-D${(@)^DEFINITIONS}" )
+  if (( $#LDLIBS      )) BUILD_ARGS+=( "-l${(@)^LDLIBS}"      )
+  if (( $#DEFINES     )) BUILD_ARGS+=( "-D${(@)^DEFINES}"     )
   if (( $#UNDEFINE    )) BUILD_ARGS+=( "-U${(@)^UNDEFINE}"    )
   if (( $#WARNINGS    )) BUILD_ARGS+=( "-W${(@)^WARNINGS}"    )
   if (( $#INCLUDES    )) BUILD_ARGS+=( "-I${(@)^INCLUDES}"    )
   if (( $#LIBPATHS    )) BUILD_ARGS+=( "-L${(@)^LIBPATHS}"    )
-  if (( $#LDLIBS      )) BUILD_ARGS+=( "-l${(@)^LDLIBS}"      )
   if (( $#FRAMEWORKS  )) BUILD_ARGS+=( "-framework ${(@)^FRAMEWORKS}" )
   if (( $#SANITISE    )) BUILD_ARGS+=( "-fsanitize=${(j:,:)SANITISE}" )
 
-  # always add the target file
-  BUILD_ARGS+=( --output "$TARGET" )
+  BUILD_ARGS+=( --output "$TARGET" ) # always add the target file
+  BUILD_ARGS+=( "${(@)EXTRA_ARGS}" ) # add any extra user-specified args
 
   # ————————————————————————————————————————————————————————————————————————— #
   # —— Print Command ———————————————————————————————————————————————————————— #
