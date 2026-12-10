@@ -6,8 +6,8 @@
 
 /* ——————————————————————————————————————————————————————————————— */
 
-Icon *ICON_DEFINITIONS = NULL;
-size_t ICON_DEFS_COUNT = 0;
+Icon  *ICON_DEFINITIONS[ICTYPE_COUNT] = {NULL};
+size_t ICON_DEFS_COUNTS[ICTYPE_COUNT] = {0};
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
@@ -37,8 +37,12 @@ void initIconConfig(void) {
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 void deinitIconConfig(void) {
-	for (size_t i = 0; i < ICON_DEFS_COUNT; i++) efree(ICON_DEFINITIONS[i].pattern);
-	efree(ICON_DEFINITIONS);
+	for (IconType type = 0; type < ICTYPE_COUNT; type++) {
+		for (size_t i = 0; i < ICON_DEFS_COUNTS[type]; i++) {
+			efree(ICON_DEFINITIONS[type][i].pattern);
+		}
+		efree(ICON_DEFINITIONS[type]);
+	}
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */

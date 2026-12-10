@@ -9,6 +9,10 @@
 #include "options/options.h" // getHOME()
 #include "features/features.h" // getHOME()
 
+#if defined(DEBUG_MODE) && defined(PROJ_ROOT)
+#	include <unistd.h>
+#endif
+
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 #define XDG_CONFIG_HOME			"XDG_CONFIG_HOME"
@@ -39,7 +43,9 @@ const char *getIconConfigPath(void) {
 	}
 
 	#if defined(DEBUG_MODE) && defined(PROJ_ROOT)
-		return ( icon_conf_file = PROJ_ROOT "/store/icons.conf" );
+		if (access(PROJ_ROOT "/store/icons.conf", F_OK) == 0) {
+			return ( icon_conf_file = PROJ_ROOT "/store/icons.conf" );
+		}
 	#endif
 
 	/* ——————————————————————————————————————————————————————————————— */

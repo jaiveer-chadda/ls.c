@@ -13,9 +13,18 @@
 /* —— Definitions & Constants —————————————————————————————————————————————————————————————————————————————————————— */
 
 #define BUFSIZE			(1 << 12)
+#define INIT_DEFS_COUNT	32
 
 #define COMMENT_CHAR	'#'
 #define ASSIGNMENT_CHAR	'='
+
+#define CHAR_TO_LOWER(chr) (			\
+	(('A' <= (chr)) && ((chr) <= 'Z'))	\
+		? ((chr) + ('a' - 'A'))			\
+		: (chr)							\
+)
+
+/* ——————————————————————————————————————————————————————————————— */
 
 typedef unsigned char uchar_t;
 typedef uint32_t uwchar_t;
@@ -120,8 +129,10 @@ static inline int8_t parseEscapeSeq(char *const bufptr, const char *const p_back
 		case 'v': *bufptr = '\v' ; return 1;
 		case 'f': *bufptr = '\f' ; return 1;
 		case 'r': *bufptr = '\r' ; return 1;
+		case 'E':
 		case 'e': *bufptr = '\33'; return 1;
 
+		case 'X':
 		case 'x': maxlen = 2; goto hex_esc;
 		case 'u': maxlen = 4; goto hex_esc;
 		case 'U': maxlen = 8; goto hex_esc;
@@ -129,7 +140,7 @@ static inline int8_t parseEscapeSeq(char *const bufptr, const char *const p_back
 		case '0': case '1': case '2': case '3': case '4': case '5': case '6': case '7':
 			goto oct_esc;
 
-		default	: *bufptr = *chr; return 1;
+		default	: *bufptr = CHAR_TO_LOWER(*chr); return 1;
 	}
 
 	/* ——————————————————————————————————————————————————————————————— */
@@ -137,6 +148,7 @@ static inline int8_t parseEscapeSeq(char *const bufptr, const char *const p_back
 oct_esc:
 
 	/// @todo implement
+	/// @todo make sure a user can't specify a nullbyte in a pattern string
 	*bufptr = *chr;
 
 	*error_msg = "octal escapes not implemented";
@@ -207,7 +219,7 @@ enum ParsingState parseByte(
 				}
 
 				default: { // non-space, non-escaped character
-					patbuf[(*pat_raw_len)++] = chr;
+					patbuf[(*pat_raw_len)++] = CHAR_TO_LOWER(chr);
 					// only increment `pat_trim_len` once we know that there's definitely a non-space char
 					*pat_trim_len = *pat_raw_len;
 				}
@@ -292,7 +304,7 @@ bool readIconConfigFile(const char *const config_path) {
 		return false;
 	}
 
-	size_t icon_alloc_count = 0;
+	size_t icon_alloc_counts[ICTYPE_COUNT] = {0};
 
 	/* ——————————————————————————————————————————————————————————————— */
 
@@ -308,7 +320,7 @@ bool readIconConfigFile(const char *const config_path) {
 		size_t pat_raw_len	= 0; /** Length of the pattern, including any trailing spaces. */
 		size_t pat_trim_len	= 0; /** Length of the pattern, excluding all trailing spaces. */
 
-		uwchar_t icon = L'\0';
+		uwchar_t icon = NO_ICON;
 
 		const char *error_msg = NULL;
 		enum ParsingState state = STATE_INIT;
@@ -329,6 +341,16 @@ bool readIconConfigFile(const char *const config_path) {
 
 		if (state == STATE_IGNORE) continue;
 
+		if (pat_raw_len == 0) {
+			assert(state == STATE_INIT);
+			continue;
+		}
+
+		if (icon == NO_ICON) {
+			error_msg = "no icon found in line (no equals sign found)";
+			state = STATE_INVALID;
+		}
+
 		if (error_msg != NULL) {
 			const char *const prefix = state == STATE_INVALID ? "error" : "warning";
 			PRINT_CONFIG_ERROR("%s:%u : %s: %s", config_path, lineno, prefix, error_msg);
@@ -336,26 +358,52 @@ bool readIconConfigFile(const char *const config_path) {
 			continue;
 		}
 
-		if (pat_raw_len == 0) {
-			assert(state == STATE_INIT);
-			continue;
-		}
-
 		patbuf[pat_trim_len] = '\0';
 
 		/* ——————————————————————————————————————————————————————————————— */
 
-		if (ICON_DEFS_COUNT + 1 > icon_alloc_count) {
-			icon_alloc_count = icon_alloc_count == 0 ? ICON_DEFS_INIT_SIZE : TIMES_1_5(icon_alloc_count);
-			ICON_DEFINITIONS = erealloc(ICON_DEFINITIONS, icon_alloc_count * sizeof(Icon));
+		static const IconType type_map[2][2] = {
+			{ ICTYPE_FILENAME, ICTYPE_FILE_EXT },
+			{ ICTYPE_DIRNAME , ICTYPE_DIR_EXT  }
+		};
+
+		IconType ic_type;
+		char *patptr = patbuf;
+
+		const bool is_dir = patbuf[pat_trim_len - 1] == '/';
+		const bool is_ext = patbuf[0] == '*' && patbuf[1] == '.';
+
+		ic_type = type_map[is_dir][is_ext];
+
+		if (is_dir) patptr[--pat_trim_len] = '\0';
+		if (is_ext) patptr += 2, pat_trim_len += 2;
+
+		/* ——————————————————————————————————————————————————————————————— */
+
+		if (ICON_DEFS_COUNTS[ic_type] + 1 > icon_alloc_counts[ic_type]) {
+			MULT_BY_1_5_DEFAULT(icon_alloc_counts[ic_type], INIT_DEFS_COUNT);
+
+			ICON_DEFINITIONS[ic_type] = erealloc(
+				ICON_DEFINITIONS[ic_type],
+				icon_alloc_counts[ic_type] * sizeof(Icon)
+			);
 		}
 
-		Icon *const icon_obj = &ICON_DEFINITIONS[ICON_DEFS_COUNT++];
+		Icon *const ic_obj = &ICON_DEFINITIONS[ic_type][ICON_DEFS_COUNTS[ic_type]++];
 
-		icon_obj->icon = (icon_t)icon;
-		icon_obj->pattern = memcpy(emalloc(pat_trim_len + 1), patbuf, pat_trim_len + 1);
+		// strdup, except we alr know the length
+		ic_obj->pattern = memcpy(emalloc(pat_trim_len + 1), patptr, pat_trim_len + 1);
+		ic_obj->icon = (icon_t)icon;
 
-		/* TEMP */ if (ICON_DEFS_COUNT < 16) debug(INFO, "%-26s\t%lc", icon_obj->pattern, icon_obj->icon);
+		#if defined(DEBUG_MODE) && defined(DEBUG_N_ICONS)
+		if (DEBUG_N_ICONS == -1 || ICON_DEFS_COUNTS[ic_type] < DEBUG_N_ICONS) {
+			debug(TRACE, "%s : %-*s : %lc",
+				STRINGIFY_IC_TYPE(ic_type),
+				/*max_len=*/ 20, ic_obj->pattern,
+				ic_obj->icon
+			);
+		}
+		#endif
 	}
 
 	/* ——————————————————————————————————————————————————————————————— */
