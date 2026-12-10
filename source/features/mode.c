@@ -118,21 +118,23 @@ bool checkXattr(const path_t path) {
 #define X S_IXOTH
 
 static inline PermColour getDigColour(const mode_t mode_dig, const bool is_oth, const bool is_reg) {
+
+	if (is_oth && (mode_dig & (0|W|0))) {
+		return PC_W_OTH;
+	}
+
 	switch (mode_dig) {
 		case 0|0|0: return PC_NONE;
 
-		case 0|0|X: return is_reg ? PC_X_REG : PC_X_NRG;
-		case 0|W|0: return PC_W_UG;
 		case R|0|0: return PC_READ;
+		case 0|W|0: return PC_W_UG; // only matches if `!is_oth`
+		case 0|0|X: return is_reg ? PC_X_REG : PC_X_NRG;
 
-		case 0|W|X: return PC_WRT_EXE;
-		case R|0|X: return PC_REA_EXE;
 		case R|W|0: return PC_REA_WRT;
+		case R|0|X: return PC_REA_EXE;
+		case 0|W|X: return PC_WRT_EXE;
 		case R|W|X: return PC_RWX_ALL;
 	}
-
-	if ((mode_dig & (0|W|0)) && is_oth)
-		return PC_W_OTH;
 
 	return PC_NONE;
 }
