@@ -5,14 +5,8 @@
 
 #include "model/stat-model.h"
 
-#define DO_SORT_CHILDREN(p_fs) ( \
-	isFSDir(p_fs)			&&	 \
-	(p_fs)->f != NULL		&&	 \
-	(p_fs)->f->child_count >= 2	 \
-)
-
 #define SORT_CHILDREN(p_fs, depth_) do { \
-	if (DO_SORT_CHILDREN(p_fs)) {		 \
+	if (isFSDir(p_fs) && (p_fs)->f) {	 \
 		sortFiles((depth_),				 \
 			(p_fs)->f->children,		 \
 			(p_fs)->f->child_count		 \
