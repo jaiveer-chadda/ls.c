@@ -197,6 +197,9 @@ DEFINE_COMPARE_FUNCTION(flags)
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 void sortFiles(const uint8_t depth, void *const arr, const int arr_count) {
+	// if there's only one file in the array, don't try and sort it
+	if (arr_count <= 1) goto recurse;
+
 	/// The multiplier which will be applied to a sort if the `--reverse-sort` option is enabled.
 	if (REVERSE == 0) REVERSE = DO_REVERSE_SORT() ? -1 : 1;
 
@@ -244,6 +247,8 @@ void sortFiles(const uint8_t depth, void *const arr, const int arr_count) {
 	#pragma GCC diagnostic pop
 
 	/* —————————————————————————————————————————————————— */
+
+recurse:
 
 	// this is a special case, since the decision to sort inputs is taken separately to whether to sort children
 	if (depth == 0) return;
