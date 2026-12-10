@@ -265,16 +265,21 @@ _Static_assert(STRLEN_(LOOP_BOT_RGT) <= STRLEN_(LOOP_TOP_RGT),
 #define INV_FILE_USRNAME		"-"		/** The string to display if a file's username	couldn't be found. */
 #define INV_FILE_GRPNAME		"-"		/** The string to display if a file's groupname couldn't be found. */
 
+#define INV_FILE_UID_CHR		'-'		/** The character to display if a file's uid couldn't be found. */
+#define INV_FILE_GID_CHR		'-'		/** The character to display if a file's gid couldn't be found. */
+
 #define USR_INV_COL				PUNCT									// \e[090m
 #define GRP_INV_COL				PUNCT									// \e[090m
 
 #define USR_YOU_COL				toColour( .ST = G_BOLD,	.fg = 105	 )	// ›807DED
 #define USR_ROOT_COL			toColour(				.fg = G_RED	 )	// \e[031m
-#define USR_OTH_COL				toColour(				.fg = G_YEL	 )	// \e[033m
+#define USR_OTHER_COL			toColour(				.fg = G_YEL	 )	// \e[033m
+#define USR_NOBODY_COL			toColour(				.fg = G_BBLK )	// \e[090m
 
 #define GRP_YOU_COL				toColour(				.fg = G_BYEL )	// \e[093m
 #define GRP_ROOT_COL			toColour(				.fg = G_BBLU )	// \e[094m
-#define GRP_OTH_COL				toColour(				.fg = G_BRED )	// \e[091m
+#define GRP_OTHER_COL			toColour(				.fg = G_BRED )	// \e[091m
+#define GRP_EVERYONE_COL		toColour(				.fg = G_BGRN )	// \e[092m
 
 /* —— Flags ————————————————————————————————————————————————————————————————— */
 

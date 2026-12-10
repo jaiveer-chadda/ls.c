@@ -7,6 +7,7 @@
 #include <unistd.h>
 
 #include "malloc.h"
+#include "debugging.h"
 #include "model/types.h"
 #include "form/formatting.h"
 
@@ -56,9 +57,10 @@ char *getGroup(const gid_t gid) {
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-#define ROOT_GRP_GID ((gid_t)0)
 #define ROOT_USR_UID ((uid_t)0)
+#define ROOT_GRP_GID ((gid_t)0)
 
 /// @todo add a caching system for each of the users / groups
 ///		cos if we know a user is in a group, we don't need to check again
@@ -83,14 +85,12 @@ static inline bool is_user_in_group(
 
 /* ———————————————————————————————————————————————————————— */
 
-#define get_uid_colour get_usr_colour
 Colour get_usr_colour(const uid_t uid) {
-	if (uid == ROOT_USR_UID  ) return USR_ROOT_COL;
-	if (uid == get_user_uid()) return USR_YOU_COL ;
-	return USR_OTH_COL;
+	if (uid == ROOT_USR_UID  )	return USR_ROOT_COL	;
+	if (uid == get_user_uid())	return USR_YOU_COL	;
+	/**/						return USR_OTHER_COL;
 }
 
-#define get_gid_colour get_grp_colour
 static inline Colour get_grp_colour(const FileStat *const pFS) {
 	if (pFS->s == NULL) return PUNCT;
 
@@ -103,48 +103,53 @@ static inline Colour get_grp_colour(const FileStat *const pFS) {
 	);
 
 	// note: if running as the root user, the program will consider `root` to be _you_
-	if (in_user_grp) return GRP_YOU_COL	;
-	if (in_root_grp) return GRP_ROOT_COL;
-	/**/			 return GRP_OTH_COL	;
+	if (in_user_grp) return GRP_YOU_COL	 ;
+	if (in_root_grp) return GRP_ROOT_COL ;
+	/**/			 return GRP_OTHER_COL;
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
-
-#define print_ug_name(usgr, col_arg)										\
-	void print_##usgr##_name(const FileStat *const pFS) {					\
-		const bool valid = pFS->f != NULL && pFS->f->usgr##_name != NULL;	\
-		printf("%s%-*s%ls",													\
-			getcol(pFS->s == NULL ? PUNCT : get_##usgr##_colour(col_arg)),	\
-			getLen(FI_##usgr##_name),										\
-			valid ? pFS->f->usgr##_name : "-",								\
-			FIELD_PAD														\
-		);																	\
-		if (valid) efree((void*)pFS->f->usgr##_name);						\
-	}
-
-/* ———————————————————————————————————————————————————————— */
-
-#define print_ugid(ugid, col_arg)						\
-	void print_##ugid(const FileStat *const pFS) {		\
-		const bool valid = pFS->s != NULL;				\
-		printf(											\
-			valid ? "%s%*d%ls" : "%s%*c%ls",			\
-			getcol(pFS->s == NULL ? PUNCT :				\
-				get_##ugid##_colour(col_arg)),			\
-			getLen(FI_##ugid),							\
-			valid ? pFS->s->st_##ugid : '-',			\
-			FIELD_PAD									\
-		);												\
-	}
-
-/* ———————————————————————————————————————————————————————— */
-
-print_ug_name(usr, pFS->s->st_uid)
-print_ug_name(grp, pFS)
-
-print_ugid(uid, pFS->s->st_uid)
-print_ugid(gid, pFS)
-
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-// spell:ignore usgr
+void print_usr_name(const FileStat *const pFS) {
+	assert(!((pFS->f == NULL) ^ (pFS->s == NULL)), "either neither `pFS->f` or `pFS->s` are `NULL`, or both are");
+
+	const bool valid = pFS->f != NULL && pFS->f->usr_name != NULL;
+	const uid_t uid	 = pFS->s->st_uid;
+
+	if (!valid)	printf("%s%-*s%ls", getcol(PUNCT)				, getLen(FI_usr_name), INV_FILE_USRNAME, FIELD_PAD);
+	else		printf("%s%-*s%ls", getcol(get_usr_colour(uid))	, getLen(FI_usr_name), pFS->f->usr_name, FIELD_PAD);
+
+	efree((void*)pFS->f->usr_name);
+}
+
+/* ——————————————————————————————————————————————————————————————— */
+
+void print_grp_name(const FileStat *const pFS) {
+	const bool valid = pFS->f != NULL && pFS->f->grp_name != NULL;
+
+	if (!valid)	printf("%s%-*s%ls", getcol(PUNCT)				, getLen(FI_grp_name), INV_FILE_GRPNAME, FIELD_PAD);
+	else		printf("%s%-*s%ls", getcol(get_grp_colour(pFS))	, getLen(FI_grp_name), pFS->f->grp_name, FIELD_PAD);
+
+	efree((void*)pFS->f->grp_name);
+}
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+void print_uid(const FileStat *const pFS) {
+	const bool valid = pFS->s != NULL;
+	const uid_t uid	 = pFS->s->st_uid;
+
+	if (!valid)	printf("%s%*c%ls", getcol(PUNCT)				, getLen(FI_uid), INV_FILE_UID_CHR	, FIELD_PAD);
+	else		printf("%s%*d%ls", getcol(get_usr_colour(uid))	, getLen(FI_uid), pFS->s->st_uid	, FIELD_PAD);
+}
+
+/* ——————————————————————————————————————————————————————————————— */
+
+void print_gid(const FileStat *const pFS) {
+	const bool valid = pFS->s != NULL;
+
+	if (!valid)	printf("%s%*c%ls", getcol(PUNCT)				, getLen(FI_gid), INV_FILE_GID_CHR	, FIELD_PAD);
+	else		printf("%s%*d%ls", getcol(get_grp_colour(pFS))	, getLen(FI_gid), pFS->s->st_gid	, FIELD_PAD);
+}
+
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
