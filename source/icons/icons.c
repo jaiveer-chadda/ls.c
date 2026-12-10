@@ -77,7 +77,7 @@ static inline icon_t findIconMatch(const char *const check_str, const IconType i
 
 	// first check all icons defined in the config file
 	if (icon_arr != NULL) {
-		for (icon = icon_arr[( i = 0 )]; i < ic_count; icon = icon_arr[i++] ) {
+		for (icon = icon_arr[( i = 0 )]; i <= ic_count; icon = icon_arr[i++] ) {
 			if (strcmp(icon.pattern, check_str) == 0) return icon.icon;
 		}
 	}

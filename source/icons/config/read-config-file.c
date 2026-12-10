@@ -12,6 +12,15 @@
 
 /* —— Definitions & Constants —————————————————————————————————————————————————————————————————————————————————————— */
 
+#if defined(DEBUG_MODE) && defined(DEBUG_N_ICONS) && DEBUG_N_ICONS != 0
+#	define DO_DEBUG_ICONS	true
+#else
+#	define DO_DEBUG_ICONS	false
+#	define DEBUG_N_ICONS	0
+#endif
+
+/* ——————————————————————————————————————————————————————————————— */
+
 #define BUFSIZE			(1 << 12)
 #define INIT_DEFS_COUNT	32
 
@@ -342,7 +351,7 @@ bool readIconConfigFile(const char *const config_path) {
 		if (state == STATE_IGNORE) continue;
 
 		if (pat_raw_len == 0) {
-			assert(state == STATE_INIT);
+			assert(state == STATE_INIT || state == STATE_INVALID);
 			continue;
 		}
 
@@ -390,20 +399,21 @@ bool readIconConfigFile(const char *const config_path) {
 		}
 
 		Icon *const ic_obj = &ICON_DEFINITIONS[ic_type][ICON_DEFS_COUNTS[ic_type]++];
+		*ic_obj = (Icon){ // `memcpy(emalloc(...)...)` is basically `strdup`, except we alr know the length
+			.pattern = memcpy(emalloc(pat_trim_len + 1), patptr, pat_trim_len + 1),
+			.icon = (icon_t)icon,
+		};
 
-		// strdup, except we alr know the length
-		ic_obj->pattern = memcpy(emalloc(pat_trim_len + 1), patptr, pat_trim_len + 1);
-		ic_obj->icon = (icon_t)icon;
+		/* ——————————————————————————————————————————————————————————————— */
 
-		#if defined(DEBUG_MODE) && defined(DEBUG_N_ICONS)
-		if (DEBUG_N_ICONS == -1 || ICON_DEFS_COUNTS[ic_type] < DEBUG_N_ICONS) {
-			debug(TRACE, "%s : %-*s : %lc",
+		if (DO_DEBUG_ICONS && (DEBUG_N_ICONS == -1 || ICON_DEFS_COUNTS[ic_type] < DEBUG_N_ICONS)) {
+			debug(TRACE, "%s : %3zu : %-*s = %lc",
 				STRINGIFY_IC_TYPE(ic_type),
+				ICON_DEFS_COUNTS[ic_type] - 1,
 				/*max_len=*/ 20, ic_obj->pattern,
 				ic_obj->icon
 			);
 		}
-		#endif
 	}
 
 	/* ——————————————————————————————————————————————————————————————— */
@@ -418,6 +428,23 @@ bool readIconConfigFile(const char *const config_path) {
 	if (fclose(config_file) == EOF) {
 		PRINT_CONFIG_ERROR("failed to close config file: '%s': %s", config_path, strerror(errno));
 		return false;
+	}
+
+	/* ——————————————————————————————————————————————————————————————— */
+
+	if (DO_DEBUG_ICONS) {
+		dline();
+		for (IconType ic_type = 0; ic_type < ICTYPE_COUNT; ic_type++) {
+			debug(DEBUG, "%s : %3zu", STRINGIFY_IC_TYPE(ic_type), ICON_DEFS_COUNTS[ic_type]);
+
+			for (size_t i = 0; i < ICON_DEFS_COUNTS[ic_type]; i++) {
+				const Icon icon = ICON_DEFINITIONS[ic_type][i];
+				debug(INFO, "%-*s = %lc", 20, icon.pattern, icon.icon); (void)icon;
+			}
+
+			if (ic_type != ICTYPE_COUNT - 1) dline(60);
+		}
+		dline();
 	}
 
 	/* ——————————————————————————————————————————————————————————————— */

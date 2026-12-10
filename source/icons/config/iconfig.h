@@ -25,13 +25,13 @@ typedef enum IconType {
 } IconType;
 
 #if defined(DEBUG_MODE)
-#define STRINGIFY_IC_TYPE(type) (						\
-	(type) == ICTYPE_FILENAME	? "'   ' - file name" :	\
-	(type) == ICTYPE_FILE_EXT	? "'.* ' - file ext " :	\
-	(type) == ICTYPE_DIRNAME	? "'  /' - dir  name" :	\
-	(type) == ICTYPE_DIR_EXT	? "'.*/' - dir  ext " :	\
-	/**/						  "' ? ' - UNKNOWN  "	\
-)
+	#define STRINGIFY_IC_TYPE(type) (				\
+		(type) == ICTYPE_FILENAME	? "file name" :	\
+		(type) == ICTYPE_FILE_EXT	? "file ext " :	\
+		(type) == ICTYPE_DIRNAME	? "dir  name" :	\
+		(type) == ICTYPE_DIR_EXT	? "dir  ext " :	\
+		/**/						  "UNKNOWN ?"	\
+	)
 #endif
 
 /* ——————————————————————————————————————————————————————————————— */
