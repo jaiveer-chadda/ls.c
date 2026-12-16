@@ -14,6 +14,10 @@
 /// How much memory we should allocate for each name, if we don't know the length of the original name.
 #define INIT_ALLOC_LEN 16
 
+// 5 is the maximum length of a character's escape sequence (`\x7F␀`)
+//	rounded up to 8 for safety
+#define ESC_BUF_SIZE 8
+
 /* ———————————————————————————————————————————————————————————— */
 
 #define DO_OCT_ESC(chr) ( 0 < (chr) && (chr) <= 7 ) /** 1 → 7 */
@@ -42,7 +46,7 @@
  *		Note that the maximum number of bytes that can be written by this function is:
  *			`[strlen("\x7F") = 4] + strlen(chr_ansi)`
  */
-static inline uint8_t escapeCharacter(char *esc, const char chr) {
+static inline uint8_t escapeCharacter(char *const esc, const char chr) {
 	// if a character has a pre-defined escape sequence, print it
 	switch (chr) {
 		// note: backslashes are being escaped to eliminate ambiguity when not printing in colour
@@ -58,8 +62,8 @@ static inline uint8_t escapeCharacter(char *esc, const char chr) {
 		default	  : break;
 	}
 
-	if DO_OCT_ESC(chr) return sprintf(esc, "\\%hu"	, chr);
-	if DO_HEX_ESC(chr) return sprintf(esc, "\\x%02X", chr);
+	if DO_OCT_ESC(chr) return snprintf(esc, ESC_BUF_SIZE, "\\%hu"  , chr);
+	if DO_HEX_ESC(chr) return snprintf(esc, ESC_BUF_SIZE, "\\x%02X", chr);
 
 	*esc = chr;	// nothing to escape - push the inputted char back onto the buffer
 	return 1;	// length = 1
@@ -114,7 +118,7 @@ void printEscdNameLen(const char *const name, const Colour colour, const bool do
 	const char *const HOME = ABBR_PATHS() ? getHOME(NULL) : "";
 	bool match_home = true; /** Whether or not we're still trying to match `$HOME`. */
 
-	char esc_buf[4] = {0}; // 4 is the maximum length of a character's escape sequence (`\x7F`)
+	char esc_buf[ESC_BUF_SIZE] = {0};
 	uint8_t	esc_len = 0;
 
 	const char *inp_ptr = name;
