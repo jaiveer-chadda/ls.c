@@ -104,7 +104,7 @@ icon_t getIcon(const FileStat *const pFS) {
 	// note: we use the `abspath`, so that, e.g. if we're in the dir `/path/to/source`,
 	//  the function will match `source`, instead of trying to match `.`
 	const char *const filename = pFS->abspath != NULL ? pFS->abspath : pFS->name;
-	const bool is_dir = isFSDir(pFS);
+	const bool is_dir = pFS->is_dir;
 
 	// `toLower` makes `filename` lowercase, pasting the result into `name_buf`
 	path_t name_buf = {0};
