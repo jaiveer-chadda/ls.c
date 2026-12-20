@@ -16,7 +16,7 @@ function -- () {
   # dev mode is supposed to be halfway between the debug and production modes
   local mode=dev
   local -a EXTRA_ARGS=()
-  local -i 2 print_cmd=0 do_time=0 alloc_dbg=1 run_cmd=1 do_clear=1
+  local -i 2 print_cmd=0 do_time=0 alloc_dbg=1 run_cmd=1 do_clear=1 do_copy=1
   local -i 10 icons=0
 
   # I know there's a better way to do this, but this is simple, and it works
@@ -27,6 +27,8 @@ function -- () {
       ( --compile        ) ;&
       ( --no-run         ) run_cmd=0   ;;
       ( --time           ) do_time=1   ;;
+      ( --copy           ) do_copy=1   ;;
+      ( --no-copy        ) do_copy=0   ;;
 
       ( --no-alloc-debug | -x ) alloc_dbg=0 ;;
       ( --debug          | -d ) mode=debug  ;;
@@ -263,7 +265,9 @@ function -- () {
 
   # if everything compiled, and the function ran without errors,
   #  then copy the binary into `$CS/bin`
-  if [[ $mode == 'prod' ]] cp "$TARGET" "$CS/bin/bin/${TARGET##*/}"
+  if [[ $mode == 'prod' && $do_copy -ne 0 ]] {
+    cp "$TARGET" "$CS/bin/bin/${TARGET##*/}"
+  }
 
   # —— Return ——————————————————————————————————————————————————————————————— #
 
