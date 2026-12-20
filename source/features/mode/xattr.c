@@ -3,6 +3,8 @@
 #include <stdio.h>
 #include <string.h>
 #include <sys/xattr.h>
+#include <CoreFoundation/CoreFoundation.h>
+#undef assert // CoreFoundation includes `<assert.h>` for some reason
 
 #include "malloc.h"
 #include "debugging.h"
@@ -12,9 +14,80 @@
 
 #ifndef DEBUG_MODE
 bool checkXattr(const path_t path) {
-	return listxattr(path, NULL, 0, XATTR_NOFOLLOW | XATTR_NOFOLLOW_ANY) > 0;
+	return listxattr(path, NULL, 0, XATTR_NOFOLLOW) > 0;
 }
 #else
+
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+static inline const char *format_bplist(const char *const data, const size_t len) {
+
+	const CFDataRef input_data = CFDataCreate(NULL, (unsigned char*)data, (CFIndex)len);
+	// I don't know why we're comparing a struct to `NULL`, but that's what was explicitly stated in the docs
+	if (input_data == NULL) return NULL;
+
+	/* ——————————————————————————————————————————————————————————————— */
+
+	const CFPropertyListRef raw_plist = CFPropertyListCreateWithData(
+		NULL, input_data, kCFPropertyListImmutable, NULL, NULL
+	);
+
+	if (raw_plist == NULL) {
+		CFRelease(input_data);
+		return NULL;
+	}
+
+	/* ——————————————————————————————————————————————————————————————— */
+
+	const CFDataRef xml_cf = CFPropertyListCreateData(NULL, raw_plist, kCFPropertyListXMLFormat_v1_0, 0, NULL);
+
+	if (xml_cf == NULL) {
+		CFRelease(raw_plist);
+		CFRelease(input_data);
+
+		return NULL;
+	}
+
+	/* ——————————————————————————————————————————————————————————————— */
+
+	const char *const unformatted_xml = (char*)CFDataGetBytePtr(xml_cf); /** Unformatted XML String. */
+	size_t xml_len = CFDataGetLength(xml_cf);
+
+	/* ——————————————————————————————————————————————————————————————— */
+
+	// now we need to remove the header from the unformatted xml string
+	// the header looks something like:
+	//		<?xml version="1.0" encoding="UTF-8"?>
+	//		<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+	//		<plist version=...
+
+	// I have to use `strnstr` here, since `unformatted_xml` isn't null-terminated,
+	//	and so I can't have the search go beyond the end of the string
+	const char *formatted_xml = strnstr(unformatted_xml, "<plist ", xml_len);
+
+	// if we found `<plist`, then move the start of the string to that point,
+	if (formatted_xml != NULL) {
+		// and adjust the length accordingly
+		xml_len -= formatted_xml - unformatted_xml;
+	} else { // otherwise, just continue using the original, unformatted string
+		formatted_xml = unformatted_xml;
+	}
+
+	// strip the trailing newline from `formatted_xml`, if it exists
+	if (formatted_xml[xml_len - 1] == '\n') xml_len--;
+
+	// allocate memory for the formatted string - +1 for the null terminator
+	char *const output_str = memcpy(emalloc(xml_len + 1), formatted_xml, xml_len);
+	// null-terminate `output_str`
+	output_str[xml_len] = '\0';
+
+	/* ——————————————————————————————————————————————————————————————— */
+
+	CFRelease(xml_cf);
+
+	// the string shouldn't be edited from now on, so we can set it to `const`
+	return (const char *)output_str;
+}
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
@@ -23,6 +96,11 @@ bool checkXattr(const path_t path) {
 /*TEMP*/ #define XAT_DO_COMP() false
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+/// @todo look into `ATTR_DIR_DATALENGTH` under `DIRECTORY ATTRIBUTES` in `getattrlist(2)`
+///			I think it's the info about the recursive size of a directory
+
+/* ——————————————————————————————————————————————————————————————— */
 
 // @
 bool checkXattr(const path_t path) {
@@ -87,7 +165,6 @@ bool checkXattr(const path_t path) {
 	ssize_t names_parsed = 0; /** The number of xattr names that have been parsed so far. */
 	ssize_t len_parsed	 = 0; /** The number of bytes of `name_list` that have been parsed. */
 
-	/*DBUG*/ dline();
 	/*DBUG*/ debug(DEBUG, "%s", path);
 
 	while (len_parsed < name_list_size) {
@@ -107,13 +184,15 @@ bool checkXattr(const path_t path) {
 
 		/* ——————————————————————————————————————————————————————————————— */
 
-		const ssize_t value_size = getxattr(path, names[names_parsed], NULL, 0, 0, XAT_OPTIONS);
+		const char *const name = names[names_parsed];
+
+		const ssize_t value_size = getxattr(path, name, NULL, 0, 0, XAT_OPTIONS);
 		char *const value = emalloc(value_size);
 
-		const ssize_t new_value_size = getxattr(path, names[names_parsed], value, value_size, 0, XAT_OPTIONS);
+		const ssize_t new_value_size = getxattr(path, name, value, value_size, 0, XAT_OPTIONS);
 		assert(new_value_size == value_size);
 
-		/*DBUG*/ printf("%s:", names[names_parsed]);
+		/*DBUG*/ printf("%s: ", name);
 
 		/*DBUG*/ if (value_size > 4096) {
 		/*DBUG*/	puts(" \33[30;41m<too long>\33[m\n");
@@ -121,11 +200,20 @@ bool checkXattr(const path_t path) {
 		/*DBUG*/	continue;
 		/*DBUG*/ }
 
-		/*DBUG*/ for (ssize_t i = 0; i < value_size; i++) printf(" %02hhX", value[i]);
-		/*DBUG*/ putchar('\n');
-		/*DBUG*/ seestr(value, value_size);
-		/*DBUG*/ putchar('\n');
+		// if the value begins with `bplist00`, it should be formatted as a plist
+		if (strncmp(value, "bplist00", STRLEN("bplist00")) == 0) {
+			/*DBUG*/ putchar('\n');
+			const char *const plist_str = format_bplist(value, value_size);
+			/*DBUG*/ puts(plist_str);
 
+			/*TEMP*/ efree(plist_str);
+		} else {
+			// /*DBUG*/ for (ssize_t i = 0; i < value_size; i++) printf(" %02hhX", value[i]);
+			// /*DBUG*/ putchar('\n');
+			/*DBUG*/ seestr(value, value_size);
+		}
+
+		/*DBUG*/ putchar('\n');
 		/*TEMP*/ efree(value);
 
 		/* ——————————————————————————————————————————————————————————————— */
@@ -135,8 +223,9 @@ bool checkXattr(const path_t path) {
 
 	/* ——————————————————————————————————————————————————————————————— */
 
-	/*DBUG*/ debug(DEBUG, "%-24s %s", path, name_list);
+	// /*DBUG*/ debug(DEBUG, "%-24s %s", path, name_list);
 	/*TEMP*/ efree(name_list);
+	/*DBUG*/ dline();
 	return true;
 }
 

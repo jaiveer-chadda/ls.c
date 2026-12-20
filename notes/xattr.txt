@@ -15,8 +15,8 @@ X		`XATTR_FLAG_ONLY_SAVING`		only preserve the attr during saving and backups
 
 # —— formatting rules ——————————————————————————————————————————————————————————————————————————————————————————————— #
 
-> 1.		key	== `com.apple.macl` || `com.apple.lastuseddate`		==> [custom formatter]
-> 2.		key	== `^bplist.*`										==> format as plist (XML)
+> 1.	   name	== `com.apple.macl` || `com.apple.lastuseddate`		==> [custom formatter]
+> 2.	  value	== `^bplist00*`										==> format as plist (XML)
 > 3.	  value	== valid UTF-8 string								==> display as escaped sring
 > 4. len(value)	<= 16												==> hex byte array
 > 5. len(value)	 > 16												==> <length N>
@@ -207,19 +207,28 @@ com.apple.metadata:kMDItemFinderComment: [/Applications/PyCharm.app]
 │	│				<key>DeviceBasedVPP</key>					 <false/>
 │	│				<key>softwareVersionExternalIdentifier</key> <integer>884037444</integer>
 │	│				<key>genre</key>							 <string>Games</string>
-│	│				<key>subgenres</key>						 <array><dict>
-│	│				<key>genre</key>							 <string>Racing</string>
-│	│				<key>genreId</key>							 <integer>7013</integer></dict><dict>
-│	│				<key>genre</key>							 <string>Casual</string>
-│	│				<key>genreId</key>							 <integer>7003</integer></dict></array>
-│	│				<key>rating</key>							 <dict>
-│	│				<key>label</key>							 <string>9+</string>
-│	│				<key>rank</key>								 <integer>200</integer></dict>
-│	│				<key>categories</key>						 <array>
+│	│				<key>subgenres</key>
+│	│				<array>
+│	│					<dict>
+│	│						<key>genre</key>		<string>Racing</string>
+│	│						<key>genreId</key>		<integer>7013</integer>
+│	│					</dict>
+│	│					<dict>
+│	│						<key>genre</key>		<string>Casual</string>
+│	│						<key>genreId</key>		<integer>7003</integer>
+│	│					</dict>
+│	│				</array>
+│	│				<key>rating</key>
+│	│				<dict>
+│	│					<key>label</key>			<string>9+</string>
+│	│					<key>rank</key>				<integer>200</integer>
+│	│				</dict>
+│	│				<key>categories</key>
+│	│				<array>
 │	│					<string>public.app-category.games</string>
 │	│					<string>public.app-category.racing-games</string>
 │	│				</array>
-│	│				<key>protectedMetadata</key><data>AAN+pYbBVfqZQm3zAMKqjc4FEa0J+D8wv+WKoDvqnBF3r+LkAnoG9lsDp1N0A.....</data>
+│	│				<key>protectedMetadata</key>	<data>AAN+pYbBVfqZQm3zAMKqjc4FEa0J+D8wv+WKoDvqnBF3r.....</data>
 │	│			</dict>
 │	│		</dict>
 │	│	</plist>
@@ -227,7 +236,11 @@ com.apple.metadata:kMDItemFinderComment: [/Applications/PyCharm.app]
 │	├──	com.apple.appstore.store_cohort: "10|date=1762387200000&sf=143444&app=com.apple.AppStore&prpg=Software_657011614&ctxt=Discover&lngid=2"
 │	├──	com.apple.appstore.storefront: "143444"
 │	├──	com.apple.appstore.vendor_name: "Noodlecake"
-│	├──	com.apple.macl: <[00c1;4e036806-9de8-4926-aba1-8b677d68f684, 0044;0a30f6ea-6160-4c76-b738-fbd5f7030484, 0043;0ce4113b-1df4-4cbf-b3ca-ce1ad41b46e6, 0044;b8bf6e73-a1b5-4ba2-b761-b57dc25e0f1d, 0043;5ccbb7fc-06d5-47a8-9eef-a8ead8b69e9b]>
+│	├──	com.apple.macl: <[00c1;4e036806-9de8-4926-aba1-8b677d68f684, # newlines & indentation added by me
+│	│					  0044;0a30f6ea-6160-4c76-b738-fbd5f7030484,
+│	│					  0043;0ce4113b-1df4-4cbf-b3ca-ce1ad41b46e6,
+│	│					  0044;b8bf6e73-a1b5-4ba2-b761-b57dc25e0f1d,
+│	│					  0043;5ccbb7fc-06d5-47a8-9eef-a8ead8b69e9b]>
 │	├──	com.apple.metadata:_kMDItemUserTags: <<plist version="1.0"><array><string>games6</string><string>app-store4</string></array></plist>>
 │	├──	com.apple.metadata:kMDItemFinderComment: <<plist version="1.0"><string>Game</string></plist>>
 │	└──	com.apple.timemachine.private.directorycompletiondate: "2026-07-07-150541,3,114133763,126156800,6145,0,0,0"
@@ -328,5 +341,48 @@ com.apple.timemachine.private.directorycompletiondate:
 	32 30 32 36 2D 30 37 2D 30 37 2D 31 35 30 35 34 31 2C 33 2C 31 31 34 31 33 33 37 36 33 2C 31 32 36 31 35 36 38 30
 	30 2C 36 31 34 35 2C 30 2C 30 2C 30
 	2026-07-07-150541,3,114133763,126156800,6145,0,0,0
+
+# ————————————————————————————————————————————————————————————————— #
+
+{
+	"$version": "1.0",
+	"iTunesMetadata": {
+		"title"								: "Flappy Golf 2",
+		"itemName"							: "Flappy Golf 2",
+		"kind"								: "software",
+		"artistName"						: "Noodlecake",
+		"bundleShortVersionString"			: "2.0.21",
+		"bundleVersion"						: "30002",
+		"releaseDate"						: "2016-10-12T21:54:23Z",
+		"softwareVersionBundleId"			: "com.noodlecake.flappy2.mac",
+		"storefrontCountryCode"				: "gb",
+		"genreId"							: 6014,
+		"installerEpoch"					: 2,
+		"itemId"							: 1154174205,
+		"s"									: 143444,
+		"softwareVersionExternalIdentifier"	: 884037444,
+		"DeviceBasedVPP"					: false,
+		"gameCenterEnabled"					: true,
+		"gameCenterEverEnabled"				: true,
+		"hasMessagesExtension"				: false,
+		"hasOrEverHasHadIAP"				: true,
+		"is-auto-download"					: false,
+		"is-purchased-redownload"			: false,
+		"isB2BCustomApp"					: false,
+		"isFactoryInstall"					: false,
+		"launchProhibited"					: false,
+		"sideLoadedDeviceBasedVPP"			: false,
+
+		"genre": "Games",
+		"subgenres": [
+			{ "genre": "Racing", "genreId": 7013 },
+			{ "genre": "Casual", "genreId": 7003 }
+		],
+		"rating": { "label": "9+", "rank": 200 },
+		"categories": [ "public.app-category.games", "public.app-category.racing-games" ],
+		"protectedMetadata": "AAN+pYbBVfqZQm3zAMKqjc4FEa0J+D8wv+WKoDvqnBF3r..."
+	}
+}
+
 
 # ——————————————————————————————————————————————————————————————————————————————————————————————————————————————————— #
