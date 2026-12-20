@@ -19,8 +19,9 @@ bool checkXattr(const path_t path) {
 #else
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-static inline const char *format_bplist(const char *const data, const size_t len) {
+static inline const char *parse_bplist(const char *const data, const size_t len) {
 
 	const CFDataRef input_data = CFDataCreate(NULL, (unsigned char*)data, (CFIndex)len);
 	// I don't know why we're comparing a struct to `NULL`, but that's what was explicitly stated in the docs
@@ -87,6 +88,40 @@ static inline const char *format_bplist(const char *const data, const size_t len
 
 	// the string shouldn't be edited from now on, so we can set it to `const`
 	return (const char *)output_str;
+}
+
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+#define ISO_8601E_MAXLEN STRLEN("yyyy-mm-dd HH:MM:SS.nnnnnnnnn+ZZ:ZZ")
+// not exactly ISO 8601, but I prefer it w a space
+#define ISO_8601E_FORMAT "%Y-%m-%d %H:%M:%S" /** @todo add timezone info (`%z`) */
+
+static inline const char *parse_lastuseddate(const char *const c_data) {
+	// seestr(c_data, 16);
+
+	// read the data 8 bytes at a time, so we can capture the epoch and nanosecond times in a single read,
+	//	rather than having to add them up afterwards
+	const uint64_t epoch_time = ((uint64_t*)c_data)[0], nanoseconds = ((uint64_t*)c_data)[1];
+
+	assert(sizeof(time_t) >= sizeof(long));
+	assert(epoch_time  <= (uint64_t)LONG_MAX);
+	assert(nanoseconds <= (uint64_t)LONG_MAX);
+
+	const struct tm *const time_tm = localtime((time_t*)&epoch_time);
+	if (time_tm == NULL) return NULL;
+
+	char *const time_buf = emalloc(ISO_8601E_MAXLEN + 1);
+
+	const size_t bytes_written = strftime(time_buf, ISO_8601E_MAXLEN + 1, ISO_8601E_FORMAT, time_tm);
+
+	if (bytes_written == 0 || time_buf[0] == '\0') {
+		efree(time_buf);
+		return NULL;
+	}
+
+	snprintf(time_buf + bytes_written, 11, ".%llu", nanoseconds);
+
+	return time_buf;
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
@@ -203,10 +238,16 @@ bool checkXattr(const path_t path) {
 		// if the value begins with `bplist00`, it should be formatted as a plist
 		if (strncmp(value, "bplist00", STRLEN("bplist00")) == 0) {
 			/*DBUG*/ putchar('\n');
-			const char *const plist_str = format_bplist(value, value_size);
+			const char *const plist_str = parse_bplist(value, value_size);
 			/*DBUG*/ puts(plist_str);
-
 			/*TEMP*/ efree(plist_str);
+
+		} else if (strcmp(name, "com.apple.lastuseddate") == 0) {
+			/*TEMP*/ if (value_size != 16) debug(ERROR, "com.apple.lastuseddate size != 16");
+			const char *const time_str = parse_lastuseddate(value);
+			/*DBUG*/ puts(time_str);
+			/*TEMP*/ efree(time_str);
+
 		} else {
 			// /*DBUG*/ for (ssize_t i = 0; i < value_size; i++) printf(" %02hhX", value[i]);
 			// /*DBUG*/ putchar('\n');

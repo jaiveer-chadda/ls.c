@@ -12,7 +12,6 @@ S		`XATTR_FLAG_SYNCABLE`			preserve the attr during synchronisation (i.e. w/ iCl
 B		`XATTR_FLAG_ONLY_BACKUP`		only preserve the attr during backups
 X		`XATTR_FLAG_ONLY_SAVING`		only preserve the attr during saving and backups
 
-
 # —— formatting rules ——————————————————————————————————————————————————————————————————————————————————————————————— #
 
 > 1.	   name	== `com.apple.macl` || `com.apple.lastuseddate`		==> [custom formatter]
@@ -44,7 +43,6 @@ com.apple.lastuseddate
 	1,782,397,177 (seconds after the epoch)
 	  398,944,974 (nanoseconds)
 
-
 com.apple.metadata
 ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
 	_kMDItemUserTags
@@ -62,7 +60,6 @@ com.apple.metadata
 		</array>
 	```
 	in xml
-
 
 	for apple's `com.apple.metadata:_kMDItemUserTags`, however, "2↩1" means:
 	`tagname = 2, colour = 1`
@@ -383,6 +380,5 @@ com.apple.timemachine.private.directorycompletiondate:
 		"protectedMetadata": "AAN+pYbBVfqZQm3zAMKqjc4FEa0J+D8wv+WKoDvqnBF3r..."
 	}
 }
-
 
 # ——————————————————————————————————————————————————————————————————————————————————————————————————————————————————— #
