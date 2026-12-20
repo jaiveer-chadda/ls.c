@@ -57,7 +57,7 @@ void freeInums(void);
 
 TargetInfo *getLink(FileStat *const pFS);
 
-/* —— mode.c ——————————————————————————————————————————————————————————————————————————————————————————————————————— */
+/* —— mode/ ———————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 #define TYPE_MASK S_IFMT  /// A mask to keep just the type information from the Unix octal mode - (`0o170000`).
 #define PERM_MASK 0007777 /// A mask to keep just the permission info. from the Unix octal mode - (`0o007777`).

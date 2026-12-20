@@ -7,11 +7,11 @@
 #include <sys/xattr.h>
 
 #include "strings.h"
-#include "features.h"
 #include "strbuilder.h"
 #include "form/formatting.h"
 #include "options/options.h"
 #include "graphics/graphics.h"
+#include "features/features.h"
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
