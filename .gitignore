@@ -9,6 +9,7 @@ logs/
 store/
 archive/
 tests/times/
+tests/xattr/
 
 # ignore all dirs/files starting with an underscore,
 _*
