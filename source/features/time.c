@@ -126,7 +126,7 @@ static inline bool initTime(void) {
 	static bool time_initialised  = false;
 	static bool time_init_success = false;
 
-	// if the we've already initialised the time, then simlpy return whether it was a success or not.
+	// if the we've already initialised the time, then simply return whether it was a success or not.
 	if (time_initialised) return time_init_success;
 	time_initialised = true;
 
@@ -288,4 +288,4 @@ void print_time_str(const FileStat *const pFS, const TimeType type) {
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-// spell:word midn
+// spell:word midn dotw
