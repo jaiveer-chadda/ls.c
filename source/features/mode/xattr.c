@@ -22,6 +22,10 @@ bool checkXattr(const path_t path) {
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
+typedef char xat_flag_t;
+
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
 static inline const char *parse_bplist(const char *const data, const size_t len) {
 
 	const CFDataRef input_data = CFDataCreate(NULL, (unsigned char*)data, (CFIndex)len);
@@ -231,7 +235,7 @@ bool checkXattr(const path_t path) {
 
 	/* ——————————————————————————————————————————————————————————————— */
 
-	// the names we get in `name_list` are formatted as so:
+	// the names we get in `name_list` are formatted as:
 	//	"name1␀name2␀name3␀"
 	//		  ^		^	  ^	 (note the nullbytes)
 	// so we have to iterate through the `name_list` string to figure out where each of the names begin
@@ -244,6 +248,7 @@ bool checkXattr(const path_t path) {
 	/*DBUG*/ debug(DEBUG, "%s", path);
 
 	while (len_parsed < name_list_size) {
+		// find the next nullbyte
 		const size_t name_len = strlen(name_list + len_parsed);
 
 		if (name_len == 0) {
@@ -262,11 +267,26 @@ bool checkXattr(const path_t path) {
 
 		const char *const name = names[names_parsed];
 
+		// the length of the name that we'll use to test against known name values
+		//	(i.e. the length of the name without flags)
+		size_t test_name_len = name_len;
+
+		// find the `#` in the name - if it exists, then anything after it is an xattr flag
+		const xat_flag_t *xat_flags = strchr(name, '#');
+		if (xat_flags != NULL) {
+			test_name_len = (size_t)(xat_flags - name);
+			xat_flags++; // move to the character after the `#`
+		}
+
+		/* ——————————————————————————————————————————————————————————————— */
+
 		const ssize_t value_size = getxattr(path, name, NULL, 0, 0, XAT_OPTIONS);
 		char *const value = emalloc(value_size);
 
 		const ssize_t new_value_size = getxattr(path, name, value, value_size, 0, XAT_OPTIONS);
 		assert(new_value_size == value_size);
+
+		if (xat_flags != NULL) { /** @todo implement parsing of `xat_flags` */ }
 
 		/*DBUG*/ printf("%s: ", name);
 
@@ -283,8 +303,9 @@ bool checkXattr(const path_t path) {
 			/*DBUG*/ printf("\33[32m%s\33[m\n", plist_str);
 			/*TEMP*/ efree(plist_str);
 
-		} else if (strcmp(name, "com.apple.lastuseddate") == 0) {
-			/*TEMP*/ if (value_size != 16) debug(ERROR, "com.apple.lastuseddate size != 16");
+		// if the name (without any flags) is `com.apple.lastuseddate`, then use its custom formatter
+		} else if (strncmp(name, "com.apple.lastuseddate", test_name_len) == 0) {
+			/*TEMP*/ if (value_size != 16) debug(ERROR, "lastuseddate size != 16");
 			const char *const time_str = parse_lastuseddate(value);
 			/*DBUG*/ printf("\33[32m%s\33[m\n", time_str);
 			/*TEMP*/ efree(time_str);
@@ -295,10 +316,10 @@ bool checkXattr(const path_t path) {
 			/*DBUG*/ seestr(value, value_size);
 		}
 
+		/* ——————————————————————————————————————————————————————————————— */
+
 		/*DBUG*/ putchar('\n');
 		/*TEMP*/ efree(value);
-
-		/* ——————————————————————————————————————————————————————————————— */
 
 		names_parsed++;
 	}
