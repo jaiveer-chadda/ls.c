@@ -506,6 +506,19 @@ bool readIconConfigFile(const char *const config_path) {
 		return false;
 	}
 
+	for (IconType ic_type = 0; ic_type < ICTYPE_COUNT; ic_type++) {
+		Icon		**const p_icon_arr	 = &ICON_DEFINITIONS[ic_type];
+		const size_t *const p_icon_count = &ICON_DEFS_COUNTS[ic_type];
+
+		if (*p_icon_arr == NULL || *p_icon_count == 0) continue;
+
+		if (*p_icon_count + 1 > icon_alloc_counts[ic_type]) {
+			*p_icon_arr = erealloc(*p_icon_arr, MULT_BY_1_5(icon_alloc_counts[ic_type]) * sizeof(Icon));
+		}
+
+		(*p_icon_arr)[*p_icon_count] = END_OF_ICONS;
+	}
+
 	/* ——————————————————————————————————————————————————————————————— */
 
 	if (DO_DEBUG_ICONS) {
@@ -518,7 +531,7 @@ bool readIconConfigFile(const char *const config_path) {
 
 			for (size_t i = 0; i < max_len; i++) {
 				const Icon icon = ICON_DEFINITIONS[ic_type][i];
-				debug(INFO, "%-*s = %lc", 20, icon.pattern, icon.icon); (void)icon;
+				debug(INFO, "%3zu : %-*s = %lc", i, 30, icon.pattern, icon.icon);
 			}
 
 			if (ic_type != ICTYPE_COUNT - 1) dline(60);
