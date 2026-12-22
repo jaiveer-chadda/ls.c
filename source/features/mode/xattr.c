@@ -22,10 +22,6 @@ bool checkXattr(const path_t path) {
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-typedef char xat_flag_t;
-
-/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
-
 static inline const char *parse_bplist(const char *const data, const size_t len) {
 
 	const CFDataRef input_data = CFDataCreate(NULL, (unsigned char*)data, (CFIndex)len);
@@ -105,7 +101,6 @@ static inline const char *parse_bplist(const char *const data, const size_t len)
 #define ISO_8601E_FORMAT "%Y-%m-%d %H:%M:%S%z"
 
 static inline const char *parse_lastuseddate(const char *const c_data) {
-	// seestr(c_data, 16);
 
 	// read the data 8 bytes at a time, so we can capture the epoch and nanosecond times in a single read,
 	//	rather than having to read them as single bytes and add them up afterwards
