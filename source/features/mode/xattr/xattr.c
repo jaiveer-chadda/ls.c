@@ -19,12 +19,6 @@ bool checkXattr(const path_t path) {
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-/// @todo implement these as proper options
-/*TEMP*/ #define LIST_XATTRS() true
-/*TEMP*/ #define XAT_DO_COMP() false
-
-/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
-
 /// @todo look into `ATTR_DIR_DATALENGTH` under `DIRECTORY ATTRIBUTES` in `getattrlist(2)`
 ///			I think it's the info about the recursive size of a directory
 
@@ -146,37 +140,39 @@ bool checkXattr(const path_t path) {
 
 		// if the value begins with `bplist00`, it should be formatted as a plist
 		if (strncmp(value, "bplist00", STRLEN("bplist00")) == 0) {
-			/*DBUG*/ putchar('\n');
 			const char *const plist_str = parse_bplist(value, value_size);
-			/*DBUG*/ printf("\33[32m%s\33[m\n", plist_str);
+			/*DBUG*/ printf("\n\33[94m%s\33[m\n", plist_str);
 			/*TEMP*/ efree(plist_str);
 
 		// if the name (without any flags) is `com.apple.lastuseddate`, then use its custom formatter
 		} else if (strncmp(name, "com.apple.lastuseddate", test_name_len) == 0) {
 			/*TEMP*/ if (value_size != LASTUSEDDATE_DATA_LEN) debug(ERROR, "lastuseddate size != 16");
 			const char *const time_str = parse_lastuseddate(value);
-			/*DBUG*/ printf("\33[32m%s\33[m\n", time_str);
+			/*DBUG*/ printf("\33[93m%s\33[m\n", time_str);
 			/*TEMP*/ efree(time_str);
 
 		} else if (strncmp(name, "com.apple.macl", test_name_len) == 0) {
 			/*TEMP*/ if (value_size % MACL_DATA_LEN != 0) debug(ERROR, "macl size %% 18 != 0");
 			const char *const macl_str = parse_macl(value, value_size);
-			/*DBUG*/ if (macl_str != NULL) printf("\n\33[32m%s\33[m\n", macl_str);
+			/*DBUG*/ printf("\n\33[91m%s\33[m\n", macl_str);
 			/*TEMP*/ efree(macl_str);
 		} else {
 			const bool is_utf8 = is_valid_utf8(value, value_size);
 
 			if (is_utf8) {
 				// print escaped string
+				const char *const utf8_str = parse_utf8_escaped(value, value_size);
+				/*DBUG*/ printf("%s\n", utf8_str);
+				/*TEMP*/ colprint(RESET_ALL);
+				/*TEMP*/ efree(utf8_str);
 			} else if (value_size <= 16) {
 				// print byte array
+				/*TEMP*/ seestr(value, value_size);
 			} else {
 				// print length
+				/*TEMP*/ seestr(value, value_size);
 			}
 
-			// /*DBUG*/ for (ssize_t i = 0; i < value_size; i++) printf(" %02hhX", value[i]);
-			// /*DBUG*/ putchar('\n');
-			/*DBUG*/ seestr(value, value_size);
 		}
 
 		/* ——————————————————————————————————————————————————————————————— */

@@ -39,7 +39,7 @@ const char *parse_macl(const char *const data, const size_t len) {
 
 	/* ——————————————————————————————————————————————————————————————— */
 
-	sb_addstr(sb, MACL_BEG_STR, STRLEN(MACL_BEG_STR));
+	sb_addlit(sb, MACL_BEG_STR);
 
 	for (size_t chunk = 0; chunk < chunk_count; chunk++) {
 		const uint8_t *const chk_data = (const uint8_t*)(&data[chunk * MACL_DATA_LEN]);
@@ -50,7 +50,7 @@ const char *parse_macl(const char *const data, const size_t len) {
 		/* ——————————————————————————————————————————————————————————————— */
 
 		// add the separator string before every entry except the first
-		if (!is_first) sb_addstr(sb, MACL_SEP_STR, STRLEN(MACL_SEP_STR));
+		if (!is_first) sb_addlit(sb, MACL_SEP_STR);
 		is_first = false;
 
 		// add the two flag bytes, preserving their original order
@@ -70,7 +70,7 @@ const char *parse_macl(const char *const data, const size_t len) {
 		}
 	}
 
-	sb_addstr(sb, MACL_END_STR, STRLEN(MACL_END_STR));
+	sb_addlit(sb, MACL_END_STR);
 
 	/* ——————————————————————————————————————————————————————————————— */
 

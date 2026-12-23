@@ -5,6 +5,13 @@
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
+/// @todo implement these as proper options
+/*TEMP*/ #define LIST_XATTRS() true
+/*TEMP*/ #define XAT_DO_COMP() false
+/*TEMP*/ #define XAT_STR_LEN() true
+
+/* ——————————————————————————————————————————————————————————————— */
+
 #define LASTUSEDDATE_DATA_LEN 16
 
 #define FLAG_DATA_LEN	2
@@ -14,6 +21,7 @@
 /* ——————————————————————————————————————————————————————————————— */
 
 const char *parse_lastuseddate(const char *const data);
+const char *parse_utf8_escaped(const char *const data, const size_t len);
 const char *parse_bplist(const char *const data, const size_t len);
 const char *parse_macl(const char *const data, const size_t len);
 

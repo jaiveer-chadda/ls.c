@@ -182,6 +182,23 @@ _Static_assert(STRLEN_(LOOP_BOT_RGT) <= STRLEN_(LOOP_TOP_RGT),
 #define ESC_CHAR_FG_COLOUR		toColour( .fg = ESC_CHAR_BASE				) // ›BD0060
 #define ESC_CHAR_BG_COLOUR		toColour( .bg = ESC_CHAR_BASE, .fg = G_WHT	) // #BD0060
 
+/* ——————————————————————————————————————————————————————————————— */
+
+// these are used for printing xattr strings
+
+#define XAT_STR_COL_QUO			toColour( .fg = G_BRT_GREEN	 , .ST = G_DIM	) // \e[002m \e[92m
+#define XAT_STR_COL_REG			toColour( .fg = G_BRT_GREEN					) // \e[092m
+#define XAT_STR_COL_GEN			ESC_CHAR_FG_COLOUR							  // ›BD0060
+
+#define XAT_STR_COL_NUL			toColour( .fg = G_BRT_WHITE					) // \e[007m
+#define XAT_STR_COL_BEL			toColour( .fg = G_GREEN						) // \e[032m
+#define XAT_STR_COL_NLS			toColour( .fg = G_YELLOW					) // \e[033m
+#define XAT_STR_COL_SPC			toColour( .fg = G_BLUE						) // \e[034m
+#define XAT_STR_COL_ESC			toColour( .fg = G_BRT_BLUE					) // \e[094m
+#define XAT_STR_COL_DEL			toColour( .fg = G_MAGENTA					) // \e[035m
+#define XAT_STR_COL_OCT			toColour( .fg = G_BRT_RED					) // \e[091m
+#define XAT_STR_COL_HEX			toColour( .fg = G_BRT_MAGENTA				) // \e[095m
+
 /* —— Links ————————————————————————————————————————————————————————————————— */
 
 #define SYMLINK_ARROW			L" --> " // L" -> "  /  L" --> "  /  L" ───▶ "  /  L" ──▶ "  /  L" ──▷ "  /  - - >
