@@ -8,6 +8,11 @@
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
+#if !(defined(__APPLE__) && __APPLE__)
+#	error `is_valid_utf8` function unavailable - requires Apple's `CoreFoundation` framework.
+#endif
+
+bool is_valid_utf8(const void *const data, const size_t len);
 bool strends(const char *const inp, const char *const end);
 void fputspaces(const size_t n, FILE *const file);
 const char *getspaces(const size_t n);

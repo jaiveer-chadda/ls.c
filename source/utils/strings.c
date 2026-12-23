@@ -2,6 +2,7 @@
 
 #include <stddef.h>
 #include <string.h>
+#include <CoreFoundation/CoreFoundation.h>
 
 #include "strings.h"
 
@@ -47,6 +48,23 @@ bool strends(const char *const inp, const char *const end) {
 	}
 
 	return true; // if we didn't find any non-matching chars, `inp` must end with `end`
+}
+
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+/// @todo make this work without `CoreFoundation`
+bool is_valid_utf8(const void *const data, const size_t len) {
+    if (len	 == 0	) return true;
+    if (data == NULL) return false;
+
+    const CFStringRef string = CFStringCreateWithBytes(
+        NULL, (const uint8_t*)data, (CFIndex)len, kCFStringEncodingUTF8, false
+    );
+
+    if (string == NULL) return false;
+
+    CFRelease(string);
+    return true;
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */

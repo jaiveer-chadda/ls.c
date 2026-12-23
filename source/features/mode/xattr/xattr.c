@@ -6,6 +6,7 @@
 
 #include "_xattr.h"
 #include "malloc.h"
+#include "strings.h"
 #include "debugging.h"
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
@@ -163,6 +164,16 @@ bool checkXattr(const path_t path) {
 			/*DBUG*/ if (macl_str != NULL) printf("\n\33[32m%s\33[m\n", macl_str);
 			/*TEMP*/ efree(macl_str);
 		} else {
+			const bool is_utf8 = is_valid_utf8(value, value_size);
+
+			if (is_utf8) {
+				// print escaped string
+			} else if (value_size <= 16) {
+				// print byte array
+			} else {
+				// print length
+			}
+
 			// /*DBUG*/ for (ssize_t i = 0; i < value_size; i++) printf(" %02hhX", value[i]);
 			// /*DBUG*/ putchar('\n');
 			/*DBUG*/ seestr(value, value_size);
