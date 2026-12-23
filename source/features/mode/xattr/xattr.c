@@ -165,12 +165,12 @@ bool checkXattr(const path_t path) {
 				/*DBUG*/ printf("%s\n", utf8_str);
 				/*TEMP*/ colprint(RESET_ALL);
 				/*TEMP*/ efree(utf8_str);
-			} else if (value_size <= 16) {
-				// print byte array
-				/*TEMP*/ seestr(value, value_size);
+
 			} else {
-				// print length
-				/*TEMP*/ seestr(value, value_size);
+				// print byte array
+				const char *const array_str = parse_byte_array(value, value_size);
+				/*DBUG*/ printf("%s\n", array_str);
+				/*TEMP*/ efree(array_str);
 			}
 
 		}
@@ -178,7 +178,7 @@ bool checkXattr(const path_t path) {
 		/* ——————————————————————————————————————————————————————————————— */
 
 		/*DBUG*/ putchar('\n');
-		/*TEMP*/ efree(value);
+		efree(value);
 
 		names_parsed++;
 	}

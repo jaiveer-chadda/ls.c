@@ -18,10 +18,13 @@
 #define UUID_DATA_LEN	16
 #define MACL_DATA_LEN	(UUID_DATA_LEN + FLAG_DATA_LEN)
 
+#define BYTE_ARRAY_MAXLEN 16
+
 /* ——————————————————————————————————————————————————————————————— */
 
 const char *parse_lastuseddate(const char *const data);
 const char *parse_utf8_escaped(const char *const data, const size_t len);
+const char *parse_byte_array(const char *const data, const size_t len);
 const char *parse_bplist(const char *const data, const size_t len);
 const char *parse_macl(const char *const data, const size_t len);
 
