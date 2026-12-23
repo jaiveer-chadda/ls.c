@@ -19,6 +19,32 @@ bool checkXattr(const path_t path) {
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
+static inline const char *parse_value(
+	const char *const name, const char *const value,
+	const size_t name_len , const size_t value_len
+) {
+	// if the value begins with `bplist00`, it should be formatted as a plist
+	if (strncmp(value, "bplist00", STRLEN("bplist00")) == 0)
+		return parse_bplist(value, value_len);
+
+	// if the name (without any flags) is `com.apple.lastuseddate`, then use its custom formatter
+	if (strncmp(name, "com.apple.lastuseddate", name_len) == 0 && (value_len == LASTUSEDDATE_DATA_LEN))
+		return parse_lastuseddate(value);
+
+	// use `macl`'s custom formatter (array of [flags & uuid])
+	if (strncmp(name, "com.apple.macl", name_len) == 0 && (value_len % MACL_DATA_LEN == 0))
+		return parse_macl(value, value_len);
+
+	// if the value is valid utf-8, then print it as a regular string
+	if (is_valid_utf8(value, value_len))
+		return parse_utf8_escaped(value, value_len);
+
+	// if nothing else matches, print the value as an array of bytes, capped at `BYTE_ARRAY_MAXLEN`
+	return parse_byte_array(value, value_len);
+}
+
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
 /// @todo look into `ATTR_DIR_DATALENGTH` under `DIRECTORY ATTRIBUTES` in `getattrlist(2)`
 ///			I think it's the info about the recursive size of a directory
 
@@ -66,7 +92,7 @@ bool checkXattr(const path_t path) {
 
 	/* ——————————————————————————————————————————————————————————————— */
 
-	char *const name_list = emalloc(name_list_size);
+	char *const name_list = emalloc(name_list_size); /* [alloc:name_list] - freed locally */
 	const ssize_t new_list_size = listxattr(path, name_list, name_list_size, XAT_OPTIONS);
 
 	if (new_list_size != name_list_size) {
@@ -92,17 +118,13 @@ bool checkXattr(const path_t path) {
 	while (len_parsed < name_list_size) {
 		// find the next nullbyte
 		const size_t name_len = strlen(name_list + len_parsed);
-
-		if (name_len == 0) {
-			/*TEMP*/ debug(WARNING, "xattr name len = 0");
-			break;
-		}
+		if (name_len == 0) break;
 
 		len_parsed += name_len + 1; // +1 to skip over the nullbyte
 
 		// since we now know the length of this name,
-		//	we're marking where the beginning of the next name is
-		// (+1 to mark the location of the _next_ name)
+		//	we're marking where the beginning of the *next* name is
+		// (+1 to mark the location of the *next* name)
 		names[names_parsed + 1] = name_list + len_parsed;
 
 		/* ——————————————————————————————————————————————————————————————— */
@@ -122,70 +144,30 @@ bool checkXattr(const path_t path) {
 
 		/* ——————————————————————————————————————————————————————————————— */
 
-		const ssize_t value_size = getxattr(path, name, NULL, 0, 0, XAT_OPTIONS);
-		char *const value = emalloc(value_size);
+		const ssize_t value_len = getxattr(path, name, NULL, 0, 0, XAT_OPTIONS);
+		char *const value = emalloc(value_len);
 
-		const ssize_t new_value_size = getxattr(path, name, value, value_size, 0, XAT_OPTIONS);
-		assert(new_value_size == value_size);
+		const ssize_t new_value_len = getxattr(path, name, value, value_len, 0, XAT_OPTIONS);
+		assert(new_value_len == value_len);
 
 		if (xat_flags != NULL) { /** @todo implement parsing of `xat_flags` */ }
 
-		/*DBUG*/ printf("%s: ", name);
+		/* ——————————————————————————————————————————————————————————————— */
 
-		/*DBUG*/ if (value_size > 4096) {
-		/*DBUG*/	puts(" \33[30;41m<too long>\33[m\n");
-		/*DBUG*/	efree(value);
-		/*DBUG*/	continue;
-		/*DBUG*/ }
+		const char *const val_string = parse_value(name, value, test_name_len, value_len);
+		/*DBUG*/ printf("%s:\n\33[91m%s\33[m\n", name, val_string);
 
-		// if the value begins with `bplist00`, it should be formatted as a plist
-		if (strncmp(value, "bplist00", STRLEN("bplist00")) == 0) {
-			const char *const plist_str = parse_bplist(value, value_size);
-			/*DBUG*/ printf("\n\33[94m%s\33[m\n", plist_str);
-			/*TEMP*/ efree(plist_str);
-
-		// if the name (without any flags) is `com.apple.lastuseddate`, then use its custom formatter
-		} else if (strncmp(name, "com.apple.lastuseddate", test_name_len) == 0) {
-			/*TEMP*/ if (value_size != LASTUSEDDATE_DATA_LEN) debug(ERROR, "lastuseddate size != 16");
-			const char *const time_str = parse_lastuseddate(value);
-			/*DBUG*/ printf("\33[93m%s\33[m\n", time_str);
-			/*TEMP*/ efree(time_str);
-
-		} else if (strncmp(name, "com.apple.macl", test_name_len) == 0) {
-			/*TEMP*/ if (value_size % MACL_DATA_LEN != 0) debug(ERROR, "macl size %% 18 != 0");
-			const char *const macl_str = parse_macl(value, value_size);
-			/*DBUG*/ printf("\n\33[91m%s\33[m\n", macl_str);
-			/*TEMP*/ efree(macl_str);
-		} else {
-			const bool is_utf8 = is_valid_utf8(value, value_size);
-
-			if (is_utf8) {
-				// print escaped string
-				const char *const utf8_str = parse_utf8_escaped(value, value_size);
-				/*DBUG*/ printf("%s\n", utf8_str);
-				/*TEMP*/ colprint(RESET_ALL);
-				/*TEMP*/ efree(utf8_str);
-
-			} else {
-				// print byte array
-				const char *const array_str = parse_byte_array(value, value_size);
-				/*DBUG*/ printf("%s\n", array_str);
-				/*TEMP*/ efree(array_str);
-			}
-
-		}
+		/*TEMP*/ efree(val_string);
+		/*TEMP*/ colprint(RESET_ALL);
 
 		/* ——————————————————————————————————————————————————————————————— */
 
-		/*DBUG*/ putchar('\n');
-		efree(value);
-
+		efree(value); /* [free:name_list] - allocated locally */
 		names_parsed++;
 	}
 
 	/* ——————————————————————————————————————————————————————————————— */
 
-	// /*DBUG*/ debug(DEBUG, "%-24s %s", path, name_list);
 	/*TEMP*/ efree(name_list);
 	/*DBUG*/ dline();
 	return true;
