@@ -47,11 +47,11 @@ void* e__realloc(void *ptr, size_t size DEBUG_ARGS);
 
 #ifdef DEBUG_MODE
 	void checkMemLeak(void);
-	void e__alloced(const size_t count DEBUG_ARGS);
-#	define alloced(count) e__alloced(count DEBUG_PARAMS)
+	void e__alloced(void *ptr DEBUG_ARGS);
+#	define alloced(ptr) e__alloced(ptr DEBUG_PARAMS)
 #else
 #	define checkMemLeak()
-#	define alloced(count) (void)count
+#	define alloced(ptr) (void)ptr
 #endif
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */

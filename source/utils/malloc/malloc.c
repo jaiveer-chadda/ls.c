@@ -14,7 +14,7 @@
 	static size_t alloc_count = 0, freed_count = 0;
 	static bool first_write = true;
 
-#	define print_error(...)	debug(ERROR, __VA_ARGS__)
+#	define print_error(...)	debug(FATAL, __VA_ARGS__)
 
 #	define PTR(p)			((uintptr_t)(p))
 #	define REL_PATH(file)	((char *)(strstr((char *)(file), "source/") + (int)(sizeof("source/") - 1)))
@@ -27,7 +27,7 @@
 		FILE *const log_file = fopen(fpath, first_write ? "w" : mode);	\
 		first_write = false;											\
 		\
-		fprintf(log_file, fmt "  %-27s @ %-19s (%3d)\n",				\
+		fprintf(log_file, fmt "  %-35s @ %-19s (%3d)\n",				\
 			__VA_ARGS__, REL_PATH(file), func, line						\
 		);																\
 		fclose(log_file);												\
@@ -61,7 +61,7 @@
 
 	static inline void *log_alloc(void *ptr DEBUG_ARGS) {
 		alloc_count++;
-		tologfile("[alloc]" DIFF_FMT(a) "%29lX", alloc_count, DIFF, PTR(ptr));
+		tologfile("[alloc]" DIFF_FMT(a) "%29lX", alloc_count, DIFF,	PTR(ptr));
 		tologpipe(						"%29lX",					PTR(ptr));
 
 		return ptr;
@@ -70,7 +70,7 @@
 	static inline void *log_realloc(void *oldptr, void *newptr DEBUG_ARGS) {
 		if (oldptr == NULL) {
 			alloc_count++;
-			tologfile("[alloc]" DIFF_FMT(a)  "%12lX --> %12lX", alloc_count, DIFF,	PTR(oldptr), PTR(newptr));
+			tologfile("[alloc]"	DIFF_FMT(a)	 "%12lX --> %12lX",	alloc_count, DIFF,	PTR(oldptr), PTR(newptr));
 			tologpipe(						 "%12lX --> %12lX",						PTR(oldptr), PTR(newptr));
 		} else {
 			tologfile("[reall]  -- --- -- --  %12lX --> %12lX",						PTR(oldptr), PTR(newptr));
@@ -83,16 +83,17 @@
 	static inline void *log_freed(void *ptr DEBUG_ARGS) {
 		freed_count++;
 
-		tologfile("[freed]" DIFF_FMT(f) "%12lX %16s", freed_count, DIFF, PTR(ptr), "");
+		tologfile("[freed]"	DIFF_FMT(f)	"%12lX %16s", freed_count, DIFF, PTR(ptr), "");
 		tologpipe(						"%12lX %16s",					 PTR(ptr), "");
 		return ptr;
 	}
 
 	/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-	void e__alloced(const size_t count DEBUG_ARGS) {
-		alloc_count += count;
-		tologfile("[alloc]" DIFF_FMT(a) "%29s", alloc_count, DIFF, "???");
+	void e__alloced(void *ptr DEBUG_ARGS) {
+		alloc_count++;
+		tologfile("[alloc]"	DIFF_FMT(a)	"%29lX", alloc_count, DIFF, PTR(ptr));
+		tologpipe(						"%29lX",					PTR(ptr));
 	}
 
 #else
@@ -109,7 +110,7 @@ static inline void *exitIfNull(void *ptr) {
 	if (ptr != NULL) return ptr;
 
 	print_error("%s: fatal memory error: %s", argv0, strerror(errno));
-	exit(EXIT_FAILURE);
+	abort(); __builtin_unreachable();
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */

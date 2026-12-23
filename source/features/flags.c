@@ -218,7 +218,7 @@ char *parseFlags(FileStat *const pFS) {
 	}
 
 	setLen(FI_flag_str, sb_length(flag_str));
-	return sb_strdup(flag_str); alloced(1); /* [alloc:flag-str] - freed in `print_flag_str` */
+	return sb_strdup(flag_str); /* [alloc:flag-str] - freed in `print_flag_str` */
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
