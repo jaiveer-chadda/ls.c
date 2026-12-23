@@ -1,6 +1,7 @@
 /// @file utils/strbuilder.c
 
 #include <stdio.h>
+#include <stdarg.h>
 #include <string.h>
 #include <stdbool.h>
 
@@ -85,7 +86,7 @@ StringBuilder b__init(const size_t size) {
 	return p_strb;
 }
 
-/* ——————————————————————————————————————————————————— */
+/* ——————————————————————————————————————————————————————————————— */
 
 void sb_free(StringBuilder p_strb) {
 	if (p_strb->root != NULL) {
@@ -108,7 +109,7 @@ size_t b__addstr(StringBuilder p_strb, const char *const src, const size_t size)
 	return size_;
 }
 
-/* ——————————————————————————————————————————————————— */
+/* ——————————————————————————————————————————————————————————————— */
 
 size_t sb_addchr(StringBuilder p_strb, const char chr) {
 	sb_realloc(p_strb, 1);
@@ -117,7 +118,7 @@ size_t sb_addchr(StringBuilder p_strb, const char chr) {
 	return 1;
 }
 
-/* ——————————————————————————————————————————————————— */
+/* ——————————————————————————————————————————————————————————————— */
 
 size_t sb_addcol(StringBuilder p_strb, const Colour col) {
 	uint8_t col_size = 0;
@@ -126,7 +127,7 @@ size_t sb_addcol(StringBuilder p_strb, const Colour col) {
 	return sb_addstr(p_strb, ansi_str, col_size);
 }
 
-/* ——————————————————————————————————————————————————— */
+/* ——————————————————————————————————————————————————————————————— */
 
 size_t sb_memset(StringBuilder p_strb, const int val, const size_t len) {
 	sb_realloc(p_strb, len);
@@ -134,6 +135,41 @@ size_t sb_memset(StringBuilder p_strb, const int val, const size_t len) {
 
 	p_strb->head += len;
 	return len;
+}
+
+/* ——————————————————————————————————————————————————————————————— */
+
+__attribute__((format(printf, 2, 3)))
+size_t sb_printf(StringBuilder p_strb, const char *restrict fmt, ...) {
+
+	va_list va_args;
+	// `fmt` is the last known fixed argument
+	va_start(va_args, fmt);
+
+	// fill this buffer with the output of `vasprintf`
+	char *pbuffer;
+
+	// `v` = accepts a [v]ariadic `va_list` object
+	// `a` = [a]llocates enough memory for the buffer
+	// `s` = puts the output in a [s]tring
+	const int b_written = vasprintf(&pbuffer, fmt, va_args);
+	alloced(pbuffer); // mark that `vasprintf` allocated a pointer stored in `pbuffer`
+
+	// free the memory associated with `va_args`
+	va_end(va_args);
+
+	if (b_written == -1) {
+		debug(FATAL, "vasprintf could not allocate enough memory"); stacktrace();
+		abort(); __builtin_unreachable();
+	}
+
+	// add the contents of the buffer to the string builder, using the standard `sb_addstr`
+	sb_addstr(p_strb, pbuffer, b_written);
+
+	// free the locally allocated buffer used for storing the `vasprintf` output
+	efree(pbuffer);
+
+	return b_written;
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
@@ -149,7 +185,7 @@ size_t sb_fputsf(StringBuilder p_strb, FILE *const file, const bool do_free) {
 	return len;
 }
 
-/* ——————————————————————————————————————————————————— */
+/* ——————————————————————————————————————————————————————————————— */
 
 char *sb_strcpy(StringBuilder p_strb, char *const buffer) {
 	sb_endstr(p_strb);
@@ -159,7 +195,7 @@ char *sb_strcpy(StringBuilder p_strb, char *const buffer) {
 	return buffer;
 }
 
-/* ——————————————————————————————————————————————————— */
+/* ——————————————————————————————————————————————————————————————— */
 
 char *sb_strdup(StringBuilder p_strb) {
 	return sb_strcpy(p_strb, emalloc(length(p_strb) + 1));
@@ -184,4 +220,4 @@ size_t sb_length(const StringBuilder p_strb) {
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-// spell:ignore strb
+// spell:ignore strb llocates
