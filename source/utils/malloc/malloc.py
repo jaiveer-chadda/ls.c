@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 
+lazy import re
 from sys       import exit as sysexit, argv, stderr
 
 from pathlib   import Path
 from signal    import Signals, signal, SIGINFO, SIGINT, SIGTERM
 
 from types     import FrameType
-from functools import partial
-from typing    import Callable, Final, NoReturn, Optional, TextIO
+from typing    import Any, Callable, Final, NoReturn, Optional, TextIO
 
 # ——————————————————————————————————————————————————————————————————————————————————————————————————————————————————— #
 # ——————————————————————————————————————————————————————————————————————————————————————————————————————————————————— #
@@ -18,7 +18,14 @@ HEX_PTR_LEN: Final[int] = 12
 TO_HEX     : Final[Callable[[str], int]] = lambda s: int(s, 16)
 RJUST_PTR  : Final[Callable[[str], str]] = lambda s: s.rjust(HEX_PTR_LEN)
 
-error      : Final[Callable[... , None]] = partial(print, file=stderr)
+def error(info: Optional[info], *_args: object, **kwargs: Any) -> None:
+    kwargs.setdefault("file", stderr)
+    kwargs.setdefault("sep" , ' ')
+
+    args: list[object] = list(_args)
+    if info is not None: args.append("-" + kwargs["sep"] + re.sub(r"[ \t]{2,}", '  ', info))
+
+    print(*args, **kwargs)
 
 # ——————————————————————————————————————————————————————————————————————————————————————————————————————————————————— #
 # ——————————————————————————————————————————————————————————————————————————————————————————————————————————————————— #
@@ -30,7 +37,7 @@ def catch_signal(signum: int | Signals, __: Optional[FrameType]) -> NoReturn:
     match signum:
         case Signals.SIGTERM: pass
         case Signals.SIGINFO: print_report()
-        case Signals.SIGINT : error("\33[2D" "interrupted by user")
+        case Signals.SIGINT : error(None, "\33[2D" "interrupted by user")
         case _              : error(f"unexpected signal: {Signals(signum)._name_}")
 
     sysexit(SIGNAL + signum)
@@ -72,14 +79,14 @@ def print_report() -> None:
 # ——————————————————————————————————————————————————————————————————————————————————————————————————————————————————— #
 
 def proc_realloc(old: Ptr, new: Ptr, info: info) -> None:
-    if new in ptr_dict: error("realloc assigned to a ptr already in `ptr_dict`"); return
+    if new in ptr_dict: error(info, "realloc assigned to a ptr already in `ptr_dict`"); return
 
     if old == NULL:
         proc_alloc(new, info + " [initialised from NULL pointer]")
         return
 
-    if old not in ptr_dict    : error("realloc reassigned from an untracked ptr"); return
-    if ptr_dict[old][IS_FREED]: error("realloc trying to reassign a freed ptr"  ); return
+    if old not in ptr_dict    : error(info, "realloc reassigned from an untracked ptr"); return
+    if ptr_dict[old][IS_FREED]: error(info, "realloc trying to reassign a freed ptr"  ); return
 
     # I have to reassign the whole thing here,
     #  cos there's no other way t change the elems of a tuple otherwise
@@ -90,14 +97,15 @@ def proc_realloc(old: Ptr, new: Ptr, info: info) -> None:
 # —————————————————————————————————————————————————————— #
 
 def proc_alloc(ptr: Ptr, info: info) -> None:
-    if ptr in ptr_dict: error("malloc returned a ptr which was already being used"); return
+    if ptr in ptr_dict: error(info, "malloc returned a ptr which was already being used"); return
+
     ptr_dict[ptr] = ( False, [ptr], [info], None )
 
 # —————————————————————————————————————————————————————— #
 
 def proc_free(ptr: Ptr, info: info) -> None:
-    if ptr == 0           : error("trying to free a null pointer (should have been caught)"); return
-    if ptr not in ptr_dict: error("trying to free a pointer which wasn't `malloc`ed"       ); return
+    if ptr == 0           : error(info, "trying to free a null pointer (should have been caught)"); return
+    if ptr not in ptr_dict: error(info, "trying to free a pointer which wasn't `malloc`ed"       ); return
 
     ptr_dict[ptr] = ( True, ptr_dict[ptr][OLD_PTRS], ptr_dict[ptr][OLD_INFO], info )
 
