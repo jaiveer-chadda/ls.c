@@ -54,19 +54,14 @@ const char *parse_macl(const char *const data, const size_t len) {
 		is_first = false;
 
 		// add the two flag bytes, preserving their original order
-		char flag_str[FLAG_STR_LEN + 1] = {0};
-		snprintf(flag_str, sizeof(flag_str), "%02hhX%02hhX%s", chk_data[0], chk_data[1], FLAG_SEP_STR);
-		sb_addstr(sb, flag_str, sizeof(flag_str) - 1);
+		sb_printf(sb, "%02hhX%02hhX%s", chk_data[0], chk_data[1], FLAG_SEP_STR);
 
 		/* ——————————————————————————————————————————————————————————————— */
 
 		// format the 16 UUID bytes in standard UUID notation
 		for (size_t i = 0; i < UUID_DATA_LEN; i++) {
 			if (IS_UUID_SEP(i)) sb_addchr(sb, UUID_SEP_CHR);
-
-			char hex_dig[2 + 1] = {0};
-			snprintf(hex_dig, sizeof(hex_dig), "%02hhX", chk_data[i + 2]);
-			sb_addstr(sb, hex_dig, sizeof(hex_dig) - 1);
+			sb_printf(sb, "%02hhX", chk_data[i + 2]);
 		}
 	}
 

@@ -3,7 +3,7 @@
 #ifndef STRBUILDER_H
 #define STRBUILDER_H
 
-#include <stddef.h>
+#include <stdio.h>
 #include "graphics/colour/colour-object.h"
 
 /* —— typedefs ————————————————————————————————————————————————————————————————————————————————————————————————————— */

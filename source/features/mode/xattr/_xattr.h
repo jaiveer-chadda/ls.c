@@ -3,6 +3,8 @@
 #ifndef XATTR_H_
 #define XATTR_H_
 
+#include <stddef.h>
+
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 /// @todo implement these as proper options
