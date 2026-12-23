@@ -79,9 +79,9 @@ const char *getspaces(const size_t n) {
 	return NULL;
 }
 
-void fputspaces(const size_t n, FILE *const file) {
+void fputchars(const char chr, const size_t n, FILE *const file) {
 	flockfile(file);
-	for (size_t i = 0; i < n; i++) putc_unlocked(' ', file);
+	for (size_t i = 0; i < n; i++) putc_unlocked(chr, file);
 	funlockfile(file);
 }
 
