@@ -3,6 +3,7 @@
 #include <string.h>
 #include <CoreFoundation/CoreFoundation.h>
 
+#include "_xattr.h"
 #include "malloc.h"
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
@@ -72,8 +73,7 @@ const char *parse_bplist(const char *const data, const size_t len) {
 
 	CFRelease(xml_cf);
 
-	// the string shouldn't be edited from now on, so we can set it to `const`
-	return (const char *)output_str;
+	return format_plist(output_str, xml_len);
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */

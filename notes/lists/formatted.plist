@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+
+<plist version="1.0">
+<dict>
+	<key>iTunesMetadata</key>
+	<dict>
+		<key>DeviceBasedVPP</key>  <false/>
+		<key>artistName</key>  <string>Noodlecake</string>
+		<key>bundleShortVersionString</key>  <string>2.0.21</string>
+		<key>bundleVersion</key>  <string>30002</string>
+		<key>categories</key>
+		<array>
+			<string>public.app-category.games</string>
+			<string>public.app-category.racing-games</string>
+		</array>
+		<key>gameCenterEnabled</key>  <true/>
+		<key>gameCenterEverEnabled</key>  <true/>
+		<key>genre</key>  <string>Games</string>
+		<key>genreId</key>  <integer>6014</integer>
+		<key>hasMessagesExtension</key>  <false/>
+		<key>hasOrEverHasHadIAP</key>  <true/>
+		<key>installerEpoch</key>  <integer>2</integer>
+		<key>is-auto-download</key>  <false/>
+		<key>is-purchased-redownload</key>  <false/>
+		<key>isB2BCustomApp</key>  <false/>
+		<key>isFactoryInstall</key>  <false/>
+		<key>itemId</key>  <integer>1154174205</integer>
+		<key>itemName</key>  <string>Flappy Golf 2</string>
+		<key>kind</key>  <string>software</string>
+		<key>launchProhibited</key>  <false/>
+		<key>protectedMetadata</key>
+		<data>
+			AAN+pYbBVfqZQm3zAMKqjc4FEa0J+D8wv+WKoDvqnBF3r+LkAnoG9lsDp1N0A/LdpmUGmVjlOf7UA2LFekmdTcwEFwlbjmMXEB6ia5bApM
+			ubcYpys3KcPKfFexYeIO37LrAQ3RrixPZAtcX/fCH6acHPG2H9xizDpRGFp6s4rqHkDS2P1jzCFHGSW95NdorO7vIGw1vNAjS8lSLJzbfw
+			l5/XuGYepmjpQvcV9EgDAzKH4EMYTUY9n+Bm4ciczKfLRU5PX0jRH657JM+GjY6xLhhgIzcxWXyc7ipIBpxKg2nq/9JEfDUbdwKukjrlhN
+			mm1yH4/fK4YsFwX6+3LMWM8AF7hT7CVbbTMZ6gQ3cP5fvm7OMJjobY9RVw30essJKfEJYJ2go6CD56wLqUrzDLHdOQa5mV6sTgSCmZlZMW
+			S+8eq6PpFS0rfZpbwfUBiDGwWtMHZjv16HSk6HZzIF0kCn/4TZMKD7y+XE2iXfRI7E6lyCUhxdpI09v7xcILX2pISe1vYF8KhAfSRLe0TM
+			GHVazPtf7kXYURyiXR8bdit0YqQVDa6npcJB13imjBNoG7Hxy96/K5Dv+qtToFu3SgVYIzj8sqSjdCDcGK8ZYgz9VEa5rOT0AuTtz4wcxO
+			AWrDQYTHvoF+Xm+IhVux6PSSBefXwqF2F63mh/Ja223y6HImRIPP+TcvWnqwcZ6sjz5fsQVDRJLUGXkKuYHcTwKaLukWBnhKLPVjIn6FKY
+			Z/yP0S6deW/B4+BNE3n2laegiSyo+K3CikgGA7Bi0tm5v9JRFQUy/5T9NfJk4sF5C2K1et8ZypMkz8WPTAvifZTWrPRnIkQxrrh6yoK2h4
+			rTjSr5UNN7BfepoYklnHFX78zxKabt6WdT+xaZTQrwV4+oan9uNWSpntwdcdhGJsGgWcdtj+5M7OdL4Gy4RzFnw4fB54zbm83MPqOPieVI
+			wpoYpE6+dKRy1dKfSHeXtZSXOaMkQZkIjZh3Qe9Q9MkrDItOSzUK2SAqleDSqrP/4kwMThjVyWg32f8AvLgHqG2/0ERkPlscg=
+		</data>
+		<key>rating</key>
+		<dict>
+			<key>label</key>  <string>9+</string>
+			<key>rank</key>  <integer>200</integer>
+		</dict>
+		<key>releaseDate</key>  <string>2016-10-12T21:54:23Z</string>
+		<key>s</key>  <integer>143444</integer>
+		<key>sideLoadedDeviceBasedVPP</key>  <false/>
+		<key>softwareVersionBundleId</key>  <string>com.noodlecake.flappy2.mac</string>
+		<key>softwareVersionExternalIdentifier</key>  <integer>884037444</integer>
+		<key>storefrontCountryCode</key>  <string>gb</string>
+		<key>subgenres</key>
+		<array>
+			<dict>
+				<key>genre</key>  <string>Racing</string>
+				<key>genreId</key>  <integer>7013</integer>
+			</dict>
+			<dict>
+				<key>genre</key>  <string>Casual</string>
+				<key>genreId</key>  <integer>7003</integer>
+			</dict>
+		</array>
+		<key>title</key>  <string>Flappy Golf 2</string>
+	</dict>
+</dict>
+</plist>
