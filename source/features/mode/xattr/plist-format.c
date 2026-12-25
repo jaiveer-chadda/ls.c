@@ -76,7 +76,32 @@ static inline PListTagType get_tag_type(size_t *const p_tag_len, const char *con
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
+static inline void print_newline(const size_t indent) {
+	const size_t space_count = INDENT_SIZE * indent;
+
+	flockfile(stdout);
+
+	putc_unlocked('\n', stdout);
+	for (size_t i = 0; i < space_count; i++) {
+		putc_unlocked(' ', stdout);
+	}
+
+	funlockfile(stdout);
+
+	/* —————————————————————————————————— */
+
+	// printf("\n%*s", (int)(INDENT_SIZE * indent), "");
+}
+
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
 static inline void process_line(const char *const line, const size_t line_len) {
+
+	static bool next_is_cont_line = false;
+	const  bool this_is_cont_line = next_is_cont_line;
+	next_is_cont_line = false;
+
+	/* ——————————————————————————————————————————————————————————————— */
 
 	if (line_len == 0) return;
 
@@ -99,6 +124,8 @@ static inline void process_line(const char *const line, const size_t line_len) {
 
 	/*TEMP*/ if (!is_tag) return;
 
+	/* ——————————————————————————————————————————————————————————————— */
+
 	const char *const tag_opn_beg = line_ni + 1 + is_end;
 
 	size_t tag_len = 0;
@@ -106,12 +133,15 @@ static inline void process_line(const char *const line, const size_t line_len) {
 
 	if (tag_type == PLT_UNKNOWN || tag_len == 0) { /*TEMP*/ debug(WARNING, ""); return; }
 
+	/* ——————————————————————————————————————————————————————————————— */
+
 	const char *const tag_string = PLIST_TAG_STRS[tag_type];
 	const int16_t	  tag_colour = PLIST_TAG_COLS[tag_type];
 
 	/* ——————————————————————————————————————————————————————————————— */
 
-	/*NOTE*/ putspaces(INDENT_SIZE * indent);
+	if (!this_is_cont_line) print_newline(indent);
+	else putchar(' ');
 
 	/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
@@ -122,7 +152,6 @@ static inline void process_line(const char *const line, const size_t line_len) {
 		assert(tag_type == PLT_true || tag_type == PLT_false);
 
 		printf("\33[2;38;5;%hdm<\33[22m%s\33[2m/>\33[m", tag_colour, tag_string);
-		/*NOTE*/ putchar('\n');
 		return;
 	}
 
@@ -133,8 +162,8 @@ static inline void process_line(const char *const line, const size_t line_len) {
 	/* —— <plist> ———————————————————————————————————————————————————— */
 
 	if (*tag_opn_end != '>') { // likely `<plist version="1.0">`
+		assert(!this_is_cont_line);
 		/*TODO*/ fwrite(line_ni, 1, line_len_ni, stdout);
-		/*NOTE*/ putchar('\n');
 		return;
 	}
 
@@ -146,8 +175,8 @@ static inline void process_line(const char *const line, const size_t line_len) {
 
 	// if `</tag>` doesn't appear in this line, it's a multi-line definition (usually, `array`, `dict`, or `data`)
 	if (tag_cls_beg == NULL) {
+		if (this_is_cont_line) print_newline(indent);
 		/*TODO*/ fwrite(line_ni, 1, line_len_ni, stdout);
-		/*NOTE*/ putchar('\n');
 		return;
 	}
 
@@ -159,6 +188,17 @@ static inline void process_line(const char *const line, const size_t line_len) {
 	/* —— <key> —————————————————————————————————————————————————————— */
 
 	if (tag_type == PLT_key) {
+		printf(	"\33[2m<\33[m%s\33[2m>"
+				"\33[;38;5;%hdm%.*s"
+				"\33[;2m</\33[m%s\33[2m>"
+				"\33[m",
+			tag_string,
+			tag_colour, (int)(tag_cls_beg - tag_opn_end - 1), tag_opn_end + 1,
+			tag_string
+		);
+
+		next_is_cont_line = true;
+		return;
 	}
 
 	/* ——————————————————————————————————————————————————————————————— */
@@ -171,7 +211,6 @@ static inline void process_line(const char *const line, const size_t line_len) {
 		tag_colour, (int)(tag_cls_beg - tag_opn_end - 1), tag_opn_end + 1,
 		tag_string
 	);
-	/*NOTE*/ putchar('\n');
 
 	/* ——————————————————————————————————————————————————————————————— */
 }
