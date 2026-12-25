@@ -41,7 +41,7 @@ static const char PLIST_TAG_STRS[PLT_COUNT + 1][PLIST_STR_MAXLEN + 1] = {
 };
 #undef X
 
-static const int16_t PLIST_TAG_COLS[PLT_COUNT + 1] = {
+static const uint8_t PLIST_TAG_COLS[PLT_COUNT + 1] = {
 	[PLT_plist	] =	 13	, // \e[095m
 	[PLT_array	] =	 11	, // \e[093m
 	[PLT_dict	] =	  9	, // \e[091m
@@ -122,7 +122,8 @@ static inline void process_line(const char *const line, const size_t line_len) {
 	const bool is_tag = line_ni[0] == '<';
 	const bool is_end = line_ni[1] == '/';
 
-	/*TEMP*/ if (!is_tag) return;
+	// part of `<data>`
+	/*TODO*/ if (!is_tag) return;
 
 	/* ——————————————————————————————————————————————————————————————— */
 
@@ -136,7 +137,7 @@ static inline void process_line(const char *const line, const size_t line_len) {
 	/* ——————————————————————————————————————————————————————————————— */
 
 	const char *const tag_string = PLIST_TAG_STRS[tag_type];
-	const int16_t	  tag_colour = PLIST_TAG_COLS[tag_type];
+	const uint8_t	  tag_colour = PLIST_TAG_COLS[tag_type];
 
 	/* ——————————————————————————————————————————————————————————————— */
 
@@ -163,7 +164,47 @@ static inline void process_line(const char *const line, const size_t line_len) {
 
 	if (*tag_opn_end != '>') { // likely `<plist version="1.0">`
 		assert(!this_is_cont_line);
-		/*TODO*/ fwrite(line_ni, 1, line_len_ni, stdout);
+
+		// completely unknown tag format
+		if (memcmp(&tag_opn_beg[tag_len], " version=\"", STRLEN(" version=\"")) != 0) {
+			debug(WARNING, "unknown tag format");
+
+			/*TODO*/ fwrite(line_ni, 1, line_len_ni, stdout);
+			return;
+		}
+
+		/* —————————————————————————————————— */
+
+		// `<plist version="1.0">`
+
+		const char *const version_beg = &tag_opn_beg[tag_len + STRLEN(" version=\"")];
+		const char *const version_end = strchr(version_beg, '"');
+		const int		  version_len = version_end - version_beg;
+
+		if (version_end == NULL || version_len == 0) {
+			debug(WARNING, "couldn't find plist version");
+			fwrite(line_ni, 1, line_len_ni, stdout);
+			return;
+		}
+
+		printf( "\33[2;38;5;%hhum"	"<"
+				"\33[22m"			"plist"
+				"\33[m"				" version"
+				"\33[38;5;%hhum"	"="
+				"\33[2;38;5;%hhum"	"\""
+				"\33[;38;5;%hhum"	"%.*s"
+				"\33[2;38;5;%hhum"	"\""
+				"\33[38;5;%hhum"	">"
+				"\33[m",
+			PLIST_TAG_COLS[PLT_plist ],	// <
+			14,  /* \e[96m */			// =
+			PLIST_TAG_COLS[PLT_string],	// "
+			PLIST_TAG_COLS[PLT_real	 ],	// 1.0
+			version_len, version_beg,
+			PLIST_TAG_COLS[PLT_string],	// "
+			PLIST_TAG_COLS[PLT_plist ]	// >
+		);
+
 		return;
 	}
 
@@ -176,7 +217,12 @@ static inline void process_line(const char *const line, const size_t line_len) {
 	// if `</tag>` doesn't appear in this line, it's a multi-line definition (usually, `array`, `dict`, or `data`)
 	if (tag_cls_beg == NULL) {
 		if (this_is_cont_line) print_newline(indent);
-		/*TODO*/ fwrite(line_ni, 1, line_len_ni, stdout);
+
+		printf("\33[2;38;5;%hhum<%s\33[22m%s\33[2m>\33[m",
+			tag_colour,
+			is_end ? "/" : "",
+			tag_string
+		);
 		return;
 	}
 
@@ -185,30 +231,34 @@ static inline void process_line(const char *const line, const size_t line_len) {
 	assert(*(tag_cls_beg + STRLEN("</")	 + tag_len)	== '>');
 	assert(	 tag_cls_beg + STRLEN("</>") + tag_len	== LINE_END);
 
+	const char *const tag_contents = tag_opn_end + 1;
+	const int tag_content_len = tag_cls_beg - tag_contents;
+
 	/* —— <key> —————————————————————————————————————————————————————— */
 
 	if (tag_type == PLT_key) {
-		printf(	"\33[2m<\33[m%s\33[2m>"
-				"\33[;38;5;%hdm%.*s"
-				"\33[;2m</\33[m%s\33[2m>"
+		printf(	"\33[2;34m<\33[22mkey\33[2m>"
+				"\33[;38;5;%hhdm%.*s"
+				"\33[2;34m</\33[22mkey\33[2m>"
 				"\33[m",
-			tag_string,
-			tag_colour, (int)(tag_cls_beg - tag_opn_end - 1), tag_opn_end + 1,
-			tag_string
+			PLIST_TAG_COLS[PLT_key],
+			tag_content_len, tag_contents
 		);
 
 		next_is_cont_line = true;
 		return;
 	}
 
-	/* ——————————————————————————————————————————————————————————————— */
+	/* —— generic ———————————————————————————————————————————————————— */
 
-	printf(	"\33[2m<\33[m%s\33[2m>"
-			"\33[;38;5;%hdm%.*s"
-			"\33[;2m</\33[m%s\33[2m>"
+	// 224 = #FFD5D6
+
+	printf(	"\33[2;38;5;224m<\33[22m%s\33[2m>"
+			"\33[;38;5;%hhum%.*s"
+			"\33[2;38;5;224m</\33[22m%s\33[2m>"
 			"\33[m",
 		tag_string,
-		tag_colour, (int)(tag_cls_beg - tag_opn_end - 1), tag_opn_end + 1,
+		tag_colour, tag_content_len, tag_contents,
 		tag_string
 	);
 
@@ -242,4 +292,4 @@ const char *format_plist(const char *const input, const size_t inp_len) {
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-// spell:ignoreRegexp /(?<=›)[A-Z\d]{6}\b/g
+// spell:ignoreRegexp /(?<=›)[A-Z\d]{6}\b|(?<=%)[hl]*[udcs]/g
