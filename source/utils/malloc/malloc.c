@@ -109,7 +109,7 @@
 static inline void *exitIfNull(void *ptr) {
 	if (ptr != NULL) return ptr;
 
-	print_error("%s: fatal memory error: %s", argv0, strerror(errno));
+	print_error("%s: fatal memory error %d - %s", argv0, errno, strerror(errno));
 	abort(); __builtin_unreachable();
 }
 

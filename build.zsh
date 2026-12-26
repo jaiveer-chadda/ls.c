@@ -127,8 +127,10 @@ function -- () {
   )
 
   local -a ASAN_OPTS=(
-    print_legend=0
-    detect_stack_use_after_return=1
+    print_legend=false
+    allocator_may_return_null=false
+    detect_stack_use_after_return=true
+
     stack_trace_format=$'"  %n\t%f   \t%S"'
   )
 

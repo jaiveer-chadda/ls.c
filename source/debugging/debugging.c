@@ -36,13 +36,16 @@ void d__debug(
 
 	/* ———————————————————————————————————————————————————————————————————— */
 
-	toStderr(ANSI("%hu")						,			level.colour	); // colour
+	const bool has_bg = HAS_BG(level.colour);
+	const char *const fg = has_bg ? "\33[1;38;5;16m" : "";
+
+	toStderr(ANSI("%hu")"%s"					,			level.colour, fg); // colour
 	toStderr(D("[")	SP	"%-*s"	D("]") RESET " ", NAME_LEN, level.name		); //	[ WARNING ]
 	toStderr(D("[")		"%*s"	D("]") RESET " ", TIME_LEN, time			); //		[02:41:15]
 	toStderr(ANSI8(217)	"%*s"SP	D("@")		 " ", FUNC_LEN, func			); //			getTargetInfo @
 	toStderr(ANSI8(111)	"%-*s"				 " ", FILE_LEN, REL_PATH(file)	); //				info/get-file-info.c
 	toStderr(D("(")		"%*d"	D(")") RESET " ", LNNO_LEN, lineno			); //					(110)
-	toStderr(ANSI("%hu")						,			level.colour	); // colour
+	toStderr(ANSI("%hu")"%s"					,			level.colour, fg); // colour
 
 	/* ———————————————————————————————————————————————————————————————————— */
 
@@ -56,10 +59,12 @@ void d__debug(
 
 	/* —————————————————————————————————— */
 
+	if (has_bg) fputc(' ', stderr);
 	for (const char *chr = pbuffer; *chr != '\0'; chr++) {
 		fputc(*chr, stderr);
 		if (*chr == '\n') toStderr("%*s", TOTAL_LEN, "");
 	}
+	if (has_bg) fputc(' ', stderr);
 
 	/* —————————————————————————————————— */
 
