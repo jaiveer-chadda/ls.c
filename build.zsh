@@ -68,8 +68,9 @@ function -- () {
   local -r _log_file="$_proj_root/logs/allocations.log"
   local -r _log_pipe="$_temp_dir/allocations.fifo"
 
-  local -r CC='clang'
+  local -r CC='clang'  # "$( brew --prefix llvm )/bin/clang"
   local -a CFLAGS=( )
+  local -a FEATURES=( )
 
   # —— Definitions/Undefinitions ——————————————————————— #
 
@@ -115,13 +116,23 @@ function -- () {
 
   local -a SANITISE=(
     address   # throw an error when any memory inconsistencies occur
+    integer   # warn during numeric under/overflow, division by 0, etc.
     undefined # raise a warning during undefined behaviour (eg `bool x = 2;`)
+
+    # all undefined behaviour sanitisers not included in `-fsanitise=undefined`
+    local-bounds
+    implicit-conversion
+    float-divide-by-zero
+    nullability-{arg,assign,return}
   )
 
   local -a ASAN_OPTS=(
     print_legend=0
+    detect_stack_use_after_return=1
     stack_trace_format=$'"  %n\t%f   \t%S"'
   )
+
+  if [[ "$( command -v "$CC" )" == *homebrew* ]] ASAN_OPTS+=( detect_leaks=1 )
 
   # —— Source Files ———————————————————————————————————— #
 
@@ -188,7 +199,21 @@ function -- () {
 
   if [[ "$mode" == 'prod' ]] SANITISE=()
 
+  # note: when in debug mode, none of the sanitisers will be running,
+  #  so the options defined in `$ASAN_OPTS` won't actually do anything
   local -r ASAN="${(j.:.)ASAN_OPTS}"
+
+  if [[ "$mode" == 'debug' ]] {
+    FEATURES+=(
+      # in error msgs, strip all path components up to and including `source`
+      sanitize-undefined-strip-path-components=$(( ${#_source//[^\/]} + 1 ))
+      sanitize-address-use-after-return=runtime
+      sanitize-address-use-after-scope
+
+      no-sanitize-merge
+      no-omit-frame-pointer
+    )
+  }
 
   # ————————————————————————————————————————————————————————————————————————— #
   # —— Collate Build Arguments —————————————————————————————————————————————— #
@@ -204,6 +229,7 @@ function -- () {
   if (( $#WARNINGS    )) BUILD_ARGS+=( "-W${(@)^WARNINGS}"    )
   if (( $#INCLUDES    )) BUILD_ARGS+=( "-I${(@)^INCLUDES}"    )
   if (( $#LIBPATHS    )) BUILD_ARGS+=( "-L${(@)^LIBPATHS}"    )
+  if (( $#FEATURES    )) BUILD_ARGS+=( "-f${(@)^FEATURES}"    )
   if (( $#FRAMEWORKS  )) BUILD_ARGS+=( "-framework ${(@)^FRAMEWORKS}" )
   if (( $#SANITISE    )) BUILD_ARGS+=( "-fsanitize=${(j:,:)SANITISE}" )
 

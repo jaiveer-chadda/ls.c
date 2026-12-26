@@ -216,6 +216,7 @@ hex_esc:
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 /* —— parseByte() —————————————————————————————————————————————————————————————————————————————————————————————————— */
 
+__attribute__((no_sanitize("unsigned-integer-overflow"))) // see [note: `b_read`]
 enum ParsingState parseByte(
 	char linebuf[BUFSIZE], char patbuf[BUFSIZE], size_t *const pat_raw_len, size_t *const pat_trim_len,
 	size_t *const b_read, uwchar_t *const icon, const enum ParsingState state, const char **const error_msg
@@ -241,6 +242,9 @@ enum ParsingState parseByte(
 				}
 
 				default: {
+					// note: `b_read` may underflow to -1 (i.e. SIZE_MAX), however, this is intentional,
+					//		as, even if it _does_ underflow, it will be incremented by the `for (b_read = 0; ...`
+					//		loop immediately afterwards
 					(*b_read)--;				// un-consume this character
 					return STATE_PATTERN_READ;	// re-parse this char with the `STATE_PATTERN_READ` state set
 				}
@@ -368,6 +372,7 @@ enum ParsingState parseByte(
 #define PRINT_CONFIG_ERROR(fmt, ...) \
 	fprintf(stderr, ("%s: " fmt "\n"), argv0 __VA_OPT__(, __VA_ARGS__));
 
+__attribute__((no_sanitize("unsigned-integer-overflow"))) // see [note: `b_read`] in `parseByte()`
 bool readIconConfigFile(const char *const config_path) {
 
 	FILE *const config_file = fopen(config_path, "r");
