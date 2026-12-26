@@ -1,5 +1,6 @@
 /// @file debugging/debugging.c
 
+#include <time.h>
 #include <stdio.h>
 #include <wchar.h>
 #include <stdarg.h>
@@ -72,6 +73,27 @@ void d__line(const uint8_t len) {
 	toStderr("%s", DIM);
 	for (uint8_t i = 0; i < len; i++) fputwc(L'─', stderr);
 	toStderr("%s\n", RESET);
+}
+
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+void d__sleep(const double time) {
+	if (time <= 0.0) return;
+
+	const time_t secs = (time_t)time;
+	const long  nsecs = (long)((time - (double)secs) * 1E9);
+
+	const struct timespec rqtp = { secs, nsecs };
+
+	errno = 0;
+
+	const int retcode = nanosleep(&rqtp, NULL);
+	const int err_no = errno;
+
+	if (retcode != 0) {
+		if (err_no == EINTR) exit(128 + SIGINT);
+		debug(ERROR, "`nanosleep` failed with errno %d - %s", err_no, strerror(err_no));
+	}
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */

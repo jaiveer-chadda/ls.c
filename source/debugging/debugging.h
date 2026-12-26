@@ -42,13 +42,16 @@
 		const char *const file, const char *const func,
 		const char *const fmt, ...
 	);
+	void d__sleep(const double time);
 	void d__stacktrace(void);
 
 #	define debug(log_level, ...) d__debug(LL_##log_level, __TIME__, __LINE__, __FILE__, __func__, __VA_ARGS__)
+#	define dsleep(time) d__sleep((double)time)
 #	define stacktrace() d__stacktrace()
 
 #else
 #	define debug(log_level, ...)
+#	define dsleep(time) (void)time
 #	define stacktrace()
 #endif /* DEBUG_MODE */
 
