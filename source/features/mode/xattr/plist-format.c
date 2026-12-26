@@ -123,7 +123,13 @@ static inline void process_line(const char *const line, const size_t line_len) {
 	const bool is_end = line_ni[1] == '/';
 
 	// part of `<data>`
-	/*TODO*/ if (!is_tag) return;
+	if (!is_tag) {
+		if (!this_is_cont_line) print_newline(indent);
+		next_is_cont_line = true;
+
+		fwrite(line_ni, 1, line_len_ni, stdout);
+		return;
+	}
 
 	/* ——————————————————————————————————————————————————————————————— */
 
@@ -169,7 +175,7 @@ static inline void process_line(const char *const line, const size_t line_len) {
 		if (memcmp(&tag_opn_beg[tag_len], " version=\"", STRLEN(" version=\"")) != 0) {
 			debug(WARNING, "unknown tag format");
 
-			/*TODO*/ fwrite(line_ni, 1, line_len_ni, stdout);
+			fwrite(line_ni, 1, line_len_ni, stdout);
 			return;
 		}
 
@@ -251,11 +257,11 @@ static inline void process_line(const char *const line, const size_t line_len) {
 
 	/* —— generic ———————————————————————————————————————————————————— */
 
-	// 224 = #FFD5D6
+	// 225 = #FFD5FF
 
-	printf(	"\33[2;38;5;224m<\33[22m%s\33[2m>"
+	printf(	"\33[2;38;5;225m<\33[22m%s\33[2m>"
 			"\33[;38;5;%hhum%.*s"
-			"\33[2;38;5;224m</\33[22m%s\33[2m>"
+			"\33[2;38;5;225m</\33[22m%s\33[2m>"
 			"\33[m",
 		tag_string,
 		tag_colour, tag_content_len, tag_contents,
