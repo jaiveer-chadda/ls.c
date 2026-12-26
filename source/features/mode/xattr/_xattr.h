@@ -24,7 +24,7 @@
 
 /* ——————————————————————————————————————————————————————————————— */
 
-const char *format_plist(const char *const string, const size_t str_len);
+const char *format_plist(const char *const plist, const size_t pl_len);
 
 const char *parse_lastuseddate(const char *const data);
 const char *parse_utf8_escaped(const char *const data, const size_t len);

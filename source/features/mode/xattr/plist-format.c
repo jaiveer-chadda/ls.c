@@ -6,6 +6,7 @@
 #include "malloc.h"
 #include "strings.h"
 #include "debugging.h"
+#include "strbuilder.h"
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
@@ -59,8 +60,16 @@ static const uint8_t PLIST_TAG_COLS[PLT_COUNT + 1] = {
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-#define IFS " \t"
+#define SPACES	" \t"
+#define IFS		" \t\n"
 #define INDENT_SIZE 4
+
+#define DATA_PRINT_LINE_LEN 120
+
+/* ——————————————————————————————————————————————————————————————— */
+
+#define fnwrite(ptr, nitems) \
+	fwrite((ptr), sizeof((ptr)[0]), (nitems), stdout)
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
@@ -95,7 +104,7 @@ static inline void print_newline(const size_t indent) {
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-static inline void process_line(const char *const line, const size_t line_len) {
+static inline size_t process_line(const char *const line, const size_t line_len, const char *const PLIST_END) {
 
 	static bool next_is_cont_line = false;
 	const  bool this_is_cont_line = next_is_cont_line;
@@ -103,32 +112,34 @@ static inline void process_line(const char *const line, const size_t line_len) {
 
 	/* ——————————————————————————————————————————————————————————————— */
 
-	if (line_len == 0) return;
+	if (line_len == 0) return 0;
 
 	const char *const LINE_END = line + line_len;
+	const size_t BUFSIZE = PLIST_END - LINE_END;
 
 	/* ——————————————————————————————————————————————————————————————— */
 
 	// find the first non-space character in `line`
-	const size_t indent = strspn(line, IFS);
+	const size_t indent = strspn(line, SPACES);
 	const size_t line_len_ni = line_len - indent; // note: "ni" == "no indent"
 	const char *const line_ni = line + indent;
 
 	// if the line only contains whitespace, skip it
-	if (line_len_ni == 0 || *line_ni == '\n') return;
+	if (line_len_ni == 0 || *line_ni == '\n') return 0;
 
 	/* ——————————————————————————————————————————————————————————————— */
 
 	const bool is_tag = line_ni[0] == '<';
 	const bool is_end = line_ni[1] == '/';
 
-	// part of `<data>`
+	// a line that isn't a tag, and isn't part of `<data>`
 	if (!is_tag) {
-		if (!this_is_cont_line) print_newline(indent);
-		next_is_cont_line = true;
+		debug(ERROR, "completely unknown line encountered: `%.*s`", (int)line_len, line);
 
-		fwrite(line_ni, 1, line_len_ni, stdout);
-		return;
+		if (!this_is_cont_line) print_newline(indent);
+		fnwrite(line_ni, line_len_ni);
+
+		return 0;
 	}
 
 	/* ——————————————————————————————————————————————————————————————— */
@@ -138,7 +149,7 @@ static inline void process_line(const char *const line, const size_t line_len) {
 	size_t tag_len = 0;
 	const PListTagType tag_type = get_tag_type(&tag_len, tag_opn_beg);
 
-	if (tag_type == PLT_UNKNOWN || tag_len == 0) { /*TEMP*/ debug(WARNING, ""); return; }
+	if (tag_type == PLT_UNKNOWN || tag_len == 0) { /*TEMP*/ debug(WARNING, ""); return 0; }
 
 	/* ——————————————————————————————————————————————————————————————— */
 
@@ -159,14 +170,14 @@ static inline void process_line(const char *const line, const size_t line_len) {
 		assert(tag_type == PLT_true || tag_type == PLT_false);
 
 		printf("\33[2;38;5;%hdm<\33[22m%s\33[2m/>\33[m", tag_colour, tag_string);
-		return;
+		return 0;
 	}
 
 	/* ——————————————————————————————————————————————————————————————— */
 
 	const char *const tag_opn_end = &tag_opn_beg[tag_len];
 
-	/* —— <plist> ———————————————————————————————————————————————————— */
+	/* —— non-standard tag ——————————————————————————————————————————— */
 
 	if (*tag_opn_end != '>') { // likely `<plist version="1.0">`
 		assert(!this_is_cont_line);
@@ -174,12 +185,12 @@ static inline void process_line(const char *const line, const size_t line_len) {
 		// completely unknown tag format
 		if (memcmp(&tag_opn_beg[tag_len], " version=\"", STRLEN(" version=\"")) != 0) {
 			debug(WARNING, "unknown tag format");
+			fnwrite(line_ni, line_len_ni);
 
-			fwrite(line_ni, 1, line_len_ni, stdout);
-			return;
+			return 0;
 		}
 
-		/* —————————————————————————————————— */
+		/* —— <plist> ——————————————————————— */
 
 		// `<plist version="1.0">`
 
@@ -189,10 +200,12 @@ static inline void process_line(const char *const line, const size_t line_len) {
 
 		if (version_end == NULL || version_len == 0) {
 			debug(WARNING, "couldn't find plist version");
-			fwrite(line_ni, 1, line_len_ni, stdout);
-			return;
+			fnwrite(line_ni, line_len_ni);
+
+			return 0;
 		}
 
+		/*TODO*/
 		printf( "\33[2;38;5;%hhum"	"<"
 				"\33[22m"			"plist"
 				"\33[m"				" version"
@@ -211,7 +224,7 @@ static inline void process_line(const char *const line, const size_t line_len) {
 			PLIST_TAG_COLS[PLT_plist ]	// >
 		);
 
-		return;
+		return 0;
 	}
 
 	/* ——————————————————————————————————————————————————————————————— */
@@ -224,12 +237,89 @@ static inline void process_line(const char *const line, const size_t line_len) {
 	if (tag_cls_beg == NULL) {
 		if (this_is_cont_line) print_newline(indent);
 
+		/*TODO*/
 		printf("\33[2;38;5;%hhum<%s\33[22m%s\33[2m>\33[m",
 			tag_colour,
 			is_end ? "/" : "",
 			tag_string
 		);
+
+		/*
 		return;
+		*/
+
+		// we only want to continue parsing tags that are _opening_ `<data>` tags
+		if (tag_type != PLT_data || is_end) return 0;
+
+		/* —— <data> ————————————————————————————————————————————————————— */
+
+		assert(line_len_ni == STRLEN("<data>"));
+		assert(memcmp(line_ni, "<data>", line_len_ni) == 0);
+
+		// the `<data>` tag's contents begin at `LINE_END`,
+		//	and we have `BUFSIZE` bytes from the end of `<data>` to the end of the (entire) buffer
+		const char *const data_cls_tag = memmem(LINE_END, BUFSIZE, "</data>", STRLEN("</data>"));
+		assert(data_cls_tag != NULL);
+
+		// the _tag_'s contents might begin at `LINE_END`,
+		//	but the actual 64b data begins at the first non-space/tab/NL character after the `<data>` tag
+		const char *const data_begin = LINE_END + strspn(LINE_END, IFS);
+		assert(*data_begin != '\0');
+
+		/* —————————————————————————————————— */
+
+		// find the first character before `</data>` that isn't whitespace
+		const char *chr = data_cls_tag;
+		while (!memchr(IFS, *(chr--), STRLEN(IFS))); // while (*chr not in IFS)
+		const char *const data_end = chr - 1;
+
+		const size_t data_len = data_end - data_begin;
+		assert(data_len != 0);
+
+		/* —————————————————————————————————— */
+
+		const char *data_line_beg = data_begin;
+		const char *data_line_end = NULL;
+		size_t		data_line_len = 0;
+
+		StringBuilder sb = sb_init(data_len);
+
+		while (data_line_end != data_end) {
+			data_line_end = memchr(data_line_beg, '\n', BUFSIZE);
+			data_line_len = data_line_end - data_line_beg;
+
+			sb_addstr(sb, data_line_beg, data_line_len);
+			// fnwrite(data_line_beg, data_line_len);
+
+			data_line_beg = data_line_end + STRLEN("\n") + indent;
+		}
+
+		/* —————————————————————————————————— */
+
+		const size_t raw_data_len  = sb_length(sb);
+		const char *const raw_data = sb_strptr(sb);
+		const char *const raw_data_end = raw_data + raw_data_len;
+
+		const size_t lines_to_print = raw_data_len / DATA_PRINT_LINE_LEN;
+
+		for (size_t lines_printed = 0; lines_printed <= lines_to_print; lines_printed++) {
+			const char *const line_begin = raw_data + (lines_printed * DATA_PRINT_LINE_LEN);
+
+			const size_t bytes_left = raw_data_end - line_begin;
+			const bool is_last_line = bytes_left < DATA_PRINT_LINE_LEN;
+
+			const size_t bytes_to_print = is_last_line ? bytes_left : DATA_PRINT_LINE_LEN;
+
+			print_newline(indent + 1);
+			fnwrite(line_begin, bytes_to_print);
+		}
+
+		sb_free(sb);
+
+		/* —————————————————————————————————— */
+
+		next_is_cont_line = false;
+		return (data_end - line) + 1 - STRLEN("</data>") - indent - STRLEN("\n");
 	}
 
 	/* ——————————————————————————————————————————————————————————————— */
@@ -242,6 +332,7 @@ static inline void process_line(const char *const line, const size_t line_len) {
 
 	/* —— <key> —————————————————————————————————————————————————————— */
 
+	/*TODO*/
 	if (tag_type == PLT_key) {
 		printf(	"\33[2;34m<\33[22mkey\33[2m>"
 				"\33[;38;5;%hhdm%.*s"
@@ -252,13 +343,14 @@ static inline void process_line(const char *const line, const size_t line_len) {
 		);
 
 		next_is_cont_line = true;
-		return;
+		return 0;
 	}
 
 	/* —— generic ———————————————————————————————————————————————————— */
 
 	// 225 = #FFD5FF
 
+	/*TODO*/
 	printf(	"\33[2;38;5;225m<\33[22m%s\33[2m>"
 			"\33[;38;5;%hhum%.*s"
 			"\33[2;38;5;225m</\33[22m%s\33[2m>"
@@ -269,31 +361,34 @@ static inline void process_line(const char *const line, const size_t line_len) {
 	);
 
 	/* ——————————————————————————————————————————————————————————————— */
+
+	return 0;
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-const char *format_plist(const char *const input, const size_t inp_len) {
+const char *format_plist(const char *const plist, const size_t pl_len) {
 
-	const char *const INP_END = input + inp_len;
+	// maybe make this file-static?
+	const char *const PL_END = plist + pl_len;
 
 	/* ——————————————————————————————————————————————————————————————— */
 
-	const char *line_beg = input;
-	const char *line_end = input;
+	const char *line_beg = plist;
+	const char *line_end = plist;
 
-	while (( line_end = memchr(line_beg, '\n', INP_END - (line_end + 1)) )) {
-		process_line(line_beg, line_end - line_beg);
-		line_beg = line_end + 1;
+	while (( line_end = memchr(line_beg, '\n', PL_END - (line_end + 1)) )) {
+		const size_t offset = process_line(line_beg, line_end - line_beg, PL_END);
+		line_beg = line_end + 1 + offset;
 	}
 
-	process_line(line_beg, INP_END - line_beg);
+	process_line(line_beg, PL_END - line_beg, PL_END);
 
 	/* ——————————————————————————————————————————————————————————————— */
 
-	exit(0);
-	return input;
+	// exit(0);
+	return plist;
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
