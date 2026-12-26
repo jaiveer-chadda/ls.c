@@ -30,6 +30,9 @@ void d__debug(
 ) {
 	const LogLevel level = LOG_LEVELS[level_ < LL_COUNT ? level_ : LL_DEBUG];
 
+	const bool leading_nl = fmt[0] == '\n';
+	if (leading_nl) { flush(); fputc('\n', stderr); }
+
 	/* ———————————————————————————————————————————————————————————————————— */
 
 	toStderr(ANSI("%hu")						,			level.colour	); // colour
@@ -47,7 +50,7 @@ void d__debug(
 	va_list va_args;
 
 	va_start(va_args, fmt); // `fmt` is the last known fixed argument
-	vasprintf(&pbuffer, fmt, va_args);
+	vasprintf(&pbuffer, fmt + leading_nl, va_args);
 	va_end(va_args);
 
 	/* —————————————————————————————————— */
@@ -56,6 +59,8 @@ void d__debug(
 		fputc(*chr, stderr);
 		if (*chr == '\n') toStderr("%*s", TOTAL_LEN, "");
 	}
+
+	/* —————————————————————————————————— */
 
 	free(pbuffer);
 	toStderr(RESET "\n");
