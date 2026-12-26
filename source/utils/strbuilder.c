@@ -201,6 +201,13 @@ char *sb_strdup(StringBuilder p_strb) {
 	return sb_strcpy(p_strb, emalloc(length(p_strb) + 1));
 }
 
+/* ——————————————————————————————————————————————————————————————— */
+
+// should be used carefully & sparingly
+char *sb_strptr(StringBuilder p_strb) {
+	return p_strb->root;
+}
+
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 /* —— Util Functions ——————————————————————————————————————————————————————————————————————————————————————————————— */
 

@@ -24,6 +24,7 @@ size_t sb_printf(StringBuilder p_strb, const char *restrict fmt, ...) __attribut
 size_t sb_fputsf(StringBuilder p_strb, FILE *const file, const bool do_free);
 char * sb_strcpy(StringBuilder p_strb, char *const buffer);
 char * sb_strdup(StringBuilder p_strb);
+char * sb_strptr(StringBuilder p_strb);
 
 void   sb_clear (StringBuilder p_strb);
 size_t sb_delete(StringBuilder p_strb, const size_t n);
