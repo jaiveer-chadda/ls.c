@@ -21,6 +21,7 @@
 #define ANSI(code) "\033[" code "m"
 #define ANSI8(code) "\33[38;5;" #code "m"
 
+#define BOLD	ANSI("1")
 #define DIM		ANSI("2")
 #define NO_DIM	ANSI("22")
 

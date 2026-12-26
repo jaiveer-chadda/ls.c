@@ -19,8 +19,8 @@
 	X(DEBUG		, 34) \
 	X(INFO		, 37) \
 	X(SUCCESS	, 32) \
-	X(WARNING	, 33) \
-	X(ERROR		, 31) \
+	X(WARNING	, 93) \
+	X(ERROR		, 91) \
 	X(FATAL		, 41) \
 /**/
 

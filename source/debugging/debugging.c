@@ -37,15 +37,16 @@ void d__debug(
 	/* ———————————————————————————————————————————————————————————————————— */
 
 	const bool has_bg = HAS_BG(level.colour);
-	const char *const fg = has_bg ? "\33[1;38;5;16m" : "";
+	const char *const fg = has_bg ? "\33[38;5;16m" : "";
 
-	toStderr(ANSI("%hu")"%s"					,			level.colour, fg); // colour
-	toStderr(D("[")	SP	"%-*s"	D("]") RESET " ", NAME_LEN, level.name		); //	[ WARNING ]
-	toStderr(D("[")		"%*s"	D("]") RESET " ", TIME_LEN, time			); //		[02:41:15]
+	toStderr(BOLD ANSI("%hu")"%s"				,			level.colour, fg); // colour
+	toStderr(D("[ ")BOLD"%-*s"	D("]")		 " ", NAME_LEN, level.name		); //	[ WARNING ]
+	toStderr(D("[")		"%*s"	D("]")		 " ", TIME_LEN, time			); //		[02:41:15]
 	toStderr(ANSI8(217)	"%*s"SP	D("@")		 " ", FUNC_LEN, func			); //			getTargetInfo @
-	toStderr(ANSI8(111)	"%-*s"				 " ", FILE_LEN, REL_PATH(file)	); //				info/get-file-info.c
-	toStderr(D("(")		"%*d"	D(")") RESET " ", LNNO_LEN, lineno			); //					(110)
 	toStderr(ANSI("%hu")"%s"					,			level.colour, fg); // colour
+	toStderr(			"%-*s"	ANSI8(111)	 " ", FILE_LEN, REL_PATH(file)	); //				info/get-file-info.c
+	toStderr(D("(")		"%*d"	D(")")		 " ", LNNO_LEN, lineno			); //					(110)
+	toStderr(ANSI("%hu")"%s" BOLD				,			level.colour, fg); // colour
 
 	/* ———————————————————————————————————————————————————————————————————— */
 

@@ -7,7 +7,8 @@
 #	include <stdbool.h> // bool, true
 #endif
 
-#include "_defs.h" // REL_PATH(), [colours]
+#include "_defs.h" // REL_PATH(), flush(), [colours]
+#include "_include/_line.h" // dline()
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
@@ -19,6 +20,8 @@ bool d__assert(
 
 	const char *const message = message_ ? message_	: "";
 	const char *const msg_col = message_ ? BRED		: "";
+
+	flush(); fputc('\n', stderr); dline();
 
 	fprintf(stderr,
 		NRED	"assertion failed: "
@@ -37,6 +40,7 @@ bool d__assert(
 		line
 	);
 
+	flush();
 	abort();
 	__builtin_unreachable();
 }
