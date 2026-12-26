@@ -96,10 +96,6 @@ static inline void print_newline(const size_t indent) {
 	}
 
 	funlockfile(stdout);
-
-	/* —————————————————————————————————— */
-
-	// printf("\n%*s", (int)(INDENT_SIZE * indent), "");
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
@@ -167,7 +163,6 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 
 	if (tag_opn_beg[tag_len] == '/' && tag_opn_beg[tag_len + 1] == '>') {
 		assert(&tag_opn_beg[tag_len + 2] == LINE_END);
-		assert(tag_type == PLT_true || tag_type == PLT_false);
 
 		printf("\33[2;38;5;%hdm<\33[22m%s\33[2m/>\33[m", tag_colour, tag_string);
 		return 0;
@@ -191,8 +186,6 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 		}
 
 		/* —— <plist> ——————————————————————— */
-
-		// `<plist version="1.0">`
 
 		const char *const version_beg = &tag_opn_beg[tag_len + STRLEN(" version=\"")];
 		const char *const version_end = strchr(version_beg, '"');
@@ -244,10 +237,6 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 			tag_string
 		);
 
-		/*
-		return;
-		*/
-
 		// we only want to continue parsing tags that are _opening_ `<data>` tags
 		if (tag_type != PLT_data || is_end) return 0;
 
@@ -289,7 +278,6 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 			data_line_len = data_line_end - data_line_beg;
 
 			sb_addstr(sb, data_line_beg, data_line_len);
-			// fnwrite(data_line_beg, data_line_len);
 
 			data_line_beg = data_line_end + STRLEN("\n") + indent;
 		}
@@ -387,7 +375,6 @@ const char *format_plist(const char *const plist, const size_t pl_len) {
 
 	/* ——————————————————————————————————————————————————————————————— */
 
-	// exit(0);
 	return plist;
 }
 
