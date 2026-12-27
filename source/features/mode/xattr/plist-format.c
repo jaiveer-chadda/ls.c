@@ -43,6 +43,87 @@ static inline void print_newline(const size_t indent) {
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+static inline size_t process_data_tag(
+	const char *const line	  , const size_t indent,
+	const char *const line_ni , const size_t line_len_ni,
+	const char *const LINE_END, const size_t BUF_REMAINING,
+	const char *const PLIST_END
+) {
+	assert(line_len_ni == STRLEN("<data>"));
+	assert(memcmp(line_ni, "<data>", line_len_ni) == 0);
+
+	// the `<data>` tag's contents begin at `LINE_END`,
+	//	and we have `BUF_REMAINING` bytes from the end of `<data>` to the end of the (entire) buffer
+	const char *const data_cls_tag = memmem(LINE_END, BUF_REMAINING, "</data>", STRLEN("</data>"));
+	assert(data_cls_tag != NULL);
+
+	// the _tag_'s contents might begin at `LINE_END`,
+	//	but the actual 64b data begins at the first non-space/tab/NL character after the `<data>` tag
+	const char *const data_begin = LINE_END + strspn(LINE_END, IFS);
+	assert(*data_begin != '\0');
+
+	/* —————————————————————————————————— */
+
+	// find the first character before `</data>` that isn't whitespace
+	const char *chr = data_cls_tag;
+	while (!memchr(IFS, *(chr--), STRLEN(IFS))); // while (*chr not in IFS)
+	const char *const data_end = chr - 1;
+
+	assert(data_begin < data_end, "if this isn't true, `data_len` will end up being negative");
+
+	const size_t data_len = data_end - data_begin;
+	assert(data_len != 0);
+
+	/* —————————————————————————————————— */
+
+	const char *data_line_beg = data_begin;
+	const char *data_line_end = NULL;
+	size_t		data_line_len = 0;
+
+	StringBuilder sb = sb_init(data_len);
+
+	while (data_line_end < data_end) {
+		const size_t buf_remaining = PLIST_END - data_line_beg;
+
+		data_line_end = memchr(data_line_beg, '\n', buf_remaining);
+		data_line_len = data_line_end - data_line_beg;
+
+		sb_addstr(sb, data_line_beg, data_line_len);
+
+		data_line_beg = data_line_end + STRLEN("\n") + indent;
+	}
+
+	/* —————————————————————————————————— */
+
+	const size_t raw_data_len  = sb_length(sb);
+	const char *const raw_data = sb_strptr(sb);
+	const char *const raw_data_end = raw_data + raw_data_len;
+
+	const size_t lines_to_print = raw_data_len / DATA_PRINT_LINE_LEN;
+
+	for (size_t lines_printed = 0; lines_printed <= lines_to_print; lines_printed++) {
+		const char *const line_begin = raw_data + (lines_printed * DATA_PRINT_LINE_LEN);
+
+		const size_t bytes_left = raw_data_end - line_begin;
+		const bool is_last_line = bytes_left < DATA_PRINT_LINE_LEN;
+
+		const size_t bytes_to_print = is_last_line ? bytes_left : DATA_PRINT_LINE_LEN;
+
+		print_newline(indent + 1);
+		fnwrite(line_begin, bytes_to_print);
+	}
+
+	sb_free(sb);
+
+	/* —————————————————————————————————— */
+
+	/*r]FIXME  */
+	return (data_end - line) + 1 - STRLEN("</data>") - indent - STRLEN("\n");
+}
+
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 static inline size_t process_line(const char *const line, const size_t line_len, const char *const PLIST_END) {
 
@@ -181,83 +262,15 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 			tag_string
 		);
 
-		// we only want to continue parsing tags that are _opening_ `<data>` tags
-		/// @todo implement parsing of multiline `<string>` tags
-		if (tag_type != PLT_data || is_end) return 0;
-
 		/* —— <data> ————————————————————————————————————————————————————— */
 
-		assert(line_len_ni == STRLEN("<data>"));
-		assert(memcmp(line_ni, "<data>", line_len_ni) == 0);
-
-		// the `<data>` tag's contents begin at `LINE_END`,
-		//	and we have `BUF_REMAINING` bytes from the end of `<data>` to the end of the (entire) buffer
-		const char *const data_cls_tag = memmem(LINE_END, BUF_REMAINING, "</data>", STRLEN("</data>"));
-		assert(data_cls_tag != NULL);
-
-		// the _tag_'s contents might begin at `LINE_END`,
-		//	but the actual 64b data begins at the first non-space/tab/NL character after the `<data>` tag
-		const char *const data_begin = LINE_END + strspn(LINE_END, IFS);
-		assert(*data_begin != '\0');
-
-		/* —————————————————————————————————— */
-
-		// find the first character before `</data>` that isn't whitespace
-		const char *chr = data_cls_tag;
-		while (!memchr(IFS, *(chr--), STRLEN(IFS))); // while (*chr not in IFS)
-		const char *const data_end = chr - 1;
-
-		assert(data_begin < data_end, "if this isn't true, `data_len` will end up being negative");
-
-		const size_t data_len = data_end - data_begin;
-		assert(data_len != 0);
-
-		/* —————————————————————————————————— */
-
-		const char *data_line_beg = data_begin;
-		const char *data_line_end = NULL;
-		size_t		data_line_len = 0;
-
-		StringBuilder sb = sb_init(data_len);
-
-		while (data_line_end < data_end) {
-			const size_t buf_remaining = PLIST_END - data_line_beg;
-
-			data_line_end = memchr(data_line_beg, '\n', buf_remaining);
-			data_line_len = data_line_end - data_line_beg;
-
-			sb_addstr(sb, data_line_beg, data_line_len);
-
-			data_line_beg = data_line_end + STRLEN("\n") + indent;
+		// we only want to continue parsing tags that are _opening_ `<data>` tags
+		if (tag_type == PLT_data && !is_end) {
+			return process_data_tag(line, indent, line_ni, line_len_ni, LINE_END, BUF_REMAINING, PLIST_END);
 		}
 
-		/* —————————————————————————————————— */
-
-		const size_t raw_data_len  = sb_length(sb);
-		const char *const raw_data = sb_strptr(sb);
-		const char *const raw_data_end = raw_data + raw_data_len;
-
-		const size_t lines_to_print = raw_data_len / DATA_PRINT_LINE_LEN;
-
-		for (size_t lines_printed = 0; lines_printed <= lines_to_print; lines_printed++) {
-			const char *const line_begin = raw_data + (lines_printed * DATA_PRINT_LINE_LEN);
-
-			const size_t bytes_left = raw_data_end - line_begin;
-			const bool is_last_line = bytes_left < DATA_PRINT_LINE_LEN;
-
-			const size_t bytes_to_print = is_last_line ? bytes_left : DATA_PRINT_LINE_LEN;
-
-			print_newline(indent + 1);
-			fnwrite(line_begin, bytes_to_print);
-		}
-
-		sb_free(sb);
-
-		/* —————————————————————————————————— */
-
-		next_is_cont_line = false;
-		/*r]FIXME  */
-		return (data_end - line) + 1 - STRLEN("</data>") - indent - STRLEN("\n");
+		/// @todo implement parsing of multiline `<string>` tags
+		return 0;
 	}
 
 	/* ——————————————————————————————————————————————————————————————— */
