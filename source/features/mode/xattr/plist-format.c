@@ -25,7 +25,7 @@
 	X( integer	) \
 /**/
 
-#define PLIST_STR_MAXLEN STRLEN("integer")
+#define PL_TAG_MAXLEN STRLEN("integer")
 
 #define X(type) PLT_##type,
 typedef enum PListTagType {
@@ -36,10 +36,14 @@ typedef enum PListTagType {
 #undef X
 
 #define X(type) [PLT_##type] = #type,
-static const char PLIST_TAG_STRS[PLT_COUNT + 1][PLIST_STR_MAXLEN + 1] = {
+static const char PLIST_TAG_STRS[PLT_COUNT + 1][PL_TAG_MAXLEN + 1] = {
 	PLIST_TYPE_TABLE
 	[PLT_UNKNOWN] = "CNT/UNK"
 };
+#undef X
+
+#define X(type) [PLT_##type] = STRLEN(#type),
+static const size_t PLIST_TAG_LENS[PLT_COUNT] = { PLIST_TYPE_TABLE };
 #undef X
 
 static const uint8_t PLIST_TAG_COLS[PLT_COUNT + 1] = {
@@ -75,7 +79,7 @@ static const uint8_t PLIST_TAG_COLS[PLT_COUNT + 1] = {
 
 static inline PListTagType get_tag_type(size_t *const p_tag_len, const char *const tag_begin) {
 	#define X(type) \
-		if (memcmp(tag_begin, (#type), ( *p_tag_len = STRLEN(#type) )) == 0) return (PLT_##type);
+		if (memcmp(tag_begin, (#type), ( *p_tag_len = PLIST_TAG_LENS[PLT_##type] )) == 0) return (PLT_##type);
 	PLIST_TYPE_TABLE
 	#undef X
 
@@ -111,7 +115,7 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 	if (line_len == 0) return 0;
 
 	const char *const LINE_END = line + line_len;
-	const size_t BUFSIZE = PLIST_END - LINE_END;
+	const size_t BUF_REMAINING = PLIST_END - LINE_END;
 
 	/* ——————————————————————————————————————————————————————————————— */
 
@@ -130,7 +134,7 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 
 	// a line that isn't a tag, and isn't part of `<data>`
 	if (!is_tag) {
-		debug(ERROR, "completely unknown line encountered: `%.*s`", (int)line_len, line);
+		// debug(ERROR, "\ncompletely unknown line encountered: `%.*s`", (int)line_len, line);
 
 		if (!this_is_cont_line) print_newline(indent);
 		fnwrite(line_ni, line_len_ni);
@@ -246,8 +250,8 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 		assert(memcmp(line_ni, "<data>", line_len_ni) == 0);
 
 		// the `<data>` tag's contents begin at `LINE_END`,
-		//	and we have `BUFSIZE` bytes from the end of `<data>` to the end of the (entire) buffer
-		const char *const data_cls_tag = memmem(LINE_END, BUFSIZE, "</data>", STRLEN("</data>"));
+		//	and we have `BUF_REMAINING` bytes from the end of `<data>` to the end of the (entire) buffer
+		const char *const data_cls_tag = memmem(LINE_END, BUF_REMAINING, "</data>", STRLEN("</data>"));
 		assert(data_cls_tag != NULL);
 
 		// the _tag_'s contents might begin at `LINE_END`,
@@ -262,6 +266,8 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 		while (!memchr(IFS, *(chr--), STRLEN(IFS))); // while (*chr not in IFS)
 		const char *const data_end = chr - 1;
 
+		assert(data_begin < data_end, "if this isn't true, `data_len` will end up being negative");
+
 		const size_t data_len = data_end - data_begin;
 		assert(data_len != 0);
 
@@ -273,8 +279,10 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 
 		StringBuilder sb = sb_init(data_len);
 
-		while (data_line_end != data_end) {
-			data_line_end = memchr(data_line_beg, '\n', BUFSIZE);
+		while (data_line_end < data_end) {
+			const size_t buf_remaining = PLIST_END - data_line_beg;
+
+			data_line_end = memchr(data_line_beg, '\n', buf_remaining);
 			data_line_len = data_line_end - data_line_beg;
 
 			sb_addstr(sb, data_line_beg, data_line_len);
@@ -307,6 +315,7 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 		/* —————————————————————————————————— */
 
 		next_is_cont_line = false;
+		/*r]FIXME  */
 		return (data_end - line) + 1 - STRLEN("</data>") - indent - STRLEN("\n");
 	}
 
