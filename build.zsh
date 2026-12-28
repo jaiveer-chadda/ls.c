@@ -59,7 +59,14 @@ function -- () {
 
   # equivalent to running `dirname` on this file's path (w/o resolving links)
   local -r _proj_root="${${(%):-%x}:a:h}"
-  local -r _source="$_proj_root/source"
+
+  # save `$PWD` so we can `cd` back to it before running the program
+  local -r REAL_PWD="$PWD"
+  # we're `cd`ing here to make sure that error messages are printed as
+  #  relative (`./source/...`) paths, rather than absolute paths
+  cd -q "$_proj_root"
+
+  local -r _source='./source'
 
   local -r _alloc_debugger="$_source/utils/malloc/malloc.py"
 
@@ -273,6 +280,7 @@ function -- () {
 
   { # then, if successful, execute the program
     #  run the newly compiled binary (with sanitisation options set)
+    cd -q "$REAL_PWD"
     ASAN_OPTIONS="$ASAN" "${(@)CMD}"
     retcode=$? # get the return code of `CMD`
 
