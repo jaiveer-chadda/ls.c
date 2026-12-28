@@ -49,10 +49,9 @@ static inline void print_newline(const size_t indent) {
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 static inline size_t process_data_tag(
-	const char *const line	  , const size_t indent,
-	const char *const line_ni , const size_t line_len_ni,
-	const char *const LINE_END, const size_t BUF_REMAINING,
-	const char *const PLIST_END
+	const char *const PLIST_END	, const size_t BUF_REMAINING,
+	const char *const LINE_END	, const size_t indent,
+	const char *const line_ni	, const size_t line_len_ni
 ) {
 	assert(line_len_ni == STRLEN("<data>"));
 	assert(memcmp(line_ni, "<data>", line_len_ni) == 0);
@@ -124,7 +123,7 @@ static inline size_t process_data_tag(
 
 	// this number should point to the newline before `\t</data>`
 	//	it technically represents the number of bytes parsed, but it's easier to think of it as a pointer
-	return (data_end + 1) - (line - 1);
+	return data_end - LINE_END;
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
@@ -166,7 +165,7 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 		if (!this_is_cont_line) print_newline(indent);
 
 		#ifdef DEBUG_MODE
-			fputs("\33[1;4;31m", stdout);
+			printf("\33[1;4;38;5;%hdm", PLIST_TAG_COLS[PLT_UNKNOWN].content);
 			fnwrite(line_ni, line_len_ni);
 			fputs("\33[m", stdout);
 		#else
@@ -187,8 +186,8 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 
 	/* ——————————————————————————————————————————————————————————————— */
 
-	const char *const tag_string = PLIST_TAG_STRS[tag_type];
-	const uint8_t	  tag_colour = PLIST_TAG_COLS[tag_type];
+	const char *const  tag_string = PLIST_TAG_STRS[tag_type];
+	const PLColourPair tag_colour = PLIST_TAG_COLS[tag_type];
 
 	/* ——————————————————————————————————————————————————————————————— */
 
@@ -202,7 +201,7 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 	if (tag_opn_beg[tag_len] == '/' && tag_opn_beg[tag_len + 1] == '>') {
 		assert(&tag_opn_beg[tag_len + 2] == LINE_END);
 
-		printf("\33[2;38;5;%hdm<\33[22m%s\33[2m/>\33[m", tag_colour, tag_string);
+		printf("\33[2;38;5;%hdm<\33[22m%s\33[2m/>\33[m", tag_colour.content, tag_string);
 		return 0;
 	}
 
@@ -237,22 +236,22 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 		}
 
 		/*TODO*/
-		printf( "\33[2;38;5;%hhum"	"<"
+		printf( "\33[2;38;5;%hdm"	"<"
 				"\33[22m"			"plist"
 				"\33[m"				" version"
-				"\33[38;5;%hhum"	"="
-				"\33[2;38;5;%hhum"	"\""
-				"\33[;38;5;%hhum"	"%.*s"
-				"\33[2;38;5;%hhum"	"\""
-				"\33[38;5;%hhum"	">"
+				"\33[38;5;%hdm"	"="
+				"\33[2;38;5;%hdm"	"\""
+				"\33[;38;5;%hdm"	"%.*s"
+				"\33[2;38;5;%hdm"	"\""
+				"\33[38;5;%hdm"	">"
 				"\33[m",
-			PLIST_TAG_COLS[PLT_plist ],	// <
-			14,  /* \e[96m */			// =
-			PLIST_TAG_COLS[PLT_string],	// "
-			PLIST_TAG_COLS[PLT_real	 ],	// 1.0
+			PLIST_TAG_COLS[PLT_plist ].tag,		// <
+			/*r]FIXME  */ 14,  /* \e[96m */		// =
+			PLIST_TAG_COLS[PLT_string].content,	// "
+			PLIST_TAG_COLS[PLT_real	 ].content,	// 1.0
 			version_len, version_beg,
-			PLIST_TAG_COLS[PLT_string],	// "
-			PLIST_TAG_COLS[PLT_plist ]	// >
+			PLIST_TAG_COLS[PLT_string].content,	// "
+			PLIST_TAG_COLS[PLT_plist ].tag		// >
 		);
 
 		return 0;
@@ -276,10 +275,8 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 		);
 
 		/*TODO*/
-		//r]FIXME :: this is printing the wrong colours for the `<string>` tag
-		//				I'm probs gonna have to define separate colours for a type's tag and its contents
-		printf("\33[2;38;5;%hhum<%s\33[22m%s\33[2m>\33[m",
-			tag_colour,
+		printf("\33[2;38;5;%hdm<%s\33[22m%s\33[2m>\33[m",
+			tag_colour.tag,
 			is_end ? "/" : "",
 			tag_string
 		);
@@ -290,7 +287,7 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 		/* —— <data> ————————————————————————————————————————————————————— */
 
 		if (tag_type == PLT_data) {
-			return process_data_tag(line, indent, line_ni, line_len_ni, LINE_END, BUF_REMAINING, PLIST_END);
+			return process_data_tag(PLIST_END, BUF_REMAINING, LINE_END, indent, line_ni, line_len_ni);
 		}
 
 		/* —— <string> (multiline) ——————————————————————————————————————— */
@@ -314,9 +311,9 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 		const char *const str_cont_end = str_cont_beg + str_cont_len;
 
 		/*TODO*/
-		printf(	"\33[38;5;%hhum%.*s"
-				"\33[2;38;5;%hhum</\33[22mstring\33[2m>\33[m",
-			PLIST_TAG_COLS[PLT_string],
+		printf(	"\33[38;5;%hdm%.*s"
+				"\33[2;38;5;%hdm</\33[22mstring\33[2m>\33[m",
+			PLIST_TAG_COLS[PLT_string].content,
 			(int)str_cont_len, str_cont_beg,
 			DEFAULT_TAG_COL
 		);
@@ -340,10 +337,10 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 	/*TODO*/
 	if (tag_type == PLT_key) {
 		printf(	"\33[2;34m<\33[22mkey\33[2m>"
-				"\33[;38;5;%hhum%.*s"
+				"\33[;38;5;%hdm%.*s"
 				"\33[2;34m</\33[22mkey\33[2m>"
 				"\33[m",
-			PLIST_TAG_COLS[PLT_key],
+			PLIST_TAG_COLS[PLT_key].tag,
 			tag_content_len, tag_contents
 		);
 
@@ -356,13 +353,13 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 	// 225 = #FFD5FF
 
 	/*TODO*/
-	printf(	"\33[2;38;5;%hhum<\33[22m%s\33[2m>"
-			"\33[;38;5;%hhum%.*s"
-			"\33[2;38;5;%hhum</\33[22m%s\33[2m>"
+	printf(	"\33[2;38;5;%hdm<\33[22m%s\33[2m>"
+			"\33[;38;5;%hdm%.*s"
+			"\33[2;38;5;%hdm</\33[22m%s\33[2m>"
 			"\33[m",
-		DEFAULT_TAG_COL, tag_string,
-		tag_colour, tag_content_len, tag_contents,
-		DEFAULT_TAG_COL, tag_string
+		tag_colour.tag, tag_string,
+		tag_colour.content, tag_content_len, tag_contents,
+		tag_colour.tag, tag_string
 	);
 
 	/* ——————————————————————————————————————————————————————————————— */
@@ -396,6 +393,8 @@ const char *format_plist(const char *const plist, const size_t pl_len) {
 
 	/* ——————————————————————————————————————————————————————————————— */
 
+	/*TEMP*/ // exit(0);
+	/*TEMP*/ return NULL;
 	return plist;
 }
 
