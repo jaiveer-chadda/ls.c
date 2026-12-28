@@ -7,6 +7,7 @@
 #include "strings.h"
 #include "debugging.h"
 #include "strbuilder.h"
+#include "options/options.h"
 
 #include "_plist_format.h"
 
@@ -162,7 +163,7 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 		if (!this_is_cont_line) print_newline(indent);
 
 		#ifdef DEBUG_MODE
-			printf("\33[1;4;38;5;%hdm", PLIST_TAG_INFO[PLT_UNKNOWN].con_col);
+			printf(ANSI8("%hd;1;4"), PLIST_TAG_INFO[PLT_UNKNOWN].con_col);
 			fnwrite(line_ni, line_len_ni);
 			fputs("\33[m", stdout);
 		#else
@@ -190,10 +191,16 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 
 	/* —— <true/> / <false/> ————————————————————————————————————————— */
 
+	// note: this can technically also be any other tag type, but it's _usually_ true/false
+
 	if (tag_opn_beg[tag_len] == '/' && tag_opn_beg[tag_len + 1] == '>') {
 		assert(&tag_opn_beg[tag_len + 2] == LINE_END);
 
-		printf("\33[2;38;5;%hdm<\33[22m%s\33[2m/>\33[m", tag_info.con_col, tag_info.string);
+		printf(ANSI8("%hd;2") "<%s%s%s/>" "%s",
+			tag_info.con_col,
+			ANSI(NODIM), tag_info.string, ANSI(DIM),
+			RESET
+		);
 		return 0;
 	}
 
@@ -227,23 +234,25 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 			return 0;
 		}
 
-		/*TODO*/
-		printf( "\33[2;38;5;%hdm"	"<"
-				"\33[22m"			"plist"
-				"\33[m"				" version"
-				"\33[38;5;%hdm"		"="
-				"\33[2;38;5;%hdm"	"\""
-				"\33[;38;5;%hdm"	"%.*s"
-				"\33[2;38;5;%hdm"	"\""
-				"\33[38;5;%hdm"		">"
-				"\33[m",
+		printf( ANSI8("%hd;2" )	"<"
+				"%s"			"plist "
+				"%s"			"version"
+				ANSI8("%hd"	  )	"="
+				ANSI8("%hd;2" )	"\""
+				ANSI8("%hd","")	"%.*s"
+				ANSI8("%hd;2" )	"\""
+				ANSI8("%hd"	  )	">"
+				"%s",
 			PLIST_TAG_INFO[PLT_plist ].tag_col,	// <
-			/*FIXME*/ 14,  /* \e[96m */			// =
+			ANSI(NODIM),						// plist
+			RESET,								// version
+			EQUALS_SIGN_COL,					// =
 			PLIST_TAG_INFO[PLT_string].con_col,	// "
 			PLIST_TAG_INFO[PLT_real	 ].con_col,	// 1.0
 			version_len, version_beg,
 			PLIST_TAG_INFO[PLT_string].con_col,	// "
-			PLIST_TAG_INFO[PLT_plist ].tag_col	// >
+			PLIST_TAG_INFO[PLT_plist ].tag_col,	// >
+			RESET
 		);
 
 		return 0;
@@ -266,11 +275,10 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 			|| tag_type == PLT_string
 		);
 
-		/*TODO*/
-		printf("\33[2;38;5;%hdm<%s\33[22m%s\33[2m>\33[m",
+		printf(	ANSI8("%hd;2") "<%s%s%s%s>" "%s",
 			tag_info.tag_col,
-			is_end ? "/" : "",
-			tag_info.string
+			is_end ? "/" : "", ANSI(NODIM), tag_info.string, ANSI(DIM),
+			RESET
 		);
 
 		// we only want to continue parsing tags that are _opening_ `<data>`/`<string`> tags
@@ -303,12 +311,10 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 		const size_t	  str_cont_len = tag_cls_beg  - str_cont_beg;
 		const char *const str_cont_end = str_cont_beg + str_cont_len;
 
-		/*TODO*/
-		printf(	"\33[38;5;%hdm%.*s"
-				"\33[2;38;5;%hdm</\33[22mstring\33[2m>\33[m",
-			PLIST_TAG_INFO[PLT_string].con_col,
-			(int)str_cont_len, str_cont_beg,
-			DEFAULT_TAG_COL
+		printf(	ANSI8("%hd")	"%.*s"
+				ANSI8("%hd;2")	"</%sstring%s>" "%s",
+			tag_info.con_col, (int)str_cont_len, str_cont_beg,
+			tag_info.tag_col, ANSI(NODIM), ANSI(DIM), RESET
 		);
 
 		/* —————————————————————————————————— */
@@ -327,16 +333,14 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 
 	/* —— <key> —————————————————————————————————————————————————————— */
 
-	/*TODO*/
 	if (tag_type == PLT_key) {
-		printf(	"\33[2;38;5;%hdm<\33[22mkey\33[2m>"
-				"\33[;38;5;%hdm%.*s"
-				"\33[2;38;5;%hdm</\33[22mkey\33[2m>"
-				"\33[m",
-			PLIST_TAG_INFO[PLT_key].con_col,
-			PLIST_TAG_INFO[PLT_key].tag_col,
+		printf(	ANSI8("%hd;2")	"<%skey%s>"
+				ANSI8("%hd","")	"%.*s"
+				ANSI8("%hd;2")	"</%skey%s>" "%s",
+			tag_info.con_col, ANSI(NODIM), ANSI(DIM),
+			tag_info.tag_col,
 			tag_content_len, tag_contents,
-			PLIST_TAG_INFO[PLT_key].con_col
+			tag_info.con_col, ANSI(NODIM), ANSI(DIM), RESET
 		);
 
 		next_is_cont_line = true;
@@ -345,14 +349,12 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 
 	/* —— generic ———————————————————————————————————————————————————— */
 
-	/*TODO*/
-	printf(	"\33[2;38;5;%hdm<\33[22m%s\33[2m>"
-			"\33[;38;5;%hdm%.*s"
-			"\33[2;38;5;%hdm</\33[22m%s\33[2m>"
-			"\33[m",
-		tag_info.tag_col, tag_info.string,
+	printf(	ANSI8("%hd;2")	"<%s%s%s>"
+			ANSI8("%hd","")	"%.*s"
+			ANSI8("%hd;2")	"</%s%s%s>" "%s",
+		tag_info.tag_col, ANSI(NODIM), tag_info.string, ANSI(DIM),
 		tag_info.con_col, tag_content_len, tag_contents,
-		tag_info.tag_col, tag_info.string
+		tag_info.tag_col, ANSI(NODIM), tag_info.string, ANSI(DIM), RESET
 	);
 
 	/* ——————————————————————————————————————————————————————————————— */
