@@ -15,6 +15,9 @@
 #define fnwrite(ptr, nitems) \
 	fwrite((ptr), sizeof((ptr)[0]), (nitems), stdout)
 
+#define writebetween(ptr1, ptr2) \
+	fnwrite(ptr1, (ptr2) - (ptr1))
+
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 static inline PListTagType get_tag_type(size_t *const p_tag_len, const char *const tag_begin) {
@@ -119,8 +122,9 @@ static inline size_t process_data_tag(
 
 	/* —————————————————————————————————— */
 
-	/*r]FIXME  */
-	return (data_end - line) + 1 - STRLEN("</data>") - indent - STRLEN("\n");
+	// this number should point to the newline before `\t</data>`
+	//	it technically represents the number of bytes parsed, but it's easier to think of it as a pointer
+	return (data_end + 1) - (line - 1);
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
@@ -142,23 +146,32 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 
 	// find the first non-space character in `line`
 	const size_t indent = strspn(line, SPACES);
-	const size_t line_len_ni = line_len - indent; // note: "ni" == "no indent"
+	const size_t line_len_ni  = line_len - indent; // note: "ni" == "no indent"
 	const char *const line_ni = line + indent;
 
 	// if the line only contains whitespace, skip it
-	if (line_len_ni == 0 || *line_ni == '\n') return 0;
+	if (line_len_ni == 0 || line_ni[0] == '\n') {
+		debug(INFO, "empty line in plist");
+		return 0;
+	}
 
 	/* ——————————————————————————————————————————————————————————————— */
 
 	const bool is_tag = line_ni[0] == '<';
 	const bool is_end = line_ni[1] == '/';
 
-	// a line that isn't a tag, and isn't part of `<data>`
+	// a line that isn't a tag, and isn't part of a multiline `<data>` or `<string>` construct
 	if (!is_tag) {
 		// debug(ERROR, "\ncompletely unknown line encountered: `%.*s`", (int)line_len, line);
-
 		if (!this_is_cont_line) print_newline(indent);
+
+		#ifdef DEBUG_MODE
+			fputs("\33[1;4;31m", stdout);
+			fnwrite(line_ni, line_len_ni);
+			fputs("\33[m", stdout);
+		#else
 		fnwrite(line_ni, line_len_ni);
+		#endif
 
 		return 0;
 	}
@@ -247,7 +260,7 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 
 	/* ——————————————————————————————————————————————————————————————— */
 
-	const char *const tag_cls_beg = (const char*)memmem(tag_opn_end + 1, LINE_END - tag_opn_end, "</", 2);
+	const char *tag_cls_beg = (const char*)memmem(tag_opn_end + 1, LINE_END - tag_opn_end, "</", 2);
 
 	/* —— multiline —————————————————————————————————————————————————— */
 
@@ -255,22 +268,63 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 	if (tag_cls_beg == NULL) {
 		if (this_is_cont_line) print_newline(indent);
 
+		assert(tag_type == PLT_plist
+			|| tag_type == PLT_array
+			|| tag_type == PLT_dict
+			|| tag_type == PLT_data
+			|| tag_type == PLT_string
+		);
+
 		/*TODO*/
+		//r]FIXME :: this is printing the wrong colours for the `<string>` tag
+		//				I'm probs gonna have to define separate colours for a type's tag and its contents
 		printf("\33[2;38;5;%hhum<%s\33[22m%s\33[2m>\33[m",
 			tag_colour,
 			is_end ? "/" : "",
 			tag_string
 		);
 
+		// we only want to continue parsing tags that are _opening_ `<data>`/`<string`> tags
+		if (is_end || !(tag_type == PLT_string || tag_type == PLT_data)) return 0;
+
 		/* —— <data> ————————————————————————————————————————————————————— */
 
-		// we only want to continue parsing tags that are _opening_ `<data>` tags
-		if (tag_type == PLT_data && !is_end) {
+		if (tag_type == PLT_data) {
 			return process_data_tag(line, indent, line_ni, line_len_ni, LINE_END, BUF_REMAINING, PLIST_END);
 		}
 
+		/* —— <string> (multiline) ——————————————————————————————————————— */
+
+		// the opening `<string>` tag has already been printed
+
+		const char *const str_cont_beg = tag_opn_end + 1;
+
+		tag_cls_beg = memmem(str_cont_beg, PLIST_END - tag_opn_end, "</string>", STRLEN("</string>"));
+
+		if (tag_cls_beg == NULL) {
+			debug(ERROR, "couldn't find closing `</string>` tag");
+			writebetween(str_cont_beg, LINE_END);
+			return 0;
+		}
+
+		/* —————————————————————————————————— */
+
+		assert(str_cont_beg <= tag_cls_beg);
+		const size_t	  str_cont_len = tag_cls_beg  - str_cont_beg;
+		const char *const str_cont_end = str_cont_beg + str_cont_len;
+
+		/*TODO*/
+		printf(	"\33[38;5;%hhum%.*s"
+				"\33[2;38;5;%hhum</\33[22mstring\33[2m>\33[m",
+			PLIST_TAG_COLS[PLT_string],
+			(int)str_cont_len, str_cont_beg,
+			DEFAULT_TAG_COL
+		);
+
+		/* —————————————————————————————————— */
+
 		/// @todo implement parsing of multiline `<string>` tags
-		return 0;
+		return (str_cont_end + STRLEN("</string>")) - LINE_END;
 	}
 
 	/* ——————————————————————————————————————————————————————————————— */
@@ -286,7 +340,7 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 	/*TODO*/
 	if (tag_type == PLT_key) {
 		printf(	"\33[2;34m<\33[22mkey\33[2m>"
-				"\33[;38;5;%hhdm%.*s"
+				"\33[;38;5;%hhum%.*s"
 				"\33[2;34m</\33[22mkey\33[2m>"
 				"\33[m",
 			PLIST_TAG_COLS[PLT_key],
@@ -302,13 +356,13 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 	// 225 = #FFD5FF
 
 	/*TODO*/
-	printf(	"\33[2;38;5;225m<\33[22m%s\33[2m>"
+	printf(	"\33[2;38;5;%hhum<\33[22m%s\33[2m>"
 			"\33[;38;5;%hhum%.*s"
-			"\33[2;38;5;225m</\33[22m%s\33[2m>"
+			"\33[2;38;5;%hhum</\33[22m%s\33[2m>"
 			"\33[m",
-		tag_string,
+		DEFAULT_TAG_COL, tag_string,
 		tag_colour, tag_content_len, tag_contents,
-		tag_string
+		DEFAULT_TAG_COL, tag_string
 	);
 
 	/* ——————————————————————————————————————————————————————————————— */
@@ -326,15 +380,21 @@ const char *format_plist(const char *const plist, const size_t pl_len) {
 
 	/* ——————————————————————————————————————————————————————————————— */
 
+	// puts(plist);
+
 	const char *line_beg = plist;
 	const char *line_end = plist;
 
 	while (( line_end = memchr(line_beg, '\n', PL_END - (line_end + 1)) )) {
-		const size_t offset = process_line(line_beg, line_end - line_beg, PL_END);
-		line_beg = line_end + 1 + offset;
+		const size_t line_len = line_end - line_beg;
+		const size_t offset = process_line(line_beg, line_len, PL_END);
+
+		line_beg = line_end + offset + STRLEN("\n");
 	}
 
+	// if the last line doesn't end in a newline, then make sure the rest of the buffer has been processed
 	process_line(line_beg, PL_END - line_beg, PL_END);
+	putchar('\n');
 
 	/* ——————————————————————————————————————————————————————————————— */
 

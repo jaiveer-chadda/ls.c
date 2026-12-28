@@ -53,6 +53,8 @@ static const char PLIST_TAG_STRS[PLT_COUNT + 1][PL_TAG_MAXLEN + 1] = {
 static const size_t PLIST_TAG_LENS[PLT_COUNT] = { PLIST_TYPE_TABLE };
 #undef X
 
+#define DEFAULT_TAG_COL ((uint8_t)225U)	// ›FFD5FF
+
 static const uint8_t PLIST_TAG_COLS[PLT_COUNT + 1] = {
 	[PLT_plist	] =	 13	, // \e[095m
 	[PLT_array	] =	 11	, // \e[093m
