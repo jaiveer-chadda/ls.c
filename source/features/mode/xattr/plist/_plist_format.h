@@ -1,4 +1,4 @@
-/// @file features/mode/xattr/_plist-format.h
+/// @file features/mode/xattr/plist/_plist_format.h
 
 #ifndef PLIST_FORMAT_H_
 #define PLIST_FORMAT_H_

@@ -1,4 +1,4 @@
-/// @file features/mode/xattr/plist-format.c
+/// @file features/mode/xattr/plist/plist-format.c
 
 #include <stdio.h>
 #include <string.h>
@@ -8,7 +8,7 @@
 #include "debugging.h"
 #include "strbuilder.h"
 
-#include "_plist-format.h"
+#include "_plist_format.h"
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
@@ -170,7 +170,7 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 			fnwrite(line_ni, line_len_ni);
 			fputs("\33[m", stdout);
 		#else
-		fnwrite(line_ni, line_len_ni);
+			fnwrite(line_ni, line_len_ni);
 		#endif
 
 		return 0;
@@ -379,8 +379,6 @@ const char *format_plist(const char *const plist, const size_t pl_len) {
 	const char *const PL_END = plist + pl_len;
 
 	/* ——————————————————————————————————————————————————————————————— */
-
-	// puts(plist);
 
 	const char *line_beg = plist;
 	const char *line_end = plist;

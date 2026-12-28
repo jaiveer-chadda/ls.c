@@ -1,10 +1,10 @@
-/// @file features/mode/xattr/plist.c
+/// @file features/mode/xattr/plist/plist.c
 
 #include <string.h>
 #include <CoreFoundation/CoreFoundation.h>
 
-#include "_xattr.h"
 #include "malloc.h"
+#include "../_xattr.h"
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
