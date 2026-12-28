@@ -15,14 +15,11 @@
 #define fnwrite(ptr, nitems) \
 	fwrite((ptr), sizeof((ptr)[0]), (nitems), stdout)
 
-#define writebetween(ptr1, ptr2) \
-	fnwrite(ptr1, (ptr2) - (ptr1))
-
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-static inline PListTagType get_tag_type(size_t *const p_tag_len, const char *const tag_begin) {
-	#define X(type) \
-		if (memcmp(tag_begin, (#type), ( *p_tag_len = PLIST_TAG_LENS[PLT_##type] )) == 0) return (PLT_##type);
+static inline PLTagType get_tag_type(size_t *const p_tag_len, const char *const tag_begin) {
+	#define X(type, ...) \
+		if (memcmp(tag_begin, (#type), ( *p_tag_len = STRLEN(#type) )) == 0) return (PLT_##type);
 	PLIST_TYPE_TABLE
 	#undef X
 
@@ -165,7 +162,7 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 		if (!this_is_cont_line) print_newline(indent);
 
 		#ifdef DEBUG_MODE
-			printf("\33[1;4;38;5;%hdm", PLIST_TAG_COLS[PLT_UNKNOWN].content);
+			printf("\33[1;4;38;5;%hdm", PLIST_TAG_INFO[PLT_UNKNOWN].con_col);
 			fnwrite(line_ni, line_len_ni);
 			fputs("\33[m", stdout);
 		#else
@@ -180,14 +177,9 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 	const char *const tag_opn_beg = line_ni + 1 + is_end;
 
 	size_t tag_len = 0;
-	const PListTagType tag_type = get_tag_type(&tag_len, tag_opn_beg);
-
+	const PLTagType tag_type = get_tag_type(&tag_len, tag_opn_beg);
+	const PLTagInfo tag_info = PLIST_TAG_INFO[tag_type];
 	if (tag_type == PLT_UNKNOWN || tag_len == 0) { /*TEMP*/ debug(WARNING, ""); return 0; }
-
-	/* ——————————————————————————————————————————————————————————————— */
-
-	const char *const  tag_string = PLIST_TAG_STRS[tag_type];
-	const PLColourPair tag_colour = PLIST_TAG_COLS[tag_type];
 
 	/* ——————————————————————————————————————————————————————————————— */
 
@@ -201,7 +193,7 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 	if (tag_opn_beg[tag_len] == '/' && tag_opn_beg[tag_len + 1] == '>') {
 		assert(&tag_opn_beg[tag_len + 2] == LINE_END);
 
-		printf("\33[2;38;5;%hdm<\33[22m%s\33[2m/>\33[m", tag_colour.content, tag_string);
+		printf("\33[2;38;5;%hdm<\33[22m%s\33[2m/>\33[m", tag_info.con_col, tag_info.string);
 		return 0;
 	}
 
@@ -239,19 +231,19 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 		printf( "\33[2;38;5;%hdm"	"<"
 				"\33[22m"			"plist"
 				"\33[m"				" version"
-				"\33[38;5;%hdm"	"="
+				"\33[38;5;%hdm"		"="
 				"\33[2;38;5;%hdm"	"\""
 				"\33[;38;5;%hdm"	"%.*s"
 				"\33[2;38;5;%hdm"	"\""
-				"\33[38;5;%hdm"	">"
+				"\33[38;5;%hdm"		">"
 				"\33[m",
-			PLIST_TAG_COLS[PLT_plist ].tag,		// <
-			/*r]FIXME  */ 14,  /* \e[96m */		// =
-			PLIST_TAG_COLS[PLT_string].content,	// "
-			PLIST_TAG_COLS[PLT_real	 ].content,	// 1.0
+			PLIST_TAG_INFO[PLT_plist ].tag_col,	// <
+			/*FIXME*/ 14,  /* \e[96m */			// =
+			PLIST_TAG_INFO[PLT_string].con_col,	// "
+			PLIST_TAG_INFO[PLT_real	 ].con_col,	// 1.0
 			version_len, version_beg,
-			PLIST_TAG_COLS[PLT_string].content,	// "
-			PLIST_TAG_COLS[PLT_plist ].tag		// >
+			PLIST_TAG_INFO[PLT_string].con_col,	// "
+			PLIST_TAG_INFO[PLT_plist ].tag_col	// >
 		);
 
 		return 0;
@@ -276,9 +268,9 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 
 		/*TODO*/
 		printf("\33[2;38;5;%hdm<%s\33[22m%s\33[2m>\33[m",
-			tag_colour.tag,
+			tag_info.tag_col,
 			is_end ? "/" : "",
-			tag_string
+			tag_info.string
 		);
 
 		// we only want to continue parsing tags that are _opening_ `<data>`/`<string`> tags
@@ -300,7 +292,8 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 
 		if (tag_cls_beg == NULL) {
 			debug(ERROR, "couldn't find closing `</string>` tag");
-			writebetween(str_cont_beg, LINE_END);
+			// print everything between `str_cont_beg` (inclusive) and `LINE_END` (exclusive)
+			fnwrite(str_cont_beg, LINE_END - str_cont_beg);
 			return 0;
 		}
 
@@ -313,7 +306,7 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 		/*TODO*/
 		printf(	"\33[38;5;%hdm%.*s"
 				"\33[2;38;5;%hdm</\33[22mstring\33[2m>\33[m",
-			PLIST_TAG_COLS[PLT_string].content,
+			PLIST_TAG_INFO[PLT_string].con_col,
 			(int)str_cont_len, str_cont_beg,
 			DEFAULT_TAG_COL
 		);
@@ -336,12 +329,14 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 
 	/*TODO*/
 	if (tag_type == PLT_key) {
-		printf(	"\33[2;34m<\33[22mkey\33[2m>"
+		printf(	"\33[2;38;5;%hdm<\33[22mkey\33[2m>"
 				"\33[;38;5;%hdm%.*s"
-				"\33[2;34m</\33[22mkey\33[2m>"
+				"\33[2;38;5;%hdm</\33[22mkey\33[2m>"
 				"\33[m",
-			PLIST_TAG_COLS[PLT_key].tag,
-			tag_content_len, tag_contents
+			PLIST_TAG_INFO[PLT_key].con_col,
+			PLIST_TAG_INFO[PLT_key].tag_col,
+			tag_content_len, tag_contents,
+			PLIST_TAG_INFO[PLT_key].con_col
 		);
 
 		next_is_cont_line = true;
@@ -350,16 +345,14 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 
 	/* —— generic ———————————————————————————————————————————————————— */
 
-	// 225 = #FFD5FF
-
 	/*TODO*/
 	printf(	"\33[2;38;5;%hdm<\33[22m%s\33[2m>"
 			"\33[;38;5;%hdm%.*s"
 			"\33[2;38;5;%hdm</\33[22m%s\33[2m>"
 			"\33[m",
-		tag_colour.tag, tag_string,
-		tag_colour.content, tag_content_len, tag_contents,
-		tag_colour.tag, tag_string
+		tag_info.tag_col, tag_info.string,
+		tag_info.con_col, tag_content_len, tag_contents,
+		tag_info.tag_col, tag_info.string
 	);
 
 	/* ——————————————————————————————————————————————————————————————— */
