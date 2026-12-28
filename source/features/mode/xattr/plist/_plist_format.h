@@ -32,7 +32,7 @@
 	X( plist	,	13 , NONE ) /* \e[095m */ \
 	X( array	,	11 , NONE ) /* \e[093m */ \
 	X( dict		,	 9 , NONE ) /* \e[091m */ \
-	X( key		,	12 ,	4 ) /* \e[094m */ \
+	X( key		,	 4 ,   12 ) /* \e[094m */ \
 	\
 	X( data		,	 5 , NONE ) /* \e[035m */ \
 	X( date		, DFLT ,	4 ) /* \e[034m */ \

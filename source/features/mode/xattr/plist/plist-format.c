@@ -44,6 +44,73 @@ static inline void print_newline(const size_t indent) {
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+typedef enum PLTagOptions {
+	PRINT_OPEN_TAG = 1, PRINT_CLOSE_TAG	 = 2, PRINT_BOTH_TAGS = (PRINT_OPEN_TAG | PRINT_CLOSE_TAG),
+	PRINT_SELF_TAG = 4, PRINT_PLIST_OPEN = 5,
+} PLTagOptions;
+
+/* ——————————————————————————————————————————————————————————————— */
+
+static inline void print_tag(
+	const PLTagInfo info, const char *const content, const size_t content_len, const PLTagOptions tag_opts
+) {
+	switch (tag_opts) {
+
+		/* ——————————————————————————————————————————————————————————————— */
+
+		case PRINT_SELF_TAG: {
+			assert(content == NULL && content_len == 0);
+			printf(ANSI8("%hd;2") "<%s%s%s/>", info.con_col, ANSI(NODIM), info.string, ANSI(DIM));
+			break;
+		}
+
+		/* ——————————————————————————————————————————————————————————————— */
+
+		/*TODO*/ // simplify this
+		case PRINT_PLIST_OPEN: {
+			printf(	ANSI8("%hd;2" )	"<"
+					"%s"			"plist "
+					"%s"			"version"
+					ANSI8("%hd"	  )	"="
+					ANSI8("%hd;2" )	"\""
+					ANSI8("%hd","")	"%.*s"
+					ANSI8("%hd;2" )	"\""
+					ANSI8("%hd"	  )	">",
+				info.tag_col,						// <
+				ANSI(NODIM),						// plist
+				RESET,								// version
+				EQUALS_SIGN_COL,					// =
+				PLIST_TAG_INFO[PLT_string].con_col,	// "
+				PLIST_TAG_INFO[PLT_real	 ].con_col,	// 1.0
+				(int)content_len, content,
+				PLIST_TAG_INFO[PLT_string].con_col,	// "
+				info.tag_col						// >
+			);
+			break;
+		}
+
+		/* ——————————————————————————————————————————————————————————————— */
+
+		default: {
+			const bool
+				do_open	 = tag_opts & PRINT_OPEN_TAG,
+				do_close = tag_opts & PRINT_CLOSE_TAG,
+				do_cont	 = content != NULL && content_len != 0;
+
+			if (do_open	) printf(ANSI8("%hd;2" ) "<%s%s%s>"	, info.tag_col, ANSI(NODIM), info.string, ANSI(DIM));
+			if (do_cont	) printf(ANSI8("%hd","") "%.*s"		, info.con_col, (int)content_len, content);
+			if (do_close) printf(ANSI8("%hd;2" ) "</%s%s%s>", info.tag_col, ANSI(NODIM), info.string, ANSI(DIM));
+
+			break;
+		}
+	}
+
+	/* ——————————————————————————————————————————————————————————————— */
+
+	fputs(RESET, stdout);
+}
+
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 static inline size_t process_data_tag(
@@ -125,6 +192,7 @@ static inline size_t process_data_tag(
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 static inline size_t process_line(const char *const line, const size_t line_len, const char *const PLIST_END) {
 
@@ -194,13 +262,8 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 	// note: this can technically also be any other tag type, but it's _usually_ true/false
 
 	if (tag_opn_beg[tag_len] == '/' && tag_opn_beg[tag_len + 1] == '>') {
-		assert(&tag_opn_beg[tag_len + 2] == LINE_END);
-
-		printf(ANSI8("%hd;2") "<%s%s%s/>" "%s",
-			tag_info.con_col,
-			ANSI(NODIM), tag_info.string, ANSI(DIM),
-			RESET
-		);
+		assert(&tag_opn_beg[tag_len + 2] == LINE_END, "the entire line should consist of only this tag");
+		print_tag(tag_info, NULL, 0, PRINT_SELF_TAG);
 		return 0;
 	}
 
@@ -213,7 +276,7 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 	if (*tag_opn_end != '>') { // likely `<plist version="1.0">`
 		assert(!this_is_cont_line);
 
-		// completely unknown tag format
+		// if it isn't `<plist version=...`, it's a completely unknown tag format
 		if (memcmp(&tag_opn_beg[tag_len], " version=\"", STRLEN(" version=\"")) != 0) {
 			debug(WARNING, "unknown tag format");
 			fnwrite(line_ni, line_len_ni);
@@ -234,27 +297,7 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 			return 0;
 		}
 
-		printf( ANSI8("%hd;2" )	"<"
-				"%s"			"plist "
-				"%s"			"version"
-				ANSI8("%hd"	  )	"="
-				ANSI8("%hd;2" )	"\""
-				ANSI8("%hd","")	"%.*s"
-				ANSI8("%hd;2" )	"\""
-				ANSI8("%hd"	  )	">"
-				"%s",
-			PLIST_TAG_INFO[PLT_plist ].tag_col,	// <
-			ANSI(NODIM),						// plist
-			RESET,								// version
-			EQUALS_SIGN_COL,					// =
-			PLIST_TAG_INFO[PLT_string].con_col,	// "
-			PLIST_TAG_INFO[PLT_real	 ].con_col,	// 1.0
-			version_len, version_beg,
-			PLIST_TAG_INFO[PLT_string].con_col,	// "
-			PLIST_TAG_INFO[PLT_plist ].tag_col,	// >
-			RESET
-		);
-
+		print_tag(tag_info, version_beg, version_len, PRINT_PLIST_OPEN);
 		return 0;
 	}
 
@@ -275,11 +318,7 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 			|| tag_type == PLT_string
 		);
 
-		printf(	ANSI8("%hd;2") "<%s%s%s%s>" "%s",
-			tag_info.tag_col,
-			is_end ? "/" : "", ANSI(NODIM), tag_info.string, ANSI(DIM),
-			RESET
-		);
+		print_tag(tag_info, NULL, 0, is_end ? PRINT_CLOSE_TAG : PRINT_OPEN_TAG);
 
 		// we only want to continue parsing tags that are _opening_ `<data>`/`<string`> tags
 		if (is_end || !(tag_type == PLT_string || tag_type == PLT_data)) return 0;
@@ -308,14 +347,11 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 		/* —————————————————————————————————— */
 
 		assert(str_cont_beg <= tag_cls_beg);
+
 		const size_t	  str_cont_len = tag_cls_beg  - str_cont_beg;
 		const char *const str_cont_end = str_cont_beg + str_cont_len;
 
-		printf(	ANSI8("%hd")	"%.*s"
-				ANSI8("%hd;2")	"</%sstring%s>" "%s",
-			tag_info.con_col, (int)str_cont_len, str_cont_beg,
-			tag_info.tag_col, ANSI(NODIM), ANSI(DIM), RESET
-		);
+		print_tag(tag_info, str_cont_beg, str_cont_len, PRINT_CLOSE_TAG);
 
 		/* —————————————————————————————————— */
 
@@ -331,34 +367,13 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 	const char *const tag_contents = tag_opn_end + 1;
 	const int tag_content_len = tag_cls_beg - tag_contents;
 
-	/* —— <key> —————————————————————————————————————————————————————— */
-
-	if (tag_type == PLT_key) {
-		printf(	ANSI8("%hd;2")	"<%skey%s>"
-				ANSI8("%hd","")	"%.*s"
-				ANSI8("%hd;2")	"</%skey%s>" "%s",
-			tag_info.con_col, ANSI(NODIM), ANSI(DIM),
-			tag_info.tag_col,
-			tag_content_len, tag_contents,
-			tag_info.con_col, ANSI(NODIM), ANSI(DIM), RESET
-		);
-
-		next_is_cont_line = true;
-		return 0;
-	}
-
 	/* —— generic ———————————————————————————————————————————————————— */
 
-	printf(	ANSI8("%hd;2")	"<%s%s%s>"
-			ANSI8("%hd","")	"%.*s"
-			ANSI8("%hd;2")	"</%s%s%s>" "%s",
-		tag_info.tag_col, ANSI(NODIM), tag_info.string, ANSI(DIM),
-		tag_info.con_col, tag_content_len, tag_contents,
-		tag_info.tag_col, ANSI(NODIM), tag_info.string, ANSI(DIM), RESET
-	);
+	print_tag(tag_info, tag_contents, tag_content_len, PRINT_BOTH_TAGS);
 
 	/* ——————————————————————————————————————————————————————————————— */
 
+	if (tag_type == PLT_key) next_is_cont_line = true;
 	return 0;
 }
 
