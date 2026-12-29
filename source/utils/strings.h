@@ -15,7 +15,7 @@
 bool is_valid_utf8(const void *const data, const size_t len);
 bool strends(const char *const inp, const char *const end);
 void fputchars(const char chr, const size_t n, FILE *const file);
-const char *getspaces(const size_t n);
+const char *getspaces(const uint8_t n);
 
 #define	fputspaces(	 n,f) fputchars(' ', (n), (f)	)
 #define	 putspaces(	 n	) fputchars(' ', (n), stdout)

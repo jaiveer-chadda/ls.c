@@ -3,8 +3,11 @@
 #include <stddef.h>
 #include <string.h>
 #include <CoreFoundation/CoreFoundation.h>
+#undef assert
+#undef static_assert
 
 #include "strings.h"
+#include "debugging.h"
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
@@ -69,14 +72,16 @@ bool is_valid_utf8(const void *const data, const size_t len) {
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-const char *getspaces(const size_t n) {
-	static char SPACES[256] = {0};
-	static const size_t SP_COUNT = sizeof(SPACES) - 1;
+const char *getspaces(const uint8_t n) {
+	static char SPACES[UINT8_MAX + 1] = {0};
+	static const uint8_t SP_COUNT = sizeof(SPACES) - 1;
 
 	if (SPACES[0] == '\0') memset(SPACES, ' ', SP_COUNT);
 
-	if (n <= SP_COUNT) return SPACES + SP_COUNT - n;
-	return NULL;
+	/* —————————————————————————————————— */
+
+	assert(n <= SP_COUNT);
+	return SPACES + SP_COUNT - n;
 }
 
 void fputchars(const char chr, const size_t n, FILE *const file) {
