@@ -66,7 +66,7 @@ static inline void add_newline(StringBuilder sb, const size_t indent) {
 		sb_memset(sb, ' ', INDENT_SIZE - 1);
 	}
 
-	sb_addlit(sb, RESET);
+	if (DO_COLOUR()) sb_addlit(sb, RESET);
 }
 
 /* ── ── add_tag() ── ────────────────────────────────────────────────────────────────────────────────────────────── */
@@ -103,7 +103,7 @@ static inline void add_tag(StringBuilder sb,
 				return;
 			}
 
-			sb_printf(sb, ANSI8("%hd;2") "<%s%s%s/>", info.con_col, ANSI(NODIM), info.string, ANSI(DIM));
+			sb_printf(sb, ANSI8("%hd;2") "<%s%s%s/>", info.tag_col, ANSI(NODIM), info.string, ANSI(DIM));
 			break;
 		}
 
@@ -543,15 +543,10 @@ const char *format_plist(const char *const plist, const size_t pl_len) {
 
 	// if the last line doesn't end in a newline, then make sure the rest of the buffer has been processed
 	process_line(sb, line_beg, PL_END - line_beg, PL_END);
-	efree(plist);
 
 	/* —— cleanup & return ——————————————————————————————————————————— */
 
-	sb_addchr(sb, '\n');
-
-	/*TEMP*/ sb_putsf(sb);
-	/*TEMP*/ return NULL;
-
+	efree(plist);
 	return sb_strdup(sb);
 }
 

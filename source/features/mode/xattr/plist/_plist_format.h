@@ -20,7 +20,12 @@
 #define ESCAPE_SEQ_COL	((int16_t) 12U)	// \e[094m
 
 #define DFLT	DEFAULT_TAG_COL
-#define NONE	-1
+
+#ifdef DEBUG_MODE
+#	define NONE 52	/* ›690000 */
+#else
+#	define NONE -1
+#endif
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
@@ -35,8 +40,8 @@
 	X( data		,	 5 , NONE ) /* \e[035m */ \
 	X( date		, DFLT ,	4 ) /* \e[034m */ \
 	X( real		, DFLT ,  216 ) /* ›FFAB81 */ \
-	X( true		, NONE ,	2 ) /* \e[032m */ \
-	X( false	, NONE ,	1 ) /* \e[031m */ \
+	X( true		,	 2 , NONE ) /* \e[032m */ \
+	X( false	,	 1 , NONE ) /* \e[031m */ \
 	X( string	, DFLT ,   10 ) /* \e[092m */ \
 	X( integer	, DFLT ,  216 ) /* ›FFAB81 */ \
 /**/
