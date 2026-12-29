@@ -216,7 +216,11 @@ hex_esc:
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 /* —— parseByte() —————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-__attribute__((no_sanitize("unsigned-integer-overflow"))) // see [note: `b_read`]
+#define SAFE_DECREMENT_SIZE(var) ((var) = (((var) == 0) ? SIZE_MAX : ((var) - 1)))
+#define SAFE_INCREMENT_SIZE(var) ((var) = (((var) == SIZE_MAX) ? 0 : ((var) + 1)))
+
+/* ——————————————————————————————————————————————————————————————— */
+
 enum ParsingState parseByte(
 	char linebuf[BUFSIZE], char patbuf[BUFSIZE], size_t *const pat_raw_len, size_t *const pat_trim_len,
 	size_t *const b_read, uwchar_t *const icon, const enum ParsingState state, const char **const error_msg
@@ -245,8 +249,8 @@ enum ParsingState parseByte(
 					// note: `b_read` may underflow to -1 (i.e. SIZE_MAX), however, this is intentional,
 					//		as, even if it _does_ underflow, it will be incremented by the `for (b_read = 0; ...`
 					//		loop immediately afterwards
-					(*b_read)--;				// un-consume this character
-					return STATE_PATTERN_READ;	// re-parse this char with the `STATE_PATTERN_READ` state set
+					SAFE_DECREMENT_SIZE(*b_read);	// un-consume this character (basically the same as `(*b_read)--`)
+					return STATE_PATTERN_READ;		// re-parse this char with the `STATE_PATTERN_READ` state set
 				}
 			}
 
@@ -372,7 +376,6 @@ enum ParsingState parseByte(
 #define PRINT_CONFIG_ERROR(fmt, ...) \
 	fprintf(stderr, ("%s: " fmt "\n"), argv0 __VA_OPT__(, __VA_ARGS__));
 
-__attribute__((no_sanitize("unsigned-integer-overflow"))) // see [note: `b_read`] in `parseByte()`
 bool readIconConfigFile(const char *const config_path) {
 
 	FILE *const config_file = fopen(config_path, "r");
@@ -407,7 +410,7 @@ bool readIconConfigFile(const char *const config_path) {
 
 		/// Number of bytes read.
 		size_t b_read;
-		for (b_read = 0; linebuf[b_read] != '\n' && linebuf[b_read] != '\0'; b_read++) {
+		for (b_read = 0; linebuf[b_read] != '\n' && linebuf[b_read] != '\0'; SAFE_INCREMENT_SIZE(b_read)) {
 			#if TRACE_ICON_PARSING
 				const char chr_to_parse = linebuf[b_read];
 				const size_t bytes_before = b_read;

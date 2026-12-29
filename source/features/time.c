@@ -122,7 +122,6 @@ static struct tm prev_month	; /** A `struct tm` object representing the time one
 
 /* —— initTime() ——————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-__attribute__((no_sanitize("unsigned-integer-overflow")))
 static inline bool initTime(void) {
 	static bool time_initialised  = false;
 	static bool time_init_success = false;
