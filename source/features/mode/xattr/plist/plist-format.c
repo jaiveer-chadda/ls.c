@@ -11,7 +11,7 @@
 
 #include "_plist_format.h"
 
-/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+/* ── ── get_tag_type() ── ───────────────────────────────────────────────────────────────────────────────────────── */
 
 static inline PLTagType get_tag_type(size_t *const p_tag_len, const char *const tag_begin) {
 	#define X(type, ...) \
@@ -23,13 +23,13 @@ static inline PLTagType get_tag_type(size_t *const p_tag_len, const char *const 
 	return PLT_UNKNOWN;
 }
 
-/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+/* ── ── add_newline() ── ────────────────────────────────────────────────────────────────────────────────────────── */
 
 static inline void add_newline(StringBuilder sb, const size_t indent) {
 	sb_printf(sb, "\n%*s", (int)(indent * INDENT_SIZE), "");
 }
 
-/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+/* ── ── add_tag() ── ────────────────────────────────────────────────────────────────────────────────────────────── */
 
 typedef enum PLTagOptions {
 	PRINT_OPEN_TAG = 1, PRINT_CLOSE_TAG	 = 2, PRINT_BOTH_TAGS = (PRINT_OPEN_TAG | PRINT_CLOSE_TAG),
@@ -51,7 +51,7 @@ static inline void add_tag(StringBuilder sb,
 
 	switch (tag_opts) {
 
-		/* ——————————————————————————————————————————————————————————————— */
+		/* —— self closing <tag/> ———————————————————————————————————————— */
 
 		case PRINT_SELF_TAG: {
 			assert(content == NULL && content_len == 0);
@@ -67,7 +67,7 @@ static inline void add_tag(StringBuilder sb,
 			break;
 		}
 
-		/* ——————————————————————————————————————————————————————————————— */
+		/* —— opening <plist> tag ———————————————————————————————————————— */
 
 		case PRINT_PLIST_OPEN: {
 			if (!DO_COLOUR()) {
@@ -101,7 +101,7 @@ static inline void add_tag(StringBuilder sb,
 			break;
 		}
 
-		/* ——————————————————————————————————————————————————————————————— */
+		/* —— generic / all other tags ——————————————————————————————————— */
 
 		default: {
 			const bool
@@ -125,14 +125,14 @@ static inline void add_tag(StringBuilder sb,
 		}
 	}
 
-	/* ——————————————————————————————————————————————————————————————— */
+	/* —— reset colour & return —————————————————————————————————————— */
 
 	assert(DO_COLOUR(), "by the time we get here, all non-colour paths should have returned");
 	// always print a reset sequence after any coloured tag
 	sb_addlit(sb, RESET);
 }
 
-/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+/* ── ── process_data_tag() ── ───────────────────────────────────────────────────────────────────────────────────── */
 
 static inline size_t process_data_tag(
 	StringBuilder main_sb,
@@ -142,6 +142,8 @@ static inline size_t process_data_tag(
 ) {
 	assert(line_len_ni == STRLEN("<data>"));
 	assert(memcmp(line_ni, "<data>", line_len_ni) == 0);
+
+	/* —— find tag boundaries ———————————————————————————————————————— */
 
 	// the `<data>` tag's contents begin at `LINE_END`,
 	//	and we have `BUF_REMAINING` bytes from the end of `<data>` to the end of the (entire) buffer
@@ -153,7 +155,7 @@ static inline size_t process_data_tag(
 	const char *const data_begin = LINE_END + strspn(LINE_END, IFS);
 	assert(*data_begin != '\0');
 
-	/* —————————————————————————————————— */
+	/* —— find content boundaries ———————————————————————————————————— */
 
 	// find the first character before `</data>` that isn't whitespace
 	const char *chr = data_cls_tag;
@@ -165,7 +167,7 @@ static inline size_t process_data_tag(
 	const size_t data_len = data_end - data_begin;
 	assert(data_len != 0);
 
-	/* —————————————————————————————————— */
+	/* —— collect contents into buffer ——————————————————————————————— */
 
 	const char *data_line_beg = data_begin;
 	const char *data_line_end = NULL;
@@ -184,7 +186,7 @@ static inline size_t process_data_tag(
 		data_line_beg = data_line_end + STRLEN("\n") + indent;
 	}
 
-	/* —————————————————————————————————— */
+	/* —— parse & format data ———————————————————————————————————————— */
 
 	const size_t raw_data_len  = sb_length(data_sb);
 	const char *const raw_data = sb_strptr(data_sb);
@@ -204,9 +206,9 @@ static inline size_t process_data_tag(
 		sb_addstr(main_sb, line_begin, bytes_to_print);
 	}
 
-	sb_free(data_sb);
+	/* —— cleanup & return ——————————————————————————————————————————— */
 
-	/* —————————————————————————————————— */
+	sb_free(data_sb);
 
 	// this number should point to the newline before `\t</data>`
 	//	it technically represents the number of bytes parsed, but it's easier to think of it as a pointer
@@ -214,7 +216,7 @@ static inline size_t process_data_tag(
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
-/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+/* ── ── process_line() ── ───────────────────────────────────────────────────────────────────────────────────────── */
 
 static inline size_t process_line(
 	StringBuilder sb, const char *const line, const size_t line_len, const char *const PLIST_END
@@ -222,16 +224,17 @@ static inline size_t process_line(
 
 	static bool next_is_cont_line = false;
 	const  bool this_is_cont_line = next_is_cont_line;
+
 	next_is_cont_line = false;
 
-	/* ——————————————————————————————————————————————————————————————— */
+	/* —— set line constants ————————————————————————————————————————— */
 
 	if (line_len == 0) return 0;
 
 	const char *const LINE_END = line + line_len;
 	const size_t BUF_REMAINING = PLIST_END - LINE_END;
 
-	/* ——————————————————————————————————————————————————————————————— */
+	/* —— strip indent from line ————————————————————————————————————— */
 
 	// find the first non-space character in `line`
 	const size_t indent = strspn(line, SPACES);
@@ -244,7 +247,7 @@ static inline size_t process_line(
 		return 0;
 	}
 
-	/* ——————————————————————————————————————————————————————————————— */
+	/* —— error - no tag found ——————————————————————————————————————— */
 
 	const bool is_tag = line_ni[0] == '<';
 	const bool is_end = line_ni[1] == '/';
@@ -265,7 +268,7 @@ static inline size_t process_line(
 		return 0;
 	}
 
-	/* ——————————————————————————————————————————————————————————————— */
+	/* —— determine tag type ————————————————————————————————————————— */
 
 	const char *const tag_opn_beg = line_ni + 1 + is_end;
 
@@ -277,7 +280,7 @@ static inline size_t process_line(
 		return 0;
 	}
 
-	/* ——————————————————————————————————————————————————————————————— */
+	/* —— add pre-tag padding ———————————————————————————————————————— */
 
 	if (!this_is_cont_line) add_newline(sb, indent);
 	else sb_addchr(sb, ' ');
@@ -295,12 +298,11 @@ static inline size_t process_line(
 
 	/* ——————————————————————————————————————————————————————————————— */
 
-	const char *const tag_opn_end = &tag_opn_beg[tag_len];
+	const char *const tag_opn_end = tag_opn_beg + tag_len;
 
 	/* —— non-standard tag ——————————————————————————————————————————— */
 
 	if (*tag_opn_end != '>') { // likely `<plist version="1.0">`
-		assert(!this_is_cont_line);
 
 		// if it isn't `<plist version=...`, it's a completely unknown tag format
 		if (memcmp(&tag_opn_beg[tag_len], " version=\"", STRLEN(" version=\"")) != 0) {
@@ -311,6 +313,8 @@ static inline size_t process_line(
 		}
 
 		/* —— <plist> ——————————————————————— */
+
+		assert(!this_is_cont_line);
 
 		const char *const version_beg = &tag_opn_beg[tag_len + STRLEN(" version=\"")];
 		const char *const version_end = strchr(version_beg, '"');
@@ -340,6 +344,8 @@ static inline size_t process_line(
 			"we should never be able to naturally encounter a closing `</string>` tag on its own"
 		);
 
+		/* —— get string bounds —————————————————————————————————————————— */
+
 		const char *const str_cont_beg = tag_opn_end + 1;
 
 		// find the closing `</string>` tag, no matter which line it's on
@@ -361,7 +367,7 @@ static inline size_t process_line(
 
 		const size_t return_value = (str_cont_end + STRLEN("</string>")) - LINE_END;
 
-		/* —————————————————————————————————— */
+		/* —— add newline & opening tag —————————————————————————————————— */
 
 		// if no newline has been printed, && the string contains a newline,
 		//	then print a newline with indentation
@@ -369,21 +375,21 @@ static inline size_t process_line(
 			add_newline(sb, indent);
 		add_tag(sb, tag_type, NULL, 0, PRINT_OPEN_TAG); // print the opening `<string>` tag
 
-		/* —————————————————————————————————— */
+		/* ——————————————————————————————————————————————————————————————— */
 
 		// figure out if there are any `&esc;` escape sequences in the string
 		const char *esc_beg = memchr(str_cont_beg, '&', str_cont_len);
 
-		/* —————————————————————————————————— */
+		/* —— return - no escape in string ——————————————————————————————— */
 
+		// if there aren't any escapes, or we're not printing in colour,
+		//	then just print the string's contents & closing tag as normal
 		if (esc_beg == NULL || !DO_COLOUR()) {
-			// if there aren't any escapes, or we're not printing in colour,
-			//	then just print the string's contents & closing tag as normal
 			add_tag(sb, tag_type, str_cont_beg, str_cont_len, PRINT_CLOSE_TAG);
 			return return_value;
 		}
 
-		/* —————————————————————————————————— */
+		/* —— find & colour escapes —————————————————————————————————————— */
 
 		// otherwise, find, highlight, and colour the escape sequences
 		const char *esc_end = str_cont_beg;
@@ -422,10 +428,10 @@ static inline size_t process_line(
 			);
 		}
 
+		/* —— add closing tag & return ——————————————————————————————————— */
+
 		// finally, print the closing `</string>` tag
 		add_tag(sb, tag_type, NULL, 0, PRINT_CLOSE_TAG);
-
-		/* —————————————————————————————————— */
 
 		return return_value;
 	}
@@ -454,7 +460,7 @@ static inline size_t process_line(
 		}
 	}
 
-	/* ——————————————————————————————————————————————————————————————— */
+	/* —— determine tag bounds ——————————————————————————————————————— */
 
 	assert(*(tag_cls_beg + STRLEN("</")	 + tag_len)	== '>');
 	assert(	 tag_cls_beg + STRLEN("</>") + tag_len	== LINE_END);
@@ -462,18 +468,18 @@ static inline size_t process_line(
 	const char *const tag_contents = tag_opn_end + 1;
 	const int tag_content_len = tag_cls_beg - tag_contents;
 
-	/* —— generic ———————————————————————————————————————————————————— */
+	/* —— <generic> —————————————————————————————————————————————————— */
 
 	add_tag(sb, tag_type, tag_contents, tag_content_len, PRINT_BOTH_TAGS);
 
-	/* ——————————————————————————————————————————————————————————————— */
+	/* —— cleanup & return ——————————————————————————————————————————— */
 
 	if (tag_type == PLT_key) next_is_cont_line = true;
 	return 0;
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
-/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+/* ── ── format_plist() ── ───────────────────────────────────────────────────────────────────────────────────────── */
 
 const char *format_plist(const char *const plist, const size_t pl_len) {
 
@@ -481,10 +487,10 @@ const char *format_plist(const char *const plist, const size_t pl_len) {
 
 	const char *const PL_END = plist + pl_len;
 
-	/* ——————————————————————————————————————————————————————————————— */
-
 	const char *line_beg = plist;
 	const char *line_end = plist;
+
+	/* —— process lines —————————————————————————————————————————————— */
 
 	while (( line_end = memchr(line_beg, '\n', PL_END - (line_end + 1)) )) {
 		const size_t line_len = line_end - line_beg;
@@ -497,12 +503,11 @@ const char *format_plist(const char *const plist, const size_t pl_len) {
 	process_line(sb, line_beg, PL_END - line_beg, PL_END);
 	efree(plist);
 
-	/* ——————————————————————————————————————————————————————————————— */
+	/* —— cleanup & return ——————————————————————————————————————————— */
 
 	sb_addchr(sb, '\n');
 	sb_putsf(sb);
 
-	/*TEMP*/ // exit(0);
 	/*TEMP*/ return NULL;
 
 	return plist;
