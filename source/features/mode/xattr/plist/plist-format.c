@@ -11,6 +11,18 @@
 
 #include "_plist_format.h"
 
+/* ——————————————————————————————————————————————————————————————— */
+
+/*TODO*/ // dynamically determine
+/*TODO*/ #define DATA_PRINT_LINE_LEN 120
+
+/*TODO*/ // implement as options/configs
+/*TODO*/ #define INDENT_SIZE		4
+/*TODO*/ #define INDENT_GUIDE_CHAR	L'│'
+/*TODO*/ #define DO_INDENT_GUIDES()	true
+
+/* ——————————————————————————————————————————————————————————————— */
+
 /* ── ── get_tag_type() ── ───────────────────────────────────────────────────────────────────────────────────────── */
 
 static inline PLTagType get_tag_type(size_t *const p_tag_len, const char *const tag_begin) {
@@ -26,7 +38,35 @@ static inline PLTagType get_tag_type(size_t *const p_tag_len, const char *const 
 /* ── ── add_newline() ── ────────────────────────────────────────────────────────────────────────────────────────── */
 
 static inline void add_newline(StringBuilder sb, const size_t indent) {
-	sb_printf(sb, "\n%*s", (int)(indent * INDENT_SIZE), "");
+
+	assert(INDENT_SIZE >= 0);
+	size_t total_indent = indent * INDENT_SIZE;
+
+	if (total_indent > UINT8_MAX) total_indent = UINT8_MAX;
+
+	/* —————————————————————————————————— */
+
+	sb_addchr(sb, '\n');
+
+	if (total_indent == 0) return;
+
+	/* —————————————————————————————————— */
+
+	if (!DO_INDENT_GUIDES()) {
+		sb_memset(sb, ' ', total_indent);
+		return;
+	}
+
+	/* —————————————————————————————————— */
+
+	for (size_t i = 0; i < indent; i++) {
+		if (!DO_COLOUR()) sb_addwchr(sb, INDENT_GUIDE_CHAR);
+		else sb_printf(sb, ANSI8("%hhu;2") "%C", RAINBOW[i % RAINBOW_LEN], INDENT_GUIDE_CHAR);
+
+		sb_memset(sb, ' ', INDENT_SIZE - 1);
+	}
+
+	sb_addlit(sb, RESET);
 }
 
 /* ── ── add_tag() ── ────────────────────────────────────────────────────────────────────────────────────────────── */
@@ -246,6 +286,8 @@ static inline size_t process_line(
 		debug(INFO, "empty line in plist");
 		return 0;
 	}
+
+	if (indent * INDENT_SIZE > UINT8_MAX) debug(WARNING, "xml indent very large - spaces truncated");
 
 	/* —— error - no tag found ——————————————————————————————————————— */
 
@@ -506,11 +548,11 @@ const char *format_plist(const char *const plist, const size_t pl_len) {
 	/* —— cleanup & return ——————————————————————————————————————————— */
 
 	sb_addchr(sb, '\n');
-	sb_putsf(sb);
 
+	/*TEMP*/ sb_putsf(sb);
 	/*TEMP*/ return NULL;
 
-	return plist;
+	return sb_strdup(sb);
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
