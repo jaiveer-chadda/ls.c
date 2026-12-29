@@ -39,6 +39,20 @@ static inline PLTagType get_tag_type(size_t *const p_tag_len, const char *const 
 
 static inline void add_newline(StringBuilder sb, const size_t indent) {
 
+	static bool is_first;
+
+	/* —————————————————————————————————— */
+
+	// this is just a quick & dirty way for the `format_plist` function
+	//	to mark that this is the first line printed
+	if (sb == NULL && indent == (size_t)-1) {
+		is_first = true;
+		return;
+	}
+
+	/* —————————————————————————————————— */
+
+	assert(sb != NULL);
 	assert(INDENT_SIZE >= 0);
 	size_t total_indent = indent * INDENT_SIZE;
 
@@ -46,7 +60,8 @@ static inline void add_newline(StringBuilder sb, const size_t indent) {
 
 	/* —————————————————————————————————— */
 
-	sb_addchr(sb, '\n');
+	if (!is_first) sb_addchr(sb, '\n');
+	is_first = false;
 
 	if (total_indent == 0) return;
 
@@ -531,6 +546,10 @@ const char *format_plist(const char *const plist, const size_t pl_len) {
 
 	const char *line_beg = plist;
 	const char *line_end = plist;
+
+	// reset the `add_newline` function to tell it that
+	//	the next line it sees will be the first line of the plist
+	add_newline(NULL, (size_t)-1);
 
 	/* —— process lines —————————————————————————————————————————————— */
 
