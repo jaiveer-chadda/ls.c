@@ -13,20 +13,26 @@ const char *parse_byte_array(const char *const data, const size_t len) {
 
 	/* ——————————————————————————————————————————————————————————————— */
 
-	sb_addchr(sb, '[');
+	setActive(RESET_ALL);
+
+	sb_addcol(sb, LIGHT_PUNCT);	sb_addchr(sb, '['	);
+	sb_addcol(sb, RESET_ALL	 ); sb_addlit(sb, "len ");
+	sb_addcol(sb, EQUALS_COL ); sb_addchr(sb, '='	);
+	sb_addcol(sb, NUMBER_COL ); sb_printf(sb, " %'zu%s] [ ", len, getcol(LIGHT_PUNCT));
 
 	for (size_t i = 0; i < len; i++) {
-		if (i != 0) sb_addlit(sb, ", ");
+		if (i != 0) { sb_addcol(sb, LIGHT_PUNCT); sb_addlit(sb, ", "); }
 
 		if (i < BYTE_ARRAY_MAXLEN) {
-			sb_printf(sb, "%02hhX", data[i]);
+			sb_addcol(sb, NUMBER_COL ); sb_printf(sb, "%02hhX", data[i]);
 		} else {
-			sb_addlit(sb, "...");
+			sb_addcol(sb, LIGHT_PUNCT); sb_addlit(sb, "...");
 			break;
 		}
 	}
 
-	sb_printf(sb, "] [len = %'zu]", len);
+	sb_addcol(sb, LIGHT_PUNCT); sb_addlit(sb, " ]");
+	sb_addcol(sb, RESET_ALL	 );
 
 	/* ——————————————————————————————————————————————————————————————— */
 

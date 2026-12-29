@@ -321,21 +321,28 @@ _Static_assert(STRLEN_(LOOP_BOT_RGT) <= STRLEN_(LOOP_TOP_RGT),
 #define FLC_SF_FIRMLINK			toColour( .fg = G_MAGENTA		) // \e[35m
 #define FLC_SF_DATALESS			HL_DATALESS						  // \e[47m
 
-/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+/* —— XAttr ———————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-/* —— XAttr - MACL —————————————————————————————————————————————————————————— */
+#define PAREN_COL				toColour( .fg = G_BMAG	) // \e[095m
+#define FLAG_COL				toColour( .fg = G_BBLU	) // \e[094m
+#define UUID_COL				toColour( .fg = 225		) // ›FFD5FF
 
-#define PAREN_COL		toColour( .fg = G_BMAG	) // \e[095m
-#define FLAG_COL		toColour( .fg = G_BBLU	) // \e[094m
-#define UUID_COL		toColour( .fg = 225		) // ›FFD5FF
+#define FLAG_SEP_STR			";"
+#define UUID_SEP_CHR			'-'
+#define MACL_SEP_STR			",\n"
 
-#define FLAG_SEP_STR	";"
-#define UUID_SEP_CHR	'-'
-#define MACL_SEP_STR	",\n"
+/* —————————————————————————————————————— */
 
-/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+#define DEFAULT_TAG_COL			((int16_t)225)	// ›FFD5FF
+#define EQUALS_SIGN_COL			((int16_t) 14)	// \e[096m
+#define ESCAPE_SEQ_COL			((int16_t) 12)	// \e[094m
 
-/* —— GitInfo ——————————————————————————————————————————————————————————————— */
+/* —————————————————————————————————————— */
+
+#define EQUALS_COL				toColour( .fg =	 14 ) // \e[096m
+#define NUMBER_COL				toColour( .fg = 216 ) // ›FFAB81
+
+/* —— GitInfo —————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 #define GIT_STRING_NO_BRANCH	"-- - "
 #define GIT_DEFAULT_STRING		"-- - -"

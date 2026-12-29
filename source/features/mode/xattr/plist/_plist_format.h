@@ -15,17 +15,13 @@
 
 /* ——————————————————————————————————————————————————————————————— */
 
-#define DEFAULT_TAG_COL	((int16_t)225U)	// ›FFD5FF
-#define EQUALS_SIGN_COL	((int16_t) 14U)	// \e[096m
-#define ESCAPE_SEQ_COL	((int16_t) 12U)	// \e[094m
-
-#define DFLT	DEFAULT_TAG_COL
-
 #ifdef DEBUG_MODE
 #	define NONE 52	/* ›690000 */
 #else
 #	define NONE -1
 #endif
+
+#define DFLT	DEFAULT_TAG_COL
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
