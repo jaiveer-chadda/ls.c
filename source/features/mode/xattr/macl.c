@@ -5,6 +5,7 @@
 #include "malloc.h"
 #include "debugging.h"
 #include "strbuilder.h"
+#include "options/options.h"
 
 #include "_xattr.h"
 
@@ -16,16 +17,12 @@
 
 /* ——————————————————————————————————————————————————————————————— */
 
-#define FLAG_SEP_STR	";"
-#define UUID_SEP_CHR	'-'
-
 #define FLAG_STR_LEN	(STRLEN("00C1") + STRLEN(FLAG_SEP_STR))
 #define UUID_STR_LEN	(STRLEN("4E036806-9DE8-4926-ABA1-8B677D68F684"))
 #define MACL_STR_LEN	(FLAG_STR_LEN + UUID_STR_LEN)
 
 #define MACL_BEG_STR	"<["
 #define MACL_END_STR	"]>"
-#define MACL_SEP_STR	",\n  " // this string's trailing spaces should be equal to `len(MACL_BEG_STR)`
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
@@ -39,7 +36,10 @@ const char *parse_macl(const char *const data, const size_t len) {
 
 	/* ——————————————————————————————————————————————————————————————— */
 
-	sb_addlit(sb, MACL_BEG_STR);
+	setActive(RESET_ALL);
+
+	sb_addcol(sb, PAREN_COL	 ); sb_addchr(sb, '<');
+	sb_addcol(sb, LIGHT_PUNCT); sb_addchr(sb, '[');
 
 	for (size_t chunk = 0; chunk < chunk_count; chunk++) {
 		const uint8_t *const chk_data = (const uint8_t*)(&data[chunk * MACL_DATA_LEN]);
@@ -49,14 +49,26 @@ const char *parse_macl(const char *const data, const size_t len) {
 
 		/* ——————————————————————————————————————————————————————————————— */
 
-		// add the separator string before every entry except the first
-		if (!is_first) sb_addlit(sb, MACL_SEP_STR);
+		// add the separator string before every entry, except the first
+		if (!is_first) {
+			sb_addcol(sb, LIGHT_PUNCT);
+			sb_addlit(sb, MACL_SEP_STR);
+			// add the same number of spaces as the beginning string is long,
+			//	so that all the indentation lines up
+			sb_memset(sb, ' ', STRLEN(MACL_BEG_STR));
+		}
 		is_first = false;
 
 		// add the two flag bytes, preserving their original order
-		sb_printf(sb, "%02hhX%02hhX%s", chk_data[0], chk_data[1], FLAG_SEP_STR);
+		sb_addcol(sb, FLAG_COL);
+		sb_printf(sb, "%02hhX%02hhX", chk_data[0], chk_data[1]);
+
+		sb_addcol(sb, LIGHT_PUNCT);
+		sb_addlit(sb, FLAG_SEP_STR);
 
 		/* ——————————————————————————————————————————————————————————————— */
+
+		sb_addcol(sb, UUID_COL);
 
 		// format the 16 UUID bytes in standard UUID notation
 		for (size_t i = 0; i < UUID_DATA_LEN; i++) {
@@ -65,7 +77,8 @@ const char *parse_macl(const char *const data, const size_t len) {
 		}
 	}
 
-	sb_addlit(sb, MACL_END_STR);
+	sb_addcol(sb, LIGHT_PUNCT); sb_addchr(sb, ']');
+	sb_addcol(sb, PAREN_COL	 ); sb_addchr(sb, '>');
 
 	/* ——————————————————————————————————————————————————————————————— */
 

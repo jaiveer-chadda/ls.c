@@ -92,6 +92,7 @@ bool checkXattr(const path_t path) {
 
 	/* ——————————————————————————————————————————————————————————————— */
 
+	// this could be a stack allocation, but I don't want to use VLAs, so it's being allocated on the heap instead
 	char *const name_list = emalloc(name_list_size); /* [alloc:name_list] - freed locally */
 	const ssize_t new_list_size = listxattr(path, name_list, name_list_size, XAT_OPTIONS);
 
@@ -154,21 +155,22 @@ bool checkXattr(const path_t path) {
 
 		/* ——————————————————————————————————————————————————————————————— */
 
+		/*DBUG*/ printf("%s:\n", name);
 		const char *const val_string = parse_value(name, value, test_name_len, value_len);
-		/*DBUG*/ printf("%s:\n\33[91m%s\33[m\n", name, val_string);
+		/*DBUG*/ printf("\33[91m%s\33[m\n", val_string);
 
 		/*TEMP*/ efree(val_string);
-		/*TEMP*/ colprint(RESET_ALL);
 
 		/* ——————————————————————————————————————————————————————————————— */
 
-		efree(value); /* [free:name_list] - allocated locally */
+		efree(value);
 		names_parsed++;
 	}
 
 	/* ——————————————————————————————————————————————————————————————— */
 
-	/*TEMP*/ efree(name_list);
+	efree(name_list); /* [free:name_list] - allocated locally */
+
 	/*DBUG*/ dline();
 	return true;
 }

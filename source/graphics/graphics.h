@@ -171,9 +171,11 @@ _Static_assert(STRLEN_(LOOP_BOT_RGT) <= STRLEN_(LOOP_TOP_RGT),
 
 /* —— Punctuation ——————————————————————————————————————————————————————————— */
 
-#define PUNCT					toColour( .fg = G_BRT_BLACK ) // \e[90m
-#define DARK_PUNCT				toColour( .fg = G_BLACK		) // \e[30m
-#define PUNCT_ANSI				ANSI_IFCOL( "90" )			  // \e[90m
+#define PUNCT					toColour( .fg = G_BRT_BLACK ) // \e[090m
+#define DARK_PUNCT				toColour( .fg = G_BLACK		) // \e[030m
+#define LIGHT_PUNCT				toColour( .fg = 103			) // ›8787B2
+
+#define PUNCT_ANSI				ANSI_IFCOL( "90" )			  // \e[090m
 
 /* —— Escape Characters ————————————————————————————————————————————————————— */
 
@@ -319,6 +321,20 @@ _Static_assert(STRLEN_(LOOP_BOT_RGT) <= STRLEN_(LOOP_TOP_RGT),
 #define FLC_SF_FIRMLINK			toColour( .fg = G_MAGENTA		) // \e[35m
 #define FLC_SF_DATALESS			HL_DATALESS						  // \e[47m
 
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+/* —— XAttr - MACL —————————————————————————————————————————————————————————— */
+
+#define PAREN_COL		toColour( .fg = G_BMAG	) // \e[095m
+#define FLAG_COL		toColour( .fg = G_BBLU	) // \e[094m
+#define UUID_COL		toColour( .fg = 225		) // ›FFD5FF
+
+#define FLAG_SEP_STR	";"
+#define UUID_SEP_CHR	'-'
+#define MACL_SEP_STR	",\n"
+
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
 /* —— GitInfo ——————————————————————————————————————————————————————————————— */
 
 #define GIT_STRING_NO_BRANCH	"-- - "
@@ -344,7 +360,7 @@ const Colour git_branch_colours[GBR_COUNT];
 /* ——————————————————————————————————————————— */
 
 typedef enum GitFileStatus {
-	GFS_CURRENT		= '-', 
+	GFS_CURRENT		= '-',
 
 	GFS_NEW			= 'N',
 	GFS_MODIFIED	= 'M',

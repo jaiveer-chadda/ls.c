@@ -8,9 +8,9 @@
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 /// @todo implement these as proper options
-/*TEMP*/ #define LIST_XATTRS() true
-/*TEMP*/ #define XAT_DO_COMP() false
-/*TEMP*/ #define XAT_STR_LEN() true
+/*TODO*/ #define LIST_XATTRS() true
+/*TODO*/ #define XAT_DO_COMP() false
+/*TODO*/ #define XAT_STR_LEN() true
 
 /* ——————————————————————————————————————————————————————————————— */
 
