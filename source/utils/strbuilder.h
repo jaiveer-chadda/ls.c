@@ -40,7 +40,7 @@ size_t sb_length(const StringBuilder p_strb);
 
 /* —— sb_addstr() ——————————————————————————————————— */
 
-#define sb_addlit(p_strb, src) b__addstr((StringBuilder)(p_strb), (const char *const)(src), sizeof(src) - 1)
+#define sb_addlit(p_strb, src) b__addstr((StringBuilder)(p_strb), (const char *const)(src), STRLEN(src))
 
 #define arg2__sb_addstr(p_strb, src		 ) b__addstr((StringBuilder)(p_strb), (const char *const)(src), (size_t)(0))
 #define arg3__sb_addstr(p_strb, src, size) b__addstr((StringBuilder)(p_strb), (const char *const)(src), (size_t)(size))
