@@ -13,11 +13,6 @@
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-#define fnwrite(ptr, nitems) \
-	fwrite((ptr), sizeof((ptr)[0]), (nitems), stdout)
-
-/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
-
 static inline PLTagType get_tag_type(size_t *const p_tag_len, const char *const tag_begin) {
 	#define X(type, ...) \
 		if (memcmp(tag_begin, (#type), ( *p_tag_len = STRLEN(#type) )) == 0) return (PLT_##type);
@@ -44,11 +39,15 @@ typedef enum PLTagOptions {
 /* ——————————————————————————————————————————————————————————————— */
 
 static inline void add_tag(StringBuilder sb,
-	const PLTagInfo info, const char *const content, const size_t content_len, const PLTagOptions tag_opts
+	const PLTagType tag_type, const char *const content, const size_t content_len, const PLTagOptions tag_opts
 ) {
 	assert(PRINT_OPEN_TAG <= tag_opts && tag_opts <= PRINT_PLIST_OPEN,
 		"at least one of the options should be selected, and that option should be a valid option"
 	);
+
+	/* ——————————————————————————————————————————————————————————————— */
+
+	const PLTagInfo info = PLIST_TAG_INFO[tag_type];
 
 	switch (tag_opts) {
 
@@ -88,7 +87,7 @@ static inline void add_tag(StringBuilder sb,
 					ANSI8("%hd","")	"%.*s"
 					ANSI8("%hd;2" )	"\""
 					ANSI8("%hd"	  )	">",
-				info.tag_col,						// <
+				PLIST_TAG_INFO[PLT_plist ].tag_col,	// <
 				ANSI(NODIM),						// plist
 				RESET,								// version
 				EQUALS_SIGN_COL,					// =
@@ -96,7 +95,7 @@ static inline void add_tag(StringBuilder sb,
 				PLIST_TAG_INFO[PLT_real	 ].con_col,
 				(int)content_len, content,			// 1.0
 				PLIST_TAG_INFO[PLT_string].con_col,	// "
-				info.tag_col						// >
+				PLIST_TAG_INFO[PLT_plist ].tag_col	// >
 			);
 
 			break;
@@ -202,7 +201,6 @@ static inline size_t process_data_tag(
 		const size_t bytes_to_print = is_last_line ? bytes_left : DATA_PRINT_LINE_LEN;
 
 		add_newline(main_sb, indent + 1);
-		// fnwrite(line_begin, bytes_to_print);
 		sb_addstr(main_sb, line_begin, bytes_to_print);
 	}
 
@@ -273,7 +271,6 @@ static inline size_t process_line(
 
 	size_t tag_len = 0;
 	const PLTagType tag_type = get_tag_type(&tag_len, tag_opn_beg);
-	const PLTagInfo tag_info = PLIST_TAG_INFO[tag_type];
 
 	if (tag_type == PLT_UNKNOWN || tag_len == 0) {
 		debug(ERROR, "`get_tag_type()` failed to get a valid tag type - line: `%.*s`", (int)line_len, line);
@@ -292,7 +289,7 @@ static inline size_t process_line(
 
 	if (tag_opn_beg[tag_len] == '/' && tag_opn_beg[tag_len + 1] == '>') {
 		assert(&tag_opn_beg[tag_len + 2] == LINE_END, "the entire line should consist of only this tag");
-		add_tag(sb, tag_info, NULL, 0, PRINT_SELF_TAG);
+		add_tag(sb, tag_type, NULL, 0, PRINT_SELF_TAG);
 		return 0;
 	}
 
@@ -326,7 +323,7 @@ static inline size_t process_line(
 			return 0;
 		}
 
-		add_tag(sb, tag_info, version_beg, version_len, PRINT_PLIST_OPEN);
+		add_tag(sb, tag_type, version_beg, version_len, PRINT_PLIST_OPEN);
 		return 0;
 	}
 
@@ -351,7 +348,7 @@ static inline size_t process_line(
 		if (tag_cls_beg == NULL) {
 			debug(ERROR, "couldn't find closing `</string>` tag - line: `%.*s`", (int)line_len, line);
 			// print everything between `str_cont_beg` (inclusive) and `LINE_END` (exclusive)
-			add_tag(sb, tag_info, str_cont_beg, LINE_END - str_cont_beg, PRINT_OPEN_TAG);
+			add_tag(sb, tag_type, str_cont_beg, LINE_END - str_cont_beg, PRINT_OPEN_TAG);
 			return 0;
 		}
 
@@ -370,7 +367,7 @@ static inline size_t process_line(
 		//	then print a newline with indentation
 		if (this_is_cont_line && memchr(str_cont_beg, '\n', str_cont_len) != NULL)
 			add_newline(sb, indent);
-		add_tag(sb, tag_info, NULL, 0, PRINT_OPEN_TAG); // print the opening `<string>` tag
+		add_tag(sb, tag_type, NULL, 0, PRINT_OPEN_TAG); // print the opening `<string>` tag
 
 		/* —————————————————————————————————— */
 
@@ -382,7 +379,7 @@ static inline size_t process_line(
 		if (esc_beg == NULL || !DO_COLOUR()) {
 			// if there aren't any escapes, or we're not printing in colour,
 			//	then just print the string's contents & closing tag as normal
-			add_tag(sb, tag_info, str_cont_beg, str_cont_len, PRINT_CLOSE_TAG);
+			add_tag(sb, tag_type, str_cont_beg, str_cont_len, PRINT_CLOSE_TAG);
 			return return_value;
 		}
 
@@ -396,7 +393,9 @@ static inline size_t process_line(
 
 			// print from the end of the last escape to the beginning of this escape
 			if ((ptrdiff_t)(esc_beg - esc_end) > 0L) {
-				sb_printf(sb, ANSI8("%hd") "%.*s", tag_info.con_col, (int)(esc_beg - esc_end), esc_end);
+				sb_printf(sb, ANSI8("%hd") "%.*s",
+					PLIST_TAG_INFO[PLT_string].con_col, (int)(esc_beg - esc_end), esc_end
+				);
 			}
 
 			// find the end of this escape
@@ -418,11 +417,13 @@ static inline size_t process_line(
 
 		if ((ptrdiff_t)(str_cont_end - esc_end) > 0) {
 			// print from the end of the final escape to the end of the string's contents
-			sb_printf(sb, ANSI8("%hd") "%.*s", tag_info.con_col, (int)(str_cont_end - esc_end), esc_end);
+			sb_printf(sb, ANSI8("%hd") "%.*s",
+				PLIST_TAG_INFO[PLT_string].con_col, (int)(str_cont_end - esc_end), esc_end
+			);
 		}
 
 		// finally, print the closing `</string>` tag
-		add_tag(sb, tag_info, NULL, 0, PRINT_CLOSE_TAG);
+		add_tag(sb, tag_type, NULL, 0, PRINT_CLOSE_TAG);
 
 		/* —————————————————————————————————— */
 
@@ -441,7 +442,7 @@ static inline size_t process_line(
 			|| tag_type == PLT_data
 		);
 
-		add_tag(sb, tag_info, NULL, 0, is_end ? PRINT_CLOSE_TAG : PRINT_OPEN_TAG);
+		add_tag(sb, tag_type, NULL, 0, is_end ? PRINT_CLOSE_TAG : PRINT_OPEN_TAG);
 
 		// we only want to continue parsing tags that are _opening_ `<data>` tags
 		if (is_end || tag_type != PLT_data) return 0;
@@ -463,7 +464,7 @@ static inline size_t process_line(
 
 	/* —— generic ———————————————————————————————————————————————————— */
 
-	add_tag(sb, tag_info, tag_contents, tag_content_len, PRINT_BOTH_TAGS);
+	add_tag(sb, tag_type, tag_contents, tag_content_len, PRINT_BOTH_TAGS);
 
 	/* ——————————————————————————————————————————————————————————————— */
 
