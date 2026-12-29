@@ -1,6 +1,7 @@
 /// @file utils/strbuilder.c
 
 #include <stdio.h>
+#include <wchar.h>
 #include <stdarg.h>
 #include <string.h>
 #include <stdbool.h>
@@ -99,14 +100,15 @@ void sb_free(StringBuilder p_strb) {
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 /* —— Adder Functions —————————————————————————————————————————————————————————————————————————————————————————————— */
 
-size_t b__addstr(StringBuilder p_strb, const char *const src, const size_t size) {
-	const size_t size_ = size > 0 ? size : strlen(src);
-	sb_realloc(p_strb, size_);
+size_t b__addstr(StringBuilder p_strb, const char *const src, size_t size) {
+	if (size == 0) size = strlen(src);
 
-	memcpy(p_strb->head, src, size_);
-	p_strb->head += size_;
+	sb_realloc(p_strb, size);
 
-	return size_;
+	memcpy(p_strb->head, src, size);
+	p_strb->head += size;
+
+	return size;
 }
 
 /* ——————————————————————————————————————————————————————————————— */
@@ -116,6 +118,26 @@ size_t sb_addchr(StringBuilder p_strb, const char chr) {
 
 	*p_strb->head++ = chr;
 	return 1;
+}
+
+/* ——————————————————————————————————————————————————————————————— */
+
+size_t sb_addwchr(StringBuilder p_strb, const wchar_t wchr) {
+	char byte_str[MB_LEN_MAX] = {0}; // multibyte string
+	const size_t byte_strlen = wcrtomb(byte_str, wchr, NULL);
+
+	if (byte_strlen != ((size_t)-1)) {
+		return sb_addstr(p_strb, byte_str, byte_strlen);
+	}
+
+	debug(ERROR, "failed to convert wchar to byte string");
+	return 0;
+}
+
+/* ——————————————————————————————————————————————————————————————— */
+
+size_t sb_addwstr(StringBuilder p_strb, const wchar_t *const wstr) {
+	return sb_printf(p_strb, "%S", wstr);
 }
 
 /* ——————————————————————————————————————————————————————————————— */

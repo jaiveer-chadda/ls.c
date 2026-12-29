@@ -21,6 +21,9 @@ size_t sb_addchr(StringBuilder p_strb, const char chr);
 size_t sb_memset(StringBuilder p_strb, const int val, const size_t len);
 size_t sb_printf(StringBuilder p_strb, const char *restrict fmt, ...) __attribute__((format(printf, 2, 3)));
 
+size_t sb_addwchr(StringBuilder p_strb, const wchar_t wchr);
+size_t sb_addwstr(StringBuilder p_strb, const wchar_t *const wstr);
+
 size_t sb_fputsf(StringBuilder p_strb, FILE *const file, const bool do_free);
 char * sb_strcpy(StringBuilder p_strb, char *const buffer);
 char * sb_strdup(StringBuilder p_strb);
@@ -38,7 +41,7 @@ size_t sb_length(const StringBuilder p_strb);
 #define sb_init(...) sb_init__DISPATCH(__VA_ARGS__ __VA_OPT__(,) arg1__sb_init, arg0__sb_init)(__VA_ARGS__)
 #define sb_init__DISPATCH(_1, NAME, ...) NAME
 
-/* —— sb_addstr() ——————————————————————————————————— */
+/* —— sb_addstr() ———————————————————————————————————————————————— */
 
 #define sb_addlit(p_strb, src) b__addstr((StringBuilder)(p_strb), (const char *const)(src), STRLEN(src))
 
@@ -48,7 +51,7 @@ size_t sb_length(const StringBuilder p_strb);
 #define sb_addstr__DISPATCH(_1, _2, _3, NAME, ...) NAME
 #define sb_addstr(...) sb_addstr__DISPATCH(__VA_ARGS__, arg3__sb_addstr, arg2__sb_addstr)(__VA_ARGS__)
 
-/* —— sb_fputsf() ——————————————————————————————————— */
+/* —— sb_fputsf() ———————————————————————————————————————————————— */
 
 #define sb_fputs(p_strb, file) sb_fputsf((StringBuilder)(p_strb), (FILE *const)(file), false)
 #define sb_putsf(p_strb		 ) sb_fputsf((StringBuilder)(p_strb), stdout, true)
