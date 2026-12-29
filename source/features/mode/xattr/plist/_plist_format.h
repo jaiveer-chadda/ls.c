@@ -18,8 +18,9 @@
 
 /* ——————————————————————————————————————————————————————————————— */
 
-#define DEFAULT_TAG_COL ((int16_t)225U)	// ›FFD5FF
-#define EQUALS_SIGN_COL ((int16_t) 14U)	// \e[096m
+#define DEFAULT_TAG_COL	((int16_t)225U)	// ›FFD5FF
+#define EQUALS_SIGN_COL	((int16_t) 14U)	// \e[096m
+#define ESCAPE_SEQ_COL	((int16_t) 12U)	// \e[094m
 
 #define DFLT	DEFAULT_TAG_COL
 #define NONE	-1

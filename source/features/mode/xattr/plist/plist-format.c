@@ -271,7 +271,7 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 	const PLTagInfo tag_info = PLIST_TAG_INFO[tag_type];
 
 	if (tag_type == PLT_UNKNOWN || tag_len == 0) {
-		debug(ERROR, "`get_tag_type()` failed to get a valid tag type. line: `%.*s`", (int)line_len, line);
+		debug(ERROR, "`get_tag_type()` failed to get a valid tag type - line: `%.*s`", (int)line_len, line);
 		return 0;
 	}
 
@@ -303,7 +303,7 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 
 		// if it isn't `<plist version=...`, it's a completely unknown tag format
 		if (memcmp(&tag_opn_beg[tag_len], " version=\"", STRLEN(" version=\"")) != 0) {
-			debug(WARNING, "unknown tag format. line: `%.*s`", (int)line_len, line);
+			debug(WARNING, "unknown tag format - line: `%.*s`", (int)line_len, line);
 			fnwrite(line_ni, line_len_ni);
 
 			return 0;
@@ -316,7 +316,7 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 		const int		  version_len = version_end - version_beg;
 
 		if (version_end == NULL || version_len == 0) {
-			debug(WARNING, "couldn't find plist version. line: `%.*s`", (int)line_len, line);
+			debug(WARNING, "couldn't find plist version - line: `%.*s`", (int)line_len, line);
 			fnwrite(line_ni, line_len_ni);
 
 			return 0;
@@ -330,40 +330,25 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 
 	const char *tag_cls_beg = (const char*)memmem(tag_opn_end + 1, LINE_END - tag_opn_end, "</", 2);
 
-	/* —— multiline —————————————————————————————————————————————————— */
+	/* —— <string> (opening) ————————————————————————————————————————— */
 
-	// if `</tag>` doesn't appear in this line, it's a multi-line definition (usually, `array`, `dict`, or `data`)
-	if (tag_cls_beg == NULL) {
-		if (this_is_cont_line) print_newline(indent);
-
-		assert(tag_type == PLT_plist
-			|| tag_type == PLT_array
-			|| tag_type == PLT_dict
-			|| tag_type == PLT_data
-			|| tag_type == PLT_string
+	// this handles single-line and multi-line strings
+	if (tag_type == PLT_string) {
+		assert(!is_end,
+			"given that we parse an entire `<string>...</string>` construct in one go, "
+			"we should never be able to naturally encounter a closing `</string>` tag on its own"
 		);
 
-		print_tag(tag_info, NULL, 0, is_end ? PRINT_CLOSE_TAG : PRINT_OPEN_TAG);
-
-		// we only want to continue parsing tags that are _opening_ `<data>`/`<string`> tags
-		if (is_end || !(tag_type == PLT_string || tag_type == PLT_data)) return 0;
-
-		/* —— <data> ————————————————————————————————————————————————————— */
-
-		if (tag_type == PLT_data) {
-			return process_data_tag(PLIST_END, BUF_REMAINING, LINE_END, indent, line_ni, line_len_ni);
-		}
-
-		/* —— <string> (multiline) ——————————————————————————————————————— */
-
-		// the opening `<string>` tag has already been printed
+		if (this_is_cont_line) print_newline(indent); // print newline & indentation if needed
+		print_tag(tag_info, NULL, 0, PRINT_OPEN_TAG); // print the opening `<string>` tag
 
 		const char *const str_cont_beg = tag_opn_end + 1;
 
+		// find the closing `</string>` tag
 		tag_cls_beg = memmem(str_cont_beg, PLIST_END - tag_opn_end, "</string>", STRLEN("</string>"));
 
 		if (tag_cls_beg == NULL) {
-			debug(ERROR, "couldn't find closing `</string>` tag. line: `%.*s`", (int)line_len, line);
+			debug(ERROR, "couldn't find closing `</string>` tag - line: `%.*s`", (int)line_len, line);
 			// print everything between `str_cont_beg` (inclusive) and `LINE_END` (exclusive)
 			fnwrite(str_cont_beg, LINE_END - str_cont_beg);
 			return 0;
@@ -376,11 +361,81 @@ static inline size_t process_line(const char *const line, const size_t line_len,
 		const size_t	  str_cont_len = tag_cls_beg  - str_cont_beg;
 		const char *const str_cont_end = str_cont_beg + str_cont_len;
 
-		print_tag(tag_info, str_cont_beg, str_cont_len, PRINT_CLOSE_TAG);
+		/* —————————————————————————————————— */
+
+		// figure out if there are any `&esc;` escape sequences in the string
+		const char *esc_beg = memchr(str_cont_beg, '&', str_cont_len);
+
+		if (esc_beg == NULL || !DO_COLOUR()) {
+			// if there aren't any escapes, or we're not printing in colour,
+			//	then just print the string's contents & closing tag as normal
+			print_tag(tag_info, str_cont_beg, str_cont_len, PRINT_CLOSE_TAG);
+
+		} else {
+			// otherwise, find, highlight, and colour the escape sequences
+			const char *esc_end = str_cont_beg;
+
+			// while we can find an escape, && while that escape is still in bounds
+			while (esc_beg != NULL && (esc_beg < str_cont_end && esc_end < str_cont_end)) {
+
+				// print from the end of the last escape to the beginning of this escape
+				if ((ptrdiff_t)(esc_beg - esc_end) > 0L) {
+					printf(ANSI8("%hd") "%.*s", tag_info.con_col, (int)(esc_beg - esc_end), esc_end);
+				}
+
+				// find the end of this escape
+				esc_end = (const char*)memchr(esc_beg, ';', str_cont_end - esc_beg) + 1;
+
+				// if we couldn't find the end of the escape, break, and print the rest of the line as normal
+				if (esc_end == NULL) {
+					debug(ERROR, "unterminated escape - line: `%.*s`", (int)line_len, line);
+					esc_end = esc_beg;
+					break;
+				}
+
+				// print this escape
+				printf("\33[94m%.*s", (int)(esc_end - esc_beg), esc_beg);
+
+				// find the beginning of the next escape
+				esc_beg = memchr(esc_end, '&', str_cont_end - esc_end);
+			}
+
+			if ((ptrdiff_t)(str_cont_end - esc_end) > 0) {
+				// print from the end of the final escape to the end of the string's contents
+				printf(ANSI8("%hd") "%.*s", tag_info.con_col, (int)(str_cont_end - esc_end), esc_end);
+			}
+
+			// finally, print the closing `</string>` tag
+			print_tag(tag_info, NULL, 0, PRINT_CLOSE_TAG);
+		}
 
 		/* —————————————————————————————————— */
 
 		return (str_cont_end + STRLEN("</string>")) - LINE_END;
+	}
+
+	/* —— multiline —————————————————————————————————————————————————— */
+
+	// if `</tag>` doesn't appear in this line, it's a multi-line definition (usually, `array`, `dict`, or `data`)
+	if (tag_cls_beg == NULL) {
+		if (this_is_cont_line) print_newline(indent);
+
+		assert(tag_type == PLT_plist
+			|| tag_type == PLT_array
+			|| tag_type == PLT_dict
+			|| tag_type == PLT_data
+		);
+
+		print_tag(tag_info, NULL, 0, is_end ? PRINT_CLOSE_TAG : PRINT_OPEN_TAG);
+
+		// we only want to continue parsing tags that are _opening_ `<data>` tags
+		if (is_end || tag_type != PLT_data) return 0;
+
+		/* —— <data> ————————————————————————————————————————————————————— */
+
+		if (tag_type == PLT_data) {
+			return process_data_tag(PLIST_END, BUF_REMAINING, LINE_END, indent, line_ni, line_len_ni);
+		}
 	}
 
 	/* ——————————————————————————————————————————————————————————————— */
