@@ -6,17 +6,15 @@
 
 -----------------------------------------------------------------------------------------------------------------------
 
-## Priority Features
+## Visual
 
-### Visual
-
-#### [√] Sorting
+### √ Sorting
 - [x] Sort files by name
 - [x] Sort entries with directories first
 - [x] Implement a way to sort them by any category
   - Probably with the `-s | --sort-by <field>` flag
 
-#### [~¿] Colour Filenames
+### ~ Colour Filenames
 - [x] Colour filenames based on their types / permissions / other fields
   - [ ] Read colours from `$LSCOLORS` ond/or `$LS_COLORS`
   - [x] Set the defaults as:
@@ -36,69 +34,69 @@
     - [x] whiteout            ` w--------- ` `\e[07m`
 - [x] Colour filenames based on their extensions
   - [ ] either use the info from `$EZA_COLORS`,
-  - [ ] or make my own variable to store colours in
+  - [x] or make my own variable to store colours in
 
-#### [√] Colour Other Fields
+### √ Colour Other Fields
 
-##### [√] `mode_str`
+#### √ `mode_str`
 - [x] colour the first bit the same colour as its filetype
 - [x] colour each other bit based on whether its:
-  - [x] read        ` .r--r--r-- ` `\e[92m`
+  - [x] read        ` .r--r--r-- ` `\e[092m`
   - [x] write
-    - [x] user/grp  ` .-w---w--- ` `\e[93m`
-    - [x] other     ` .-------w- ` `\e[42m`
+    - [x] user/grp  ` .-w---w--- ` `\e[093m`
+    - [x] other     ` .-------w- ` `\e[042m`
   - [x] exec
-    - [x] file      ` .--x--x--x ` `\e[31m`
-    - [x] dir       ` d--x--x--x ` `\e[91m`
+    - [x] file      ` .--x--x--x ` `\e[031m`
+    - [x] dir       ` d--x--x--x ` `\e[091m`
   - [x] setuid
-    - [x] exec      ` .--s------ ` `\e[41m`
+    - [x] exec      ` .--s------ ` `\e[041m`
     - [x] non-exec  ` .--S------ ` `\e[101m`
   - [x] setgid
-    - [x] exec      ` .-----s--- ` `\e[45m`
+    - [x] exec      ` .-----s--- ` `\e[045m`
     - [x] non-exec  ` .-----S--- ` `\e[105m`
   - [x] sticky
-    - [x] exec      ` .--------t ` `\e[44m`
+    - [x] exec      ` .--------t ` `\e[044m`
     - [x] non-exec  ` .--------T ` `\e[104m`
 
-##### [√] `nlink`
+#### √ `nlink`
 - [x] there should be a default colour `\e[36m`, and a colour for regular files with 2+ hardlinks `\e[105m`
 - [x] files with 2+ hardlinks should also have other visual flourishes on their filenames  `\e[21m \e[105m`
 
-##### [√] `size`
+#### √ `size`
 - [x] a gradient of colours for different sized files
   - probably from `\e[92m` to `\e[31m`
 
-##### [√] `usr_name`
+#### √ `usr_name`
 - [x] a different colour for:
-  - [x] you   `#807ded`
-  - [x] root  `\e[31m`
-  - [x] other `\e[93m`
+  - [x] you   `›807DED`
+  - [x] root  `\e[031m`
+  - [x] other `\e[093m`
 
-##### [√] `grp_name`
+#### √ `grp_name`
 - [x] a different colour for:
   - [x] yours   `\e[93m`
   - [x] root's  `\e[94m`
   - [x] others' `\e[91m`
 
-##### [√] `flag_str`
+#### √ `flag_str`
 - [x] maybe a different colour for each type of flag??
-  - [x] nodump      `\e[35m`
-  - [x] uimmutable  `\e[92m`
-  - [x] uappend     `\e[93m`
-  - [x] opaque      `\e[97m`
-  - [x] compressed  `\e[91m`
-  - [x] tracked     `\e[94m`
+  - [x] nodump      `\e[035m`
+  - [x] uimmutable  `\e[092m`
+  - [x] uappend     `\e[093m`
+  - [x] opaque      `\e[097m`
+  - [x] compressed  `\e[091m`
+  - [x] tracked     `\e[094m`
   - [x] datavault   `\e[100m`
-  - [x] hidden      `\e[02m`
-  - [x] archived    `\e[42m`
-  - [x] simmutable  `\e[32m`
-  - [x] sappend     `\e[33m`
-  - [x] restricted  `\e[41m`
-  - [x] nounlink    `\e[46m`
-  - [x] dataless    `\e[07m`
+  - [x] hidden      `\e[002m`
+  - [x] archived    `\e[042m`
+  - [x] simmutable  `\e[032m`
+  - [x] sappend     `\e[033m`
+  - [x] restricted  `\e[041m`
+  - [x] nounlink    `\e[046m`
+  - [x] dataless    `\e[007m`
 - [x] and then a grey hyphen for no flags
 
-##### [√] `time_str`
+#### √ `time_str`
 - [x] have a different colour for each named time:
   - [x] Now               `\e[38;2;203;210;242m`
   - [x] 1 min. ago        `\e[38;2;193;203;240m`
@@ -112,56 +110,36 @@
   - [x] This year         `\e[38;2;035;106;204m`
   - [x] Before this year  `\e[38;2;005;093;181m`
   - [ ] Birth time??
-  - [ ] [No time]
+  - [x] [No time]
 
-#### [√] Headers
+### √ Headers
 - [x] Colourise? and underline headers
 
-#### [√] Hidden Files
+### √ Hidden Files
 - [x] Dim the filenames of any files starting with a `.`
 
-### Fields
-
-#### [√] Permissions
-- [x] Add an ampersand `@` to see whether a file has extended attributes or not
-
-#### [√] Symlinks
-- [x] Figure out whether a symlink is valid or not, and adjust the visualisation based on that
-
-### Features
-
-#### [√] Alphanum Sorting
-- [x] Make sorting work in a way where numbers are sorted logically, and case is insensitive otherwise
-
-#### [√] Escape control chars
-- [x] Replace any control characters with their C/Hex equivalents
-- [x] Probably also highlight them in some colour
-  - [x] But that being said, I'll have to make sure that their escaped colours
-    don't clash with any other colours being used
-
-#### [√] Options
-- [x] Implement an options/flags system to turn various features on/off
-
-#### [[END]]
-
------------------------------------------------------------------------------------------------------------------------
-
-## Intend to Add
-
-### Visual
-
-#### [ ] Width
+### × Width
 - [ ] Find a way to adjust which fields show/dont show
   - [ ] Make it based on the terminal's `$COLUMNS`
 
-#### [√] Line Separators
+### √ Line Separators
 - [x] Make it so that files with more than 3? 5? `[-–—─]`s in a row get a special format, and act as separators
 
-### Fields
+### √ Icons
+- [x] Implement file/folder icons similar to `eza`'s implementation
+  - Initially I might have to trawl through `eza`'s source code and steal their defaults before I write my own
 
-#### [ ] Git Integration
+## Fields
 
-##### [ ] File Statuses
+### √ Permissions
+- [x] Add an ampersand `@` to see whether a file has extended attributes or not
+
+### √ Symlinks
+- [x] Figure out whether a symlink is valid or not, and adjust the visualisation based on that
+
+### × Git Integration
+
+#### × File Statuses
 - [ ] Figure out how to check a git repo to see which files have been:
   - [ ] Modified
   - [ ] Added
@@ -169,42 +147,42 @@
   - [ ] Renamed
   - [ ] Ignored
 
-##### [ ] Branch Information
+#### × Branch Information
 - [ ] Which branch we're on
 - [ ] And whether the current branch is behind/ahead of the remote
 
-#### [ ] Apple Integration
+### × Apple Integration
 
-##### [√] Apple Permissions
+#### √ Apple Permissions
 - Apple can create custom permissions for some files, which can be shown with `ls -le`.
   - [x] Implement a way to show those extra permissions
   - [x] Or at least to show an extra bit at the end of the permission string to indicate whether they exist
 
-##### [√] Apple Aliases
-- [√] Figure out how to find the target of an Apple alias file.
-  - [√] It'll probably have to be done with some version of the stuff I'm using in the `alisma` program
+#### √ Apple Aliases
+- [x] Figure out how to find the target of an Apple alias file.
+  - [x] It'll probably have to be done with some version of the stuff I'm using in the `alisma` program
     - luckily though, `.swift` files can be compiled into binaries, which should cut down on the time it takes to
       fork out to them
     - the only issue I can see though, is the fact that I don't actually know whether a file is an Apple alias unless
       I use `/usr/bin/file`
 
-##### [ ] Apple Comments
+#### × Apple Comments
 - [ ] Add some sort of lookup/integration with Apple's file comments system
   - [ ] Either do it with AppleScript,
     - once again, luckily, AppleScript has a compiled file format `.scpt`, but I honestly don't rly trust its efficiency
   - [ ] or find a way to parse `.DS_Store`
 
-##### [ ] Apple Tags
+#### × Apple Tags
 - [ ] Implement a way to visualise Apple's tags
   - i.e. the ones they use in Finder to colour/tag folders
   - I don't know how I'm gonna get these, but if I had to guess, it would be some AppleScript program
 
-#### [ ] VSCode Integration
+### × VSCode Integration
 - [ ] If there isn't a colour defined for a directory, then look into that dir's `.vscode` directory,
   into the `settings.json` file, and see if there's a field called `peacock.color`.
   - [ ] if so, then use that colour to highlight the directory
 
-#### [ ] Re-implement `/usr/bin/file`
+### × Re-implement `/usr/bin/file`
 - [ ] Find a way to use the same process as `/usr/bin/file` to find out what *specific* type of file smth is
   - i.e. running: `file ~zdd/.zshrc`
   - yields: `.../zsh/.zshrc: a /usr/bin/env zsh script text executable, Unicode text, UTF-8 text`
@@ -213,30 +191,28 @@
     - it probably checks the file's binary header, to see if it has any special info
     - and if that fails, it'll check the first line of the file to see if it has a shebang
 
-### Features
+## Features
 
-#### [ ] Recursive Directory Searching
+### √ Alphanum Sorting
+- [x] Make sorting work in a way where numbers are sorted logically, and case is insensitive otherwise
+
+### √ Escape control chars
+- [x] Replace any control characters with their C/Hex equivalents
+- [x] Probably also highlight them in some colour
+  - [x] But that being said, I'll have to make sure that their escaped colours
+    don't clash with any other colours being used
+
+### √ Options
+- [x] Implement an options/flags system to turn various features on/off
+
+### × Recursive Directory Searching
 - [ ] Implement a very similar feature to `eza`'s tree search,
   - in which you can see the recursive tree structure of a directory up to a certain depth
 
-#### [[END]]
-
------------------------------------------------------------------------------------------------------------------------
-
-## Would be Nice
-
-### Visual
-
-#### [ ] Icons
-- [ ] Implement file/folder icons similar to `eza`'s implementation
-  - Initially I might have to trawl through `eza`'s source code and steal their defaults before I write my own
-
-### Features
-
-#### [ ] Compression
+### × Compression
 - [ ] See if there's a way where, if some fields have too much extra space to their sides,
   - they can be squished together to fit nicer, and take up less room.
-<!--—-->
+
 > For example:
 <!-- spell:disable -->
 ```sh
@@ -272,7 +248,7 @@ lrwxr-xr-x  1    28 jv   staff -          Yesterday  15:58  _test_link_3@ --> ~/
 ```
 <!-- spell:enable -->
 
-#### [[END]]
+### [[END]]
 
 -----------------------------------------------------------------------------------------------------------------------
 
