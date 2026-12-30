@@ -26,9 +26,9 @@ I just assigned flags to them cos there was one available - not cos I want it to
 -,							-%
 -:							-+
 -.	DO_DIM_HIDDEN			-=
--@							-~	ABBR_PATHS
+-@	LIST_XATTRS				-~	ABBR_PATHS
 
--A	DO_DOTFILES				-a
+-A	DO_DOTFILES				-a	[reserved for --all]
 -B	DO_ABS					-b
 -C	SORT_CASE_SENSIT		-c	DO_CLEAR
 -D	SORT_DIRS_FIRST			-d	DIRS_AS_FILES
@@ -39,7 +39,7 @@ I just assigned flags to them cos there was one available - not cos I want it to
 -I	do_icon					-i	do_inum
 -J							-j
 -K							-k	do_link_to
--L	DEPTH					-l
+-L	DEPTH					-l	[reserved for --long]
 -M	DO_MOUNTDEV				-m	DO_DEVNO_MAJMIN
 -N	do_dev_no				-n	do_nlink
 -O	DO_MOUNT_OWNER			-o
@@ -85,6 +85,11 @@ I just assigned flags to them cos there was one available - not cos I want it to
 	X(DO_REVERSE_SORT	, false	, false	, false	, 'r'	, "reverse"			, "rev"					)	\
 	X(SORT_DIRS_FIRST	, true	, false	, true	, 'D'	, "dirs-first"		, "sort-dirs-first"		)	\
 	X(SORT_CASE_SENSIT	, false	, false	, false	, 'C'	, "sort-case-sensitive"						)	\
+   /*├ ─ ─ ─ ─ ─ ─ ─ ─ ─┼ ─ ─ ─ ┼ ─ ─ ─ ┼ ─ ─ ─ ┼ ─ ─ ─ ┼ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┤*/	\
+	X(LIST_XATTRS		, false	, false	, true	, '@'	, "list-xattrs"		, "xattr"	, "xattrs"	)	\
+	X(XAT_DO_COMP		, false	, false	, true	, NSF	, "xattr-comp"		, "xattr-compression"	)	\
+	X(XAT_STR_LEN		, true	, false	, true	, NSF	, "xattr-strlen"							)	\
+	X(XAT_INDENT_GUIDES	, false	, false	, false	, NSF	, "xattr-indent-guides"						)	\
    /*├──────────────────┼───────┼───────┼───────┼───────┼───────────────────────────────────────────┤*/	\
 	X(do_icon			, true	, true	, true	, 'I'	, "icon"			, "icons"				)	\
 	X(do_suffix			, true	, true	, true	, 'P'	, "suffix"			, "mark-type"			)	\
@@ -121,12 +126,13 @@ I just assigned flags to them cos there was one available - not cos I want it to
 #define DEPTH_CHR_FLAG	 'L'
 //								   default		│ short	│ long					│ options
 //								  ──────────────┼───────┼───────────────────────┼──────────────────────────
-const char *ICONFIG_PATH(void); // NULL			│ NSF	│ "iconfig-path", etc.	│ [any]
+const char *ICONFIG_PATH(void); // NULL			│ NSF	│ "iconfig-path", ...	│ [any]
 SortByField SORT_BY		(void);	// name			│ 's'	│ "sort"  "sort-by"		│ [see `SortByField`]
 FlagType FLAG_TYPE		(void); // FT_SHRT		│ NSF	│ "flags"				│ "raw", "long", "short", "tiny"
+uint8_t	PLIST_TABSIZE	(void);	// 4			│ NSF	│ "tabsize"				│ 0 -> UINT8_MAX
 uint8_t MAX_LINKS		(void);	// MAXSYMLINKS	│ NSF	│ "max-links"			│ 1 -> MAXSYMLINKS
-uint8_t O__DEPTH		(void);	// 1			│ 'L'	│ "depth" "level"		│ 0 -> 16
-bool DO_COLOUR			(void);	// auto			│ NSF	│ "color" "colour"		│ "", "always", "never"
+uint8_t O__DEPTH		(void);	// 1			│ 'L'	│ "depth", "level"		│ 0 -> 16
+bool DO_COLOUR			(void);	// auto			│ NSF	│ "color", "colour"		│ "", "always", "never"
 
 #define MAX_DEPTH O__DEPTH()
 

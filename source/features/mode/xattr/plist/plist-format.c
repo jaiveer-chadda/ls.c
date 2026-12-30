@@ -16,11 +16,6 @@
 /*TODO*/ // dynamically determine
 /*TODO*/ #define DATA_PRINT_LINE_LEN 120
 
-/*TODO*/ // implement as options/configs
-/*TODO*/ #define INDENT_SIZE		4
-/*TODO*/ #define INDENT_GUIDE_CHAR	L'│'
-/*TODO*/ #define DO_INDENT_GUIDES()	true
-
 /* ——————————————————————————————————————————————————————————————— */
 
 /* ── ── get_tag_type() ── ───────────────────────────────────────────────────────────────────────────────────────── */
@@ -53,8 +48,8 @@ static inline void add_newline(StringBuilder sb, const size_t indent) {
 	/* —————————————————————————————————— */
 
 	assert(sb != NULL);
-	assert(INDENT_SIZE >= 0);
-	size_t total_indent = indent * INDENT_SIZE;
+	assert(PLIST_TABSIZE() >= 0);
+	size_t total_indent = indent * PLIST_TABSIZE();
 
 	if (total_indent > UINT8_MAX) total_indent = UINT8_MAX;
 
@@ -67,7 +62,7 @@ static inline void add_newline(StringBuilder sb, const size_t indent) {
 
 	/* —————————————————————————————————— */
 
-	if (!DO_INDENT_GUIDES()) {
+	if (!XAT_INDENT_GUIDES()) {
 		sb_memset(sb, ' ', total_indent);
 		return;
 	}
@@ -78,7 +73,7 @@ static inline void add_newline(StringBuilder sb, const size_t indent) {
 		if (!DO_COLOUR()) sb_addwchr(sb, INDENT_GUIDE_CHAR);
 		else sb_printf(sb, ANSI8("%hhu;2") "%C", RAINBOW[i % RAINBOW_LEN], INDENT_GUIDE_CHAR);
 
-		sb_memset(sb, ' ', INDENT_SIZE - 1);
+		sb_memset(sb, ' ', PLIST_TABSIZE() - 1);
 	}
 
 	if (DO_COLOUR()) sb_addlit(sb, RESET);
@@ -302,7 +297,7 @@ static inline size_t process_line(
 		return 0;
 	}
 
-	if (indent * INDENT_SIZE > UINT8_MAX) debug(WARNING, "xml indent very large - spaces truncated");
+	if (indent * PLIST_TABSIZE() > UINT8_MAX) debug(WARNING, "xml indent very large - spaces truncated");
 
 	/* —— error - no tag found ——————————————————————————————————————— */
 

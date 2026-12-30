@@ -24,6 +24,7 @@ static SortByField	U_SORT_BY		= SB_DEFAULT;
 static uint8_t		U_MAX_LINKS		= MAXSYMLINKS;
 static FlagType		U_FLAG_TYPE		= FT_SHRT;
 static const char  *U_ICONFIG_PATH	= NULL;
+static uint8_t		U_PLIST_TABSIZE	= 4;
 
 #define X(name, default, isfield, setall, s_flag, ...)	\
 	[(BO_ ## name)] = (binopt_t){		\
@@ -343,13 +344,12 @@ int setOptions(const int argc, char *const *const argv) {
 
 			if (!HAS_ARG) ERR_TAKES_ARG();
 
-			char *p_strend; // pointer to the end of the argument string
-			// convert the string to a `long`
-			const long int_arg = strtol(optarg, &p_strend, BASE_10);
+			char *p_end; // pointer to the end of the argument string
+			const long int_arg = strtol(optarg, &p_end, BASE_10); // convert the string to a long
 
-			if ((0 <= int_arg && int_arg <= RECURSION_LIMIT) && // if its within the set limits
-				p_strend > optarg && // and some characters were read
-				p_strend[0] == '\0' // and all characters were read
+			if ((0 <= int_arg && int_arg <= RECURSION_LIMIT) // if its within the set limits
+				&& p_end > optarg							 // and some characters were read
+				&& p_end[0] == '\0'							 // and all	 characters were read
 			) { // then set it as the globally available depth (and convert it down to an unsigned char)
 				U_DEPTH = (uint8_t)int_arg;
 			} else ERR_DEPTH(0, RECURSION_LIMIT);
@@ -368,11 +368,32 @@ int setOptions(const int argc, char *const *const argv) {
 
 			if ((1 <= int_arg && int_arg <= MAXSYMLINKS) // if its within the set limits
 				&& p_end > optarg						 // and some characters were read
-				&& p_end[0] == '\0'						 // and all characters were read
+				&& p_end[0] == '\0'						 // and all	 characters were read
 			) { // then set it as the maximum number of symlink levels
 				U_MAX_LINKS = (uint8_t)int_arg;
 			} else {
 				ERR_DEPTH(1, MAXSYMLINKS);
+			}
+
+			CONSUME_ARG; // consume the argument and continue
+			continue;
+		}
+
+		/* —— --tabsize —————————————————————————————————————————————————— */
+
+		if (OPTION_IS("--tabsize")) {
+			if (!HAS_ARG) ERR_TAKES_ARG();
+
+			char *p_end; // pointer to the end of the argument string
+			const long int_arg = strtol(optarg, &p_end, BASE_10); // convert the string to a long
+
+			if ((0 <= int_arg && int_arg <= UINT8_MAX)	// if its within the set limits
+				&& p_end > optarg						// and some	characters were read
+				&& p_end[0] == '\0'						// and all	characters were read
+			) {
+				U_PLIST_TABSIZE = (uint8_t)int_arg;
+			} else {
+				ERR_DEPTH(0, UINT8_MAX);
 			}
 
 			CONSUME_ARG; // consume the argument and continue
@@ -481,6 +502,7 @@ const char *ICONFIG_PATH(void) { return U_ICONFIG_PATH	; }
 SortByField SORT_BY		(void) { return U_SORT_BY		; }
 TimeType SORT_TIME		(void) { return U_SB_TIME		; }
 FlagType FLAG_TYPE		(void) { return U_FLAG_TYPE		; }
+uint8_t	PLIST_TABSIZE	(void) { return U_PLIST_TABSIZE	; }
 uint8_t MAX_LINKS		(void) { return U_MAX_LINKS		; }
 uint8_t O__DEPTH		(void) { return U_DEPTH			; }
 bool DO_COLOUR			(void) { return U_DO_COLOUR		; }

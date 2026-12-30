@@ -2,7 +2,6 @@
 
 #include <stdio.h>
 
-#include "_xattr.h"
 #include "debugging.h"
 #include "strbuilder.h"
 #include "model/types.h"

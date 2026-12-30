@@ -337,6 +337,8 @@ _Static_assert(STRLEN_(LOOP_BOT_RGT) <= STRLEN_(LOOP_TOP_RGT),
 #define EQUALS_SIGN_COL			((int16_t) 14)	// \e[096m
 #define ESCAPE_SEQ_COL			((int16_t) 12)	// \e[094m
 
+#define INDENT_GUIDE_CHAR		L'│'
+
 /* —————————————————————————————————————— */
 
 #define EQUALS_COL				toColour( .fg =	 14 ) // \e[096m

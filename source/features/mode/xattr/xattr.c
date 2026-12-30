@@ -8,6 +8,7 @@
 #include "malloc.h"
 #include "strings.h"
 #include "debugging.h"
+#include "options/options.h"
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 

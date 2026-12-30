@@ -7,13 +7,6 @@
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-/// @todo implement these as proper options
-/*TODO*/ #define LIST_XATTRS() true
-/*TODO*/ #define XAT_DO_COMP() false
-/*TODO*/ #define XAT_STR_LEN() true
-
-/* ——————————————————————————————————————————————————————————————— */
-
 #define LASTUSEDDATE_DATA_LEN 16
 
 #define FLAG_DATA_LEN	2
