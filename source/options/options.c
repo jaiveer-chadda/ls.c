@@ -102,6 +102,7 @@ static uint8_t		U_PLIST_TABSIZE	= 4;
 	do {														\
 		fprintf(stderr, ("%s: " fmt "\n"), argv0, __VA_ARGS__);	\
 		usage(EXIT_FAILURE);									\
+		__builtin_unreachable(); \
 	} while (0)
 
 #define ERR_INVALID_OPT()	THROW_ERR("unknown option: `%s`", opt)
@@ -113,8 +114,8 @@ static uint8_t		U_PLIST_TABSIZE	= 4;
 #define ERR_BAD_ARG(args)	THROW_ERR("invalid argument `%s` for `%s`. possible arguments are: %s", optarg, opt, args)
 #define ERR_DEPTH(max, min)	THROW_ERR(					\
 	"invalid argument `%s` for `%s`. "					\
-	"argument must be an integer between %d and %d.",	\
-	optarg, opt, ((int)(max)), ((int)(min))				\
+	"argument must be an integer between %zd and %zd.",	\
+	optarg, opt, ((ssize_t)(max)), ((ssize_t)(min))		\
 )
 
 #define ERR_TIME_ARG() ERR_BAD_ARG(								\
@@ -122,6 +123,26 @@ static uint8_t		U_PLIST_TABSIZE	= 4;
 	"\n - uid"	 "\n - gid"	  "\n - inode"	"\n - devno"		\
 	"\n - links" "\n - flags" "\n - mode"	"\n - none"			\
 )
+
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+static inline any_t parse_numeric_arg(
+	const char *const opt, const char *const optarg,
+	const ssize_t min_val, const ssize_t max_val
+) {
+	if (!HAS_ARG) ERR_TAKES_ARG();
+
+	char *p_end; // pointer to the end of the argument string
+	const long int_arg = strtol(optarg, &p_end, BASE_10); // convert the string to a long
+
+	if (!(min_val <= int_arg && int_arg <= max_val)	// if the resulting value is outside the set limits
+		||	p_end <= optarg							// or no characters were read
+		|| *p_end != '\0'							// or some characters _weren't_ read
+	) ERR_DEPTH(min_val, max_val); // then we've failed - print an error message and exit with failure
+
+	// otherwise, return the value as a generic integer
+	return (any_t)int_arg;
+}
 
 /* ── ── setOptions() ── ─────────────────────────────────────────────────────────────────────────────────────────── */
 
@@ -339,65 +360,23 @@ int setOptions(const int argc, char *const *const argv) {
 		/* —— --depth ———————————————————————————————————————————————————— */
 
 		if (OPTION_IS("--depth", "--level")) {
-
 		parse_depth:
-
-			if (!HAS_ARG) ERR_TAKES_ARG();
-
-			char *p_end; // pointer to the end of the argument string
-			const long int_arg = strtol(optarg, &p_end, BASE_10); // convert the string to a long
-
-			if ((0 <= int_arg && int_arg <= RECURSION_LIMIT) // if its within the set limits
-				&& p_end > optarg							 // and some characters were read
-				&& p_end[0] == '\0'							 // and all	 characters were read
-			) { // then set it as the globally available depth (and convert it down to an unsigned char)
-				U_DEPTH = (uint8_t)int_arg;
-			} else ERR_DEPTH(0, RECURSION_LIMIT);
-
-			CONSUME_ARG;
-			continue;
+			U_DEPTH = (uint8_t)parse_numeric_arg(opt, optarg, 0, RECURSION_LIMIT);
+			CONSUME_ARG; continue;
 		}
 
 		/* —— --max-links ———————————————————————————————————————————————— */
 
 		if (OPTION_IS("--max-links")) {
-			if (!HAS_ARG) ERR_TAKES_ARG();
-
-			char *p_end; // pointer to the end of the argument string
-			const long int_arg = strtol(optarg, &p_end, BASE_10); // convert the string to a long
-
-			if ((1 <= int_arg && int_arg <= MAXSYMLINKS) // if its within the set limits
-				&& p_end > optarg						 // and some characters were read
-				&& p_end[0] == '\0'						 // and all	 characters were read
-			) { // then set it as the maximum number of symlink levels
-				U_MAX_LINKS = (uint8_t)int_arg;
-			} else {
-				ERR_DEPTH(1, MAXSYMLINKS);
-			}
-
-			CONSUME_ARG; // consume the argument and continue
-			continue;
+			U_MAX_LINKS = (uint8_t)parse_numeric_arg(opt, optarg, 1, MAXSYMLINKS);
+			CONSUME_ARG; continue;
 		}
 
 		/* —— --tabsize —————————————————————————————————————————————————— */
 
 		if (OPTION_IS("--tabsize")) {
-			if (!HAS_ARG) ERR_TAKES_ARG();
-
-			char *p_end; // pointer to the end of the argument string
-			const long int_arg = strtol(optarg, &p_end, BASE_10); // convert the string to a long
-
-			if ((0 <= int_arg && int_arg <= UINT8_MAX)	// if its within the set limits
-				&& p_end > optarg						// and some	characters were read
-				&& p_end[0] == '\0'						// and all	characters were read
-			) {
-				U_PLIST_TABSIZE = (uint8_t)int_arg;
-			} else {
-				ERR_DEPTH(0, UINT8_MAX);
-			}
-
-			CONSUME_ARG; // consume the argument and continue
-			continue;
+			U_PLIST_TABSIZE = (uint8_t)parse_numeric_arg(opt, optarg, 0, UINT8_MAX);
+			CONSUME_ARG; continue;
 		}
 
 		/* —— --iconfig-path ————————————————————————————————————————————— */

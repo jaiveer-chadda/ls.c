@@ -121,7 +121,9 @@ typedef struct TargetInfo		TargetInfo;
  */
 typedef struct FileStatFields	FileStatFields;
 
-/* ——————————————————————————————————————————————————— */
+/* ——————————————————————————————————————————————————— *///
+
+typedef intmax_t any_t		; /** Any value. */
 
 typedef uint32_t flag_t		; /** The user/system defined flag/flags associated with a file. */
 typedef wchar_t	 icon_t		; /** A single multibyte character defining the icon printed before a file's name. */
