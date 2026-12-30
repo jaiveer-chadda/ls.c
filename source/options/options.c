@@ -19,7 +19,7 @@ static inline void allOptsOn(void), allFieldsOn(void);
 static bool			U_DO_COLOUR;
 
 static uint8_t		U_DEPTH			= 1;
-static TimeType		U_SB_TIME		= M_TIME;
+static TimeType		U_SB_TIME		= M_TIME; /** The time to sort by, if `U_SORT_BY == SB_TIME`. */
 static SortByField	U_SORT_BY		= SB_DEFAULT;
 static uint8_t		U_MAX_LINKS		= MAXSYMLINKS;
 static FlagType		U_FLAG_TYPE		= FT_SHRT;
@@ -46,24 +46,30 @@ static uint8_t		U_PLIST_TABSIZE	= 4;
 #	define f 0
 #endif
 
-#define ARG_EXISTS	((i + 1 < argc) && (argv[i+1][0] != '-') && (argv[i+1][0] != '+'))
 #define HAS_ARG		(optarg != NULL && optarg[0] != '\0')
 
-#define CONSUME_ARG i++
-#define UN_CONSUME_ARG i--
+#define ARG_EXISTS ((bool)( \
+	(	  args_parsed + 1 < argc	) && \
+	(argv[args_parsed + 1][0] != '-') && \
+	(argv[args_parsed + 1][0] != '+')	 \
+))
+
+#define CONSUME_ARG		args_parsed++
+#define UN_CONSUME_ARG	args_parsed--
 
 /* —— Option/Optarg Macros ——————————————————————————————————————————— */
 
-#define OPTARG_IS(str) (optarg != NULL && strcmp(optarg, (str)) == 0)
-#define IS_OPTION(str) (strcmp(opt, (str)) == 0)
+#define OPTARG_IS(str)	(optarg != NULL && strcmp(optarg, (str)) == 0)
+#define OPTION_IS_(str)	(strcmp(opt + STRLEN("--"), (str)) == 0) // assume the `--` is already there when checking
 
-#define OPT_1(a)			IS_OPTION(a)
-#define OPT_2(a, b)			IS_OPTION(a) || IS_OPTION(b)
-#define OPT_3(a, b, c)		IS_OPTION(a) || IS_OPTION(b) || IS_OPTION(c)
-#define OPT_4(a, b, c, d)	IS_OPTION(a) || IS_OPTION(b) || IS_OPTION(c) || IS_OPTION(d)
+#define OPT_1(a)			OPTION_IS_(a)
+#define OPT_2(a, b)			OPTION_IS_(a) || OPTION_IS_(b)
+#define OPT_3(a, b, c)		OPTION_IS_(a) || OPTION_IS_(b) || OPTION_IS_(c)
+#define OPT_4(a, b, c, d)	OPTION_IS_(a) || OPTION_IS_(b) || OPTION_IS_(c) || OPTION_IS_(d)
 
-#define GET_MACRO(_1, _2, _3, NAME, ...) NAME
-#define OPTION_IS(...) GET_MACRO(__VA_ARGS__, OPT_3, OPT_2, OPT_1)(__VA_ARGS__)
+#define GET_MACRO(_1, _2, _3, _4, NAME, ...) NAME
+/** @note strings passed to this macro *should* *not* include the leading `--`. */
+#define OPTION_IS(...) GET_MACRO(__VA_ARGS__, OPT_4, OPT_3, OPT_2, OPT_1)(__VA_ARGS__)
 
 /* —— Binary Option Macros ——————————————————————————————————————————— */
 
@@ -124,7 +130,7 @@ static uint8_t		U_PLIST_TABSIZE	= 4;
 	"\n - links" "\n - flags" "\n - mode"	"\n - none"			\
 )
 
-/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+/* —— parse_numeric_arg() —————————————————————————————————————————————————————————————————————————————————————————— */
 
 static inline any_t parse_numeric_arg(
 	const char *const opt, const char *const optarg,
@@ -147,22 +153,25 @@ static inline any_t parse_numeric_arg(
 /* ── ── setOptions() ── ─────────────────────────────────────────────────────────────────────────────────────────── */
 
 int setOptions(const int argc, char *const *const argv) {
+	// this is a shorthand which sets `DO_CLEAR` to true if the program's name begins with a `c`
 	if (argv0[0] == 'c') VALUE_OF(DO_CLEAR) = true;
 
-	/// True if the colour should be determined automatically by the program.
-	/// False if the user has specified either `--colour=always` or `--colour=never`.
+	/// `true`	if the colour should be determined automatically by the program.
+	/// `false`	if the user specifies either `--colour=always` or `--colour=never`.
 	bool colour_auto = true;
 	bool times[TT_COUNT] = {0};
 
-	int i;
-	for (i = 1; i < argc; i++) {
+	int args_parsed;
+	for (args_parsed = 1; args_parsed < argc; args_parsed++) {
+
+		assert(argv != NULL && argv[args_parsed] != NULL,
+			"neither argv itself, nor any of the elements of `argv[]` should be `NULL`"
+		);
 
 		/// The option to be parsed, including the leading `--`.
-		const char *opt = argv[i];
+		const char *opt = argv[args_parsed];
 		/// The argument given to an option either as `--opt arg`, or `--opt=arg`. An empty string if no arg is passed.
-		const char *optarg = ARG_EXISTS ? argv[i + 1] : (char *){0};
-
-		assert(opt != NULL, "none of the elements of `argv[]` should be `NULL`");
+		const char *optarg = ARG_EXISTS ? argv[args_parsed + 1] : (char *){0};
 
 		/* —— End Option Parsing ————————————————————————————————————————— */
 
@@ -213,7 +222,7 @@ int setOptions(const int argc, char *const *const argv) {
 					switch (*chr) {
 						case SORT_BY_CHR_FLAG: goto parse_sort_by;
 						case   DEPTH_CHR_FLAG: goto parse_depth;
-						default:  __builtin_unreachable(); // impossible case
+						default: __builtin_unreachable(); // impossible case
 					}
 				}
 
@@ -246,6 +255,12 @@ int setOptions(const int argc, char *const *const argv) {
 			continue;
 		}
 
+		/* ——————————————————————————————————————————————————————————————— */
+
+		assert(opt[0] == '-' && opt[1] == '-' && opt[2] != '\0',
+			"all options that don't start with `--` should have been filtered out by now"
+		);
+
 		/* —— Check for `--option=arg` ——————————————————————————————————— */
 
 		// find the the first equals sign in the string
@@ -271,15 +286,15 @@ int setOptions(const int argc, char *const *const argv) {
 
 		/* —— --help ————————————————————————————————————————————————————— */
 
-		if (OPTION_IS("--help", "-h")) usage(EXIT_SUCCESS);
+		if (OPTION_IS("help")) usage(EXIT_SUCCESS);
 
 		/* —— --sort-by —————————————————————————————————————————————————— */
 
-		if (OPTION_IS("--no-sort")) { U_SORT_BY = SB_NONE; continue; }
+		if (OPTION_IS("no-sort")) { U_SORT_BY = SB_NONE; continue; }
 
-		if (OPTION_IS("--sort", "--sort-by", "--rsort")) {
+		if (OPTION_IS("sort", "sort-by", "rsort")) {
 			// if the sort should be reversed, flip the boolean representing the sorting order
-			if (OPTION_IS("--rsort")) {
+			if (OPTION_IS("rsort")) {
 				VALUE_OF(DO_REVERSE_SORT) = !VALUE_OF(DO_REVERSE_SORT);
 			}
 
@@ -322,12 +337,12 @@ int setOptions(const int argc, char *const *const argv) {
 		/* —— --colour ——————————————————————————————————————————————————— */
 
 		// just providing an easier way to turn colour off
-		if (OPTION_IS("--no-colour", "--no-color")) {
+		if (OPTION_IS("no-colour", "no-color")) {
 			colour_auto = false, U_DO_COLOUR = false;
 			continue;
 		}
 
-		if (OPTION_IS("--colour", "--color")) {
+		if (OPTION_IS("colour", "color")) {
 			// if the option is `--colour`, assume that the user passed `always` or `never` as an argument,
 			//	and set `colour_auto` to false
 			colour_auto = false;
@@ -344,7 +359,7 @@ int setOptions(const int argc, char *const *const argv) {
 
 		/* —— --flags ———————————————————————————————————————————————————— */
 
-		if (OPTION_IS("--flags")) {
+		if (OPTION_IS("flags")) {
 			if (OPTARG_IS("base" ) || OPTARG_IS("raw")) { U_FLAG_TYPE = FT_BASE; CONSUME_ARG; continue; }
 			if (OPTARG_IS("long" )					  ) { U_FLAG_TYPE = FT_LONG; CONSUME_ARG; continue; }
 			if (OPTARG_IS("short")					  ) { U_FLAG_TYPE = FT_SHRT; CONSUME_ARG; continue; }
@@ -359,7 +374,7 @@ int setOptions(const int argc, char *const *const argv) {
 
 		/* —— --depth ———————————————————————————————————————————————————— */
 
-		if (OPTION_IS("--depth", "--level")) {
+		if (OPTION_IS("depth", "level")) {
 		parse_depth:
 			U_DEPTH = (uint8_t)parse_numeric_arg(opt, optarg, 0, RECURSION_LIMIT);
 			CONSUME_ARG; continue;
@@ -367,21 +382,21 @@ int setOptions(const int argc, char *const *const argv) {
 
 		/* —— --max-links ———————————————————————————————————————————————— */
 
-		if (OPTION_IS("--max-links")) {
+		if (OPTION_IS("max-links")) {
 			U_MAX_LINKS = (uint8_t)parse_numeric_arg(opt, optarg, 1, MAXSYMLINKS);
 			CONSUME_ARG; continue;
 		}
 
 		/* —— --tabsize —————————————————————————————————————————————————— */
 
-		if (OPTION_IS("--tabsize")) {
+		if (OPTION_IS("tabsize")) {
 			U_PLIST_TABSIZE = (uint8_t)parse_numeric_arg(opt, optarg, 0, UINT8_MAX);
 			CONSUME_ARG; continue;
 		}
 
 		/* —— --iconfig-path ————————————————————————————————————————————— */
 
-		if (OPTION_IS("--iconfig", "--iconfig-path", "--icon-config")) {
+		if (OPTION_IS("iconfig", "iconfig-path", "icon-config")) {
 			if (!HAS_ARG) ERR_TAKES_ARG();
 			U_ICONFIG_PATH = optarg;
 
@@ -391,8 +406,8 @@ int setOptions(const int argc, char *const *const argv) {
 
 		/* —— All Fields ————————————————————————————————————————————————— */
 
-		if (OPTION_IS("--all-fields"))	{ allFieldsOn();			  continue; }
-		if (OPTION_IS("--all"))			{ allFieldsOn(); allOptsOn(); continue; }
+		if (OPTION_IS("all-fields"))	{ allFieldsOn();			  continue; }
+		if (OPTION_IS("all"))			{ allFieldsOn(); allOptsOn(); continue; }
 
 		/* —— Binary Options ————————————————————————————————————————————— */
 
@@ -407,9 +422,9 @@ int setOptions(const int argc, char *const *const argv) {
 				const char *const base_flag = bin_opt->long_flags[flag_i];
 				if (base_flag[0] == '\0') continue;
 
-				CHECK_LONG_FLAG("--"   , true ); // check standard `--...` flag
-				CHECK_LONG_FLAG("--do-", true ); // check `--do-...` flag
-				CHECK_LONG_FLAG("--no-", false); // check `--no-...` flag
+				CHECK_LONG_FLAG(""   , true ); // check standard `--...` flag
+				CHECK_LONG_FLAG("do-", true ); // check `--do-...` flag
+				CHECK_LONG_FLAG("no-", false); // check `--no-...` flag
 			}
 		}
 
@@ -432,7 +447,7 @@ int setOptions(const int argc, char *const *const argv) {
 
 	// if none of the times were set, then just return as usual (and let the default time string be displayed)
 	if (!(times[A_TIME] || times[M_TIME] || times[C_TIME] || times[B_TIME])) {
-		return i;
+		return args_parsed;
 	}
 
 	/* ————————————————————————————————— */
@@ -455,7 +470,7 @@ int setOptions(const int argc, char *const *const argv) {
 	}
 
 	// returns how many options were parsed, and therefore where the names of the files/directories start
-	return i;
+	return args_parsed;
 }
 
 /* —— all Opts/Fields On() ——————————————————————————————————————————— */
