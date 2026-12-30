@@ -2,8 +2,10 @@
 
 #include <sys/acl.h>
 
-#include "features/features.h"
+#include "malloc.h"
+
 #include "model/stat-model.h"
+#include "features/features.h"
 
 static const ACLsInfo ACL_DUMMY__ = {0};
 
