@@ -137,13 +137,15 @@ static inline FileStat *processDir(FileStat *const pFS_dir, const uint8_t depth)
 			continue; // continue - the rest of the information we need is already in `pFS_dir->s`
 		}
 
-		/* —— check for ignored files ————————————————————————————————— */
+		/* —— check for ignored files/dirs ———————————————————————————— */
 
 		// if we're ignoring dotfiles (and dirs), then check for dotfiles, and ignore them
 		if ((!DO_DOTFILES() && pDT_child->d_name[0] == '.')
 			// and always ignore `..` - with the output structure I'm building, it doesn't make sense to show it
 			|| strcmp(pDT_child->d_name, "..") == 0
 		) continue;
+
+		if (DIRS_ONLY() && pDT_child->d_type != DT_DIR) continue;
 
 		/* —— alloc mem for children —————————————————————————————————— */
 

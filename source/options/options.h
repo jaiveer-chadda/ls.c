@@ -31,7 +31,7 @@ I've just assigned flags to them cos there was one available - not cos I want it
 -A	DO_DOTFILES				-a	[ reserved for --all ]
 -B							-b
 -C	SORT_CASE_SENSIT		-c	DO_CLEAR
--D	SORT_DIRS_FIRST			-d	DIRS_AS_FILES
+-D	SORT_DIRS_FIRST			-d	DIRS_ONLY
 -E	do_mode_str				-e	do_mode
 -F	do_flag_str				-f	do_flags
 -G	do_grp_name				-g	do_gid
@@ -45,7 +45,7 @@ I've just assigned flags to them cos there was one available - not cos I want it
 -O	DO_MOUNT_OWNER			-o
 -P	do_suffix				-p	DO_PATH
 -Q							-q
--R							-r	DO_REVERSE_SORT
+-R	DIRS_AS_FILES			-r	DO_REVERSE_SORT
 -S	DO_SORT_INPUTS			-s	SORT_BY
 -T	do_time_str				-t	do_time
 -U	do_usr_name				-u	do_uid
@@ -69,12 +69,13 @@ I've just assigned flags to them cos there was one available - not cos I want it
 	X(DO_PATH			, false	, false	, false	, 'p'	, "path"			, "full-path"			)	\
 	X(DO_CLEAR			, false	, false	, true	, 'c'	, "clear"									)	\
 	X(DO_HEADER			, false	, false	, true	, 'H'	, "header"			, "headers"				)	\
+	X(DIRS_ONLY			, false	, false	, false	, 'd'	, "dirs"			, "dirs-only"			)	\
 	X(ABBR_PATHS		, true	, false	, true	, '~'	, "abbr"			, "abbr-paths"			)	\
 	X(DO_DOTFILES		, true	, false	, true	, 'A'	, "almost-all"								)	\
 	X(DO_MOUNTDEV		, true	, false	, true	, 'M'	, "mount"			, "mounts"				)	\
 	X(DO_FIRMLINKS		, true	, false	, true	, 'X'	, "firmlinks"		, "check-firmlinks"		)	\
 	X(LINKS_AS_DIRS		, true	, false	, true	, NSF	, "links-as-dirs"							)	\
-	X(DIRS_AS_FILES		, false	, false	, false	, 'd'	, "dirs-as-files"	, "no-recurse-dirs"		)	\
+	X(DIRS_AS_FILES		, false	, false	, false	, 'R'	, "dirs-as-files"	, "no-recurse-dirs"		)	\
 	X(DO_DIM_HIDDEN		, true	, false	, true	, '.'	, "dim-hidden"		, "dim"					)	\
 	X(LINKS_TO_LINKS	, true	, false	, true	, NSF	, "links-to-links"	, "recurse-links"		)	\
 	X(DO_MOUNT_OWNER	, true	, false	, true	, 'O'	, "mount-owner"								)	\
