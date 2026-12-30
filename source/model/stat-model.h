@@ -57,8 +57,8 @@ struct FileStat {
 	bool		is_dir	; /** Whether the file should be interpreted as a directory or not. */
 
 	// the following are fields which can be derived from just the information from `struct dirent`
-	bool		has_xat	; /** Whether this file has extended attributes. */
-	bool		has_acl	; /** Whether this file has an access control list. */
+	XATsInfo	*xat	; /** A pointer to a struct containing information about this file's extended attributes. */
+	ACLsInfo	*acl	; /** A pointer to a struct containing information about this file's access control list(s). */
 	suff_t		suffix	; /** The symbol to be shown after a filename. From: `/` `@` `*` `=` `|` `%`. */
 	error_t		err_no	; /** The `errno` of a file, if it fails to process for some reason. */
 
@@ -94,6 +94,19 @@ struct FileStatFields {
 	error_t		targ_err	; /** The errno from reading `FileStatFields::target` (not this file itself). */
 	unit_t		size_unit	; /** The unit of a file's size. Also indicates if size is in `maj,min` format. */
 };
+
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+/* —— XatInfo —————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+typedef struct XATsInfo {
+	size_t count;
+} XATsInfo;
+
+/* —— ACLInfo —————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+typedef struct ACLsInfo {
+	size_t count;
+} ACLsInfo;
 
 /* —— TargetInfo ——————————————————————————————————————————————————————————————————————————————————————————————————— */
 

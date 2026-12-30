@@ -58,7 +58,7 @@
 #define MAX_FLAG_COUNT 15	/** The maximum number of possible user and super-user flags on macOS. */
 
 #define FLAG_BASE_NAME_MAX	STRLEN("SF_RESTRICTED")	/** The max len	of a base  flag name (exc `\0`) = `13`. */
-#define FLAG_LONG_NAME_MAX 	STRLEN("restricted")	/** The max len	of a long  flag name (exc `\0`) = `10`. */
+#define FLAG_LONG_NAME_MAX	STRLEN("restricted")	/** The max len	of a long  flag name (exc `\0`) = `10`. */
 #define FLAG_SHRT_NAME_LEN	STRLEN("restr")			/** The length	of a short flag name (exc `\0`) =  `5`. */
 #define FLAG_TINY_NAME_LEN	STRLEN("rs")			/** The length	of a tiny  flag name (exc `\0`) =  `2`. */
 
@@ -96,6 +96,6 @@
 
 #define MAX_GIT_BRANCH_LEN (1 << 8)
 
-/* ———————————————————————————————————————————————————————————————————————————————— */
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 #endif /* !CONSTS_H */

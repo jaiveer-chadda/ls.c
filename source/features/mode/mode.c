@@ -235,8 +235,8 @@ void print_mode_str(const FileStat *const pFS) {
 	if (!DO_COLOUR()) {
 		char xa_buf[3] = {0}, *xab_ptr = xa_buf;
 		// fill the buffer with the xat/acl chars, and keep track of the length
-		if (pFS->has_xat) *xab_ptr++ = XATTR_CHAR;
-		if (pFS->has_acl) *xab_ptr++ = ACL_CHAR;
+		if (pFS->xat) *xab_ptr++ = XATTR_CHAR;
+		if (pFS->acl) *xab_ptr++ = ACL_CHAR;
 
 		printf("%s" "%-*s" "%ls", pFS->mode_str, getLen(FI_xat_acl), xa_buf, FIELD_PAD);
 		return;
@@ -267,13 +267,15 @@ void print_mode_str(const FileStat *const pFS) {
 	/* ————————————————————————————————————————————————— */
 
 	// finally, find and add the xattr and acl colours/chars, if they exist
-	if (pFS->has_xat) { sb_addcol(output, XATTR_COLOUR); sb_addchr(output, XATTR_CHAR); }
-	if (pFS->has_acl) { sb_addcol(output, ACL_COLOUR  ); sb_addchr(output, ACL_CHAR	 ); }
+	if (pFS->xat) { sb_addcol(output, XATTR_COLOUR); sb_addchr(output, XATTR_CHAR); }
+	if (pFS->acl) { sb_addcol(output, ACL_COLOUR  ); sb_addchr(output, ACL_CHAR	 ); }
 
-	const int pure_xa_len = pFS->has_xat + pFS->has_acl;
+	const int pure_xa_len = (pFS->xat != NULL) + (pFS->acl != NULL);
 
 	// only print a final reset sequence if there were no extra characters, and the final perm colour had a background
-	if (!pFS->has_xat && !pFS->has_acl && has_bg(perm_colour_esc[esc])) sb_addcol(output, RESET_ALL);
+	if (pFS->xat == NULL && pFS->acl == NULL && has_bg(perm_colour_esc[esc])) {
+		sb_addcol(output, RESET_ALL);
+	}
 
 	sb_addstr(output, getspaces(getLen(FI_xat_acl) - pure_xa_len));
 	sb_addlit(output, FIELD_PAD);

@@ -10,11 +10,14 @@
 #include "debugging.h"
 #include "options/options.h"
 
+static const XATsInfo XAT_DUMMY__ = {0};
+
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 #ifndef DEBUG_MODE
-bool checkXattr(const path_t path) {
-	return listxattr(path, NULL, 0, XATTR_NOFOLLOW) > 0;
+XATsInfo *checkXattr(const path_t path) {
+	const ssize_t list_size = listxattr(path, NULL, 0, XATTR_NOFOLLOW);
+	return (XATsInfo*)(list_size > 0 ? &XAT_DUMMY__ : NULL);
 }
 #else
 
@@ -52,7 +55,7 @@ static inline const char *parse_value(
 /* ——————————————————————————————————————————————————————————————— */
 
 // @
-bool checkXattr(const path_t path) {
+XATsInfo *checkXattr(const path_t path) {
 
 	static bool xat_opts_set = false;
 	static int XAT_OPTIONS = XATTR_NOFOLLOW;
@@ -89,9 +92,11 @@ bool checkXattr(const path_t path) {
 
 	// return early if there aren't any xattrs, or if we only care about
 	//  their existence (to show the `@` after the mode str), rather than their names/values
-	if (!LIST_XATS() || name_list_size <= 0) return name_list_size > 0;
+	if (!LIST_XATS() || name_list_size <= 0) {
+		return (XATsInfo*)(name_list_size > 0 ? &XAT_DUMMY__ : NULL);
+	}
 
-	/* ——————————————————————————————————————————————————————————————— */
+	/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 	// this could be a stack allocation, but I don't want to use VLAs, so it's being allocated on the heap instead
 	char *const name_list = emalloc(name_list_size); /* [alloc:name_list] - freed locally */
@@ -100,7 +105,7 @@ bool checkXattr(const path_t path) {
 	if (new_list_size != name_list_size) {
 		// I rly don't know if this would ever happen, but this check is here as a contingency
 		debug(WARNING, "xattr lists for '%s' were different sizes between runs of `listxattr`");
-		if (new_list_size <= 0) { efree(name_list); return false; }
+		if (new_list_size <= 0) { efree(name_list); return NULL; }
 	}
 
 	/* ——————————————————————————————————————————————————————————————— */
@@ -173,7 +178,13 @@ bool checkXattr(const path_t path) {
 	efree(name_list); /* [free:name_list] - allocated locally */
 
 	/*DBUG*/ dline();
-	return true;
+	/*TEMP*/ return (XATsInfo*)(&XAT_DUMMY__);
+}
+
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+void freeXAT(const XATsInfo *const xat) {
+	if (xat != &XAT_DUMMY__ && xat != NULL) efree(xat);
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
