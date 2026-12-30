@@ -17,11 +17,15 @@
 - [ ] Find a way to adjust which fields show/dont show
   - [ ] Make it based on the terminal's `$COLUMNS`
 
+#### Icons
+- [ ] implement switching between outlined & filled-in
+- [ ] add the ability to match multiple extensions (i.e. `*.tmLanguage.json`)
+
 ### Fields
 
 #### Git Integration
 
-###### File Statuses
+##### File Statuses
 - [ ] Figure out how to check a git repo to see which files have been:
   - [ ] Modified
   - [ ] Added
@@ -29,26 +33,29 @@
   - [ ] Renamed
   - [ ] Ignored
 
-###### Branch Information
+##### Branch Information
 - [ ] Which branch we're on
 - [ ] And whether the current branch is behind/ahead of the remote
 
 #### Apple Integration
 
-###### Apple Permissions (ACLs)
+##### Apple Permissions (ACLs)
 - Apple can create custom permissions for some files, which can be shown with `ls -le`.
   - [ ] Implement a way to show those extra permissions
 
-###### Apple Comments
+##### Apple Comments
 - [ ] Add some sort of lookup/integration with Apple's file comments system
   - [ ] Either do it with AppleScript,
     - once again, luckily, AppleScript has a compiled file format `.scpt`, but I honestly don't rly trust its efficiency
   - [ ] or find a way to parse `.DS_Store`
 
-###### Apple Tags
+##### Apple Tags
 - [ ] Implement a way to visualise Apple's tags
   - i.e. the ones they use in Finder to colour/tag folders
   - I don't know how I'm gonna get these, but if I had to guess, it would be some AppleScript program
+
+##### Apple Search Dirs
+- [ ] Figure out how to get information about Apple's search dirs
 
 #### VSCode Integration
 - [ ] If there isn't a colour defined for a directory, then look into that dir's `.vscode` directory,
@@ -70,12 +77,30 @@
 - [ ] Implement a very similar feature to `eza`'s tree search,
   - in which you can see the recursive tree structure of a directory up to a certain depth
 
+#### Extended Flags
+- [ ] implement extended flags?
+  - [ ] `<sys/stat.h>` - line 366
+  - [ ] Extended flags ("EF") returned by `ATTR_CMNEXT_EXT_FLAGS` from `getattrlist/getattrlistbulk`
+
+#### Extended Path Highlighting
+- [ ] make each segment of a path be highlighted separately
+
+#### Related File Grouping
+- [ ] I want to have a feature where realted files are grouped together
+  - [ ] for example, `package.json` and `package-lock.json` could be grouped,
+        with `package-lock` appearing in the same way as a directory’s child appears.
+  - [ ] This should be done for:
+    - [ ] `package.json` > `package-lock.json`
+    - [ ] `<name>`       > `<name>.d/`
+    - [ ] `.git`         > `.gitignore`
+    - [ ] `.vscode`      > `.vscodeignore`
+  - [ ] for these, if the parent/child file is a dir, I’ll have to figure out how
+        I’m going to deal with them interfering with actual children of a dir
+
 #### Compression
 - [ ] See if there's a way where, if some fields have too much extra space to their sides,
   - they can be squished together to fit nicer, and take up less room.
-
 > For example:
-<!-- spell:disable -->
 ```sh
 ...
 drwxr-xr-x  5    160 jv   staff -              2 Days Ago  14:52  archive/
@@ -90,9 +115,7 @@ crw-r--r--  1    1,0 root staff -           Thu 11 Jun 26  01:34  _test_char_dev
 lrwxr-xr-x  1     19 jv   staff -               Yesterday  14:36  _test_link@ --> ~/.zprofile
 lrwxr-xr-x  1     28 jv   staff -               Yesterday  15:58  _test_link_3@ --> ~/.config/bash/bash_*
 ```
-<!--—-->
 > becomes something like:
-<!--—-->
 ```sh
 ...
 drwxr-xr-x  5   160 jv   staff -         2 Days Ago  14:52  archive/
@@ -107,7 +130,6 @@ crw-r--r--  1   1,0 root staff -      Thu 11 Jun 26  01:34  _test_char_dev
 lrwxr-xr-x  1    19 jv   staff -          Yesterday  14:36  _test_link@ --> ~/.zprofile
 lrwxr-xr-x  1    28 jv   staff -          Yesterday  15:58  _test_link_3@ --> ~/.config/bash/bash_*
 ```
-<!-- spell:enable -->
 
 ## [[END]]
 
@@ -146,7 +168,7 @@ lrwxr-xr-x  1    28 jv   staff -          Yesterday  15:58  _test_link_3@ --> ~/
 
 #### Colour Other Fields
 
-###### `mode_str`
+##### `mode_str`
 - [x] colour the first bit the same colour as its filetype
 - [x] colour each other bit based on whether its:
   - [x] read        ` .r--r--r-- ` `\e[092m`
@@ -166,27 +188,27 @@ lrwxr-xr-x  1    28 jv   staff -          Yesterday  15:58  _test_link_3@ --> ~/
     - [x] exec      ` .--------t ` `\e[044m`
     - [x] non-exec  ` .--------T ` `\e[104m`
 
-###### `nlink`
+##### `nlink`
 - [x] there should be a default colour `\e[36m`, and a colour for regular files with 2+ hardlinks `\e[105m`
 - [x] files with 2+ hardlinks should also have other visual flourishes on their filenames  `\e[21m \e[105m`
 
-###### `size`
+##### `size`
 - [x] a gradient of colours for different sized files
   - probably from `\e[92m` to `\e[31m`
 
-###### `usr_name`
+##### `usr_name`
 - [x] a different colour for:
   - [x] you   `›807DED`
   - [x] root  `\e[031m`
   - [x] other `\e[093m`
 
-###### `grp_name`
+##### `grp_name`
 - [x] a different colour for:
   - [x] yours   `\e[93m`
   - [x] root's  `\e[94m`
   - [x] others' `\e[91m`
 
-###### `flag_str`
+##### `flag_str`
 - [x] maybe a different colour for each type of flag??
   - [x] nodump      `\e[035m`
   - [x] uimmutable  `\e[092m`
@@ -204,7 +226,7 @@ lrwxr-xr-x  1    28 jv   staff -          Yesterday  15:58  _test_link_3@ --> ~/
   - [x] dataless    `\e[007m`
 - [x] and then a grey hyphen for no flags
 
-###### `time_str`
+##### `time_str`
 - [x] have a different colour for each named time:
   - [x] Now               `\e[38;2;203;210;242m`
   - [x] 1 min. ago        `\e[38;2;193;203;240m`
@@ -241,15 +263,13 @@ lrwxr-xr-x  1    28 jv   staff -          Yesterday  15:58  _test_link_3@ --> ~/
 #### Symlinks
 - [x] Figure out whether a symlink is valid or not, and adjust the visualisation based on that
 
-
 #### Apple Integration
 
-###### Apple Permissions (ACLs)
+##### Apple Permissions (ACLs)
 - Apple can create custom permissions for some files, which can be shown with `ls -le`.
-  - [ ] Implement a way to show those extra permissions
   - [x] Or at least to show an extra bit at the end of the permission string to indicate whether they exist
 
-###### Apple Aliases
+##### Apple Aliases
 - [x] Figure out how to find the target of an Apple alias file.
   - [x] It'll probably have to be done with some version of the stuff I'm using in the `alisma` program
     - luckily though, `.swift` files can be compiled into binaries, which should cut down on the time it takes to
@@ -271,8 +291,34 @@ lrwxr-xr-x  1    28 jv   staff -          Yesterday  15:58  _test_link_3@ --> ~/
 #### Options
 - [x] Implement an options/flags system to turn various features on/off
 
+#### Recursive Symlinks
+- [x] Add symlinks to symlinks (if ykwim)
+
+### Bug Fixes
+
+#### Firmlink
+- [x] Firmlinks not showing up when doing `lk /`
+  - [x] but they are showing up when doing `lk /Volumes`
+
+#### Relative Symlinks
+- [x] Relative symlink paths aren’t being calculated correctly
+  - [x] e.g. `lk tmp` works when in `/`, but `lk .` doesn’t work when in `/tmp`
+
+#### Dataless Directories
+- [x] Don’t try descending into dataless directories
+
+#### Recursive Sorting
+- [x] Files at the bottom level of recursion aren’t sorting
+  - [x] Oh i know why it happens - ive said that dirs w/ `< 2` children don’t have to be sorted,
+        but that also means that their children aren’t sorted
+    - [x] Basically just remove that check
+
+#### Raw Mode Highlighting
+- [x] fix raw mode highlighting (see `_dir.bak`)
+
 ## [[END]]
 
 -----------------------------------------------------------------------------------------------------------------------
 
 <!-- spell:word uimmutable uappend -->
+<!-- spell:ignoreRegexp /`[^`\n]+`|```[^]+?```/g -->
