@@ -89,7 +89,7 @@ bool checkXattr(const path_t path) {
 
 	// return early if there aren't any xattrs, or if we only care about
 	//  their existence (to show the `@` after the mode str), rather than their names/values
-	if (!LIST_XATTRS() || name_list_size <= 0) return name_list_size > 0;
+	if (!LIST_XATS() || name_list_size <= 0) return name_list_size > 0;
 
 	/* ——————————————————————————————————————————————————————————————— */
 

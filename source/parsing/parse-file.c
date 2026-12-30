@@ -6,11 +6,10 @@
 #include "debugging.h"
 
 #include "parse-file.h"
-#include "model/types.h"
-#include "options/options.h"
-
 #include "icons/icons.h"
+#include "model/types.h"
 #include "form/formatting.h"
+#include "options/options.h"
 #include "features/features.h"
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
@@ -94,12 +93,13 @@ void parseFile(FileStat *const pfile) {
 
 	if (do_suffix()) pfile->suffix = getTypeSuffix(pfile->mode);
 
+	// check if the file has an access control list ("+") or if it has any extended attributes ("@")
+	if (do_mode_str() || LIST_ACLS()) pfile->has_acl =	 checkACL(pfile->path);
+	if (do_mode_str() || LIST_XATS()) pfile->has_xat = checkXattr(pfile->path);
+
 	if (do_mode_str()) {
-		getMode(pfile->mode_str, pfile->mode);			 // find the basic mode string ("drwxr-xr-x")
-		setLen(FI_xat_acl,
-			(pfile->has_acl =	checkACL(pfile->path)) + // check if file has an access control list ("+")
-			(pfile->has_xat = checkXattr(pfile->path))	 // check if file has any extended attributes ("@")
-		);
+		getMode(pfile->mode_str, pfile->mode); // find the basic mode string ("drwxr-xr-x")
+		setLen(FI_xat_acl, pfile->has_acl + pfile->has_xat);
 	}
 
 	// calculate the lengths of the `inode` and `mode` fields (if they're being displayed)

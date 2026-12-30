@@ -18,18 +18,18 @@ int	 setOptions(const int argc, char *const *const argv);
 
 Note:
 I may change many of these short flags later, since, for quite a few of them,
-I just assigned flags to them cos there was one available - not cos I want it to stay that way
+I've just assigned flags to them cos there was one available - not cos I want it to stay that way
 
 ————————————————————————————————————————————————————————
 
--_	DO_DIVIDERS				-/
+-_							-/	DO_ABS
 -,							-%
--:							-+
+-:							-+	LIST_ACLS
 -.	DO_DIM_HIDDEN			-=
--@	LIST_XATTRS				-~	ABBR_PATHS
+-@	LIST_XATS				-~	ABBR_PATHS
 
--A	DO_DOTFILES				-a	[reserved for --all]
--B	DO_ABS					-b
+-A	DO_DOTFILES				-a	[ reserved for --all ]
+-B							-b
 -C	SORT_CASE_SENSIT		-c	DO_CLEAR
 -D	SORT_DIRS_FIRST			-d	DIRS_AS_FILES
 -E	do_mode_str				-e	do_mode
@@ -39,7 +39,7 @@ I just assigned flags to them cos there was one available - not cos I want it to
 -I	do_icon					-i	do_inum
 -J							-j
 -K							-k	do_link_to
--L	DEPTH					-l	[reserved for --long]
+-L	DEPTH					-l	[ reserved for --long ]
 -M	DO_MOUNTDEV				-m	DO_DEVNO_MAJMIN
 -N	do_dev_no				-n	do_nlink
 -O	DO_MOUNT_OWNER			-o
@@ -65,13 +65,12 @@ I just assigned flags to them cos there was one available - not cos I want it to
    /*│ option name		│default│ is	│ set	│ short	│ long flags								│*/	\
    /*│					│ value	│ field	│ --all │ flag	│											│*/	\
    /*├──────────────────┼───────┼───────┼───────┼───────┼───────────────────────────────────────────┤*/	\
-	X(DO_ABS			, false	, false	, false	, 'B'	, "absolute-path"	, "abs-path", "abs"		)	\
+	X(DO_ABS			, false	, false	, false	, '/'	, "absolute-path"	, "abs-path", "abs"		)	\
 	X(DO_PATH			, false	, false	, false	, 'p'	, "path"			, "full-path"			)	\
 	X(DO_CLEAR			, false	, false	, true	, 'c'	, "clear"									)	\
 	X(DO_HEADER			, false	, false	, true	, 'H'	, "header"			, "headers"				)	\
 	X(ABBR_PATHS		, true	, false	, true	, '~'	, "abbr"			, "abbr-paths"			)	\
 	X(DO_DOTFILES		, true	, false	, true	, 'A'	, "almost-all"								)	\
-	X(DO_DIVIDERS		, true	, false	, true	, '_'	, "divider"			, "dividers"			)	\
 	X(DO_MOUNTDEV		, true	, false	, true	, 'M'	, "mount"			, "mounts"				)	\
 	X(DO_FIRMLINKS		, true	, false	, true	, 'X'	, "firmlinks"		, "check-firmlinks"		)	\
 	X(LINKS_AS_DIRS		, true	, false	, true	, NSF	, "links-as-dirs"							)	\
@@ -86,7 +85,9 @@ I just assigned flags to them cos there was one available - not cos I want it to
 	X(SORT_DIRS_FIRST	, true	, false	, true	, 'D'	, "dirs-first"		, "sort-dirs-first"		)	\
 	X(SORT_CASE_SENSIT	, false	, false	, false	, 'C'	, "sort-case-sensitive"						)	\
    /*├ ─ ─ ─ ─ ─ ─ ─ ─ ─┼ ─ ─ ─ ┼ ─ ─ ─ ┼ ─ ─ ─ ┼ ─ ─ ─ ┼ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┤*/	\
-	X(LIST_XATTRS		, false	, false	, true	, '@'	, "list-xattrs"		, "xattr"	, "xattrs"	)	\
+	X(LIST_ACLS			, false	, false	, true	, '+'	, "list-xattrs"		, "xattr"	, "xattrs"	)	\
+   /*├ ─ ─ ─ ─ ─ ─ ─ ─ ─┼ ─ ─ ─ ┼ ─ ─ ─ ┼ ─ ─ ─ ┼ ─ ─ ─ ┼ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┤*/	\
+	X(LIST_XATS			, false	, false	, true	, '@'	, "list-xattrs"		, "xattr"	, "xattrs"	)	\
 	X(XAT_DO_COMP		, false	, false	, true	, NSF	, "xattr-comp"		, "xattr-compression"	)	\
 	X(XAT_STR_LEN		, true	, false	, true	, NSF	, "xattr-strlen"							)	\
 	X(XAT_INDENT_GUIDES	, false	, false	, false	, NSF	, "xattr-indent-guides"						)	\
