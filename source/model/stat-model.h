@@ -40,33 +40,33 @@
  *	information that would fill that memory.
  */
 struct FileStat {
-	FileStat	*parent	; // 8 /** This file's parent directory, if one is known. */
+	FileStat	*parent	; /** This file's parent directory, if one is known. */
 
 	// these two fields will only point to valid objects if `stat` succeeded on this file.
-	struct stat		*s	; // 8 /** Pointer to the struct returned when this file was passed to `stat`. */
-	FileStatFields	*f	; // 8 /** Fields which can only be derived if the file was successfully `stat`ted. */
+	struct stat		*s	; /** Pointer to the struct returned when this file was passed to `stat`. */
+	FileStatFields	*f	; /** Fields which can only be derived if the file was successfully `stat`ted. */
 
 	// the following fields are all taken directly from `struct dirent`.
-	char		*name	; // 8 /** A pointer to the place in `.path` where the file's name starts. */
-	const char	*path	; // 8 /** The path to this file, relative to its topmost ancestor. */
-	const char	*abspath; // 8 /** The absolute path to this file. */
-	ino_t		inum	; // 8 /** The inode number for this file. */
-	namlen_t	name_len; // 2 /** Length of the string pointed to by the `name` field (exc. `\0`). */
-	namlen_t	abs_len	; // 2 /** Length of the string pointed to by the `abspath` field (exc. `\0`). */
-	mode_t		mode	; // 2 /** The filetype and permissions (if `stat` worked) of the file. */
-	bool		is_dir	; // 1 /** Whether the file should be interpreted as a directory or not. */
+	char		*name	; /** A pointer to the place in `.path` where the file's name starts. */
+	const char	*path	; /** The path to this file, relative to its topmost ancestor. */
+	const char	*abspath; /** The absolute path to this file. */
+	ino_t		inum	; /** The inode number for this file. */
+	namlen_t	name_len; /** Length of the string pointed to by the `name` field (exc. `\0`). */
+	namlen_t	abs_len	; /** Length of the string pointed to by the `abspath` field (exc. `\0`). */
+	mode_t		mode	; /** The filetype and permissions (if `stat` worked) of the file. */
+	bool		is_dir	; /** Whether the file should be interpreted as a directory or not. */
 
 	// the following are fields which can be derived from just the information from `struct dirent`
-	bool		has_xat	; // 1 /** Whether this file has extended attributes. */
-	bool		has_acl	; // 1 /** Whether this file has an access control list. */
-	suff_t		suffix	; // 1 /** The symbol to be shown after a filename. From: `/` `@` `*` `=` `|` `%`. */
-	error_t		err_no	; // 1 /** The `errno` of a file, if it fails to process for some reason. */
+	bool		has_xat	; /** Whether this file has extended attributes. */
+	bool		has_acl	; /** Whether this file has an access control list. */
+	suff_t		suffix	; /** The symbol to be shown after a filename. From: `/` `@` `*` `=` `|` `%`. */
+	error_t		err_no	; /** The `errno` of a file, if it fails to process for some reason. */
 
-	FileColour	file_col; // 4 /** The colour which the file should be printed in. */
-	icon_t		icon	; // 4 /** The icon to be shown before a filename. */
+	FileColour	file_col; /** The colour which the file should be printed in. */
+	icon_t		icon	; /** The icon to be shown before a filename. */
 
-	modestr		mode_str; // 12 /** A string representation of the file's mode (type & permissions). */
-}; // 85 + 3 pad = 88 B
+	modestr		mode_str; /** A string representation of the file's mode (type & permissions). */
+};
 
 /* —— FileStatFields ——————————————————————————————————————————————————————————————————————————————————————————————— */
 
@@ -78,22 +78,22 @@ struct FileStat {
  *	stored in this struct is calculated and assigned manually at runtime, by parsers implemented in this project.
  */
 struct FileStatFields {
-	const TimeInfo *times[TT_COUNT]; // 32 /** Info about access, modification, change, and birth times of the file. */
-	
-	const TargetInfo *target; // 8 /** Information about the target of a link, if one exists. */
-	const MountInfo	 *mount	; // 8 /** Information about a mount point. If file isn't a mount point, then NULL. */
-	const GitInfo	 *git	; // 8 /** Information about a file's git branch and status. */
+	const TimeInfo *times[TT_COUNT]; /** Info about access, modification, change, and birth times of the file. */
 
-	const char	*size_str	; // 8 /** A string repr of the filesize. */
-	const char	*flag_str	; // 8 /** A string repr of the file's user-defined flags. `NULL` if file has no flags. */
-	const char	*usr_name	; // 8 /** The name of the file's owner. */
-	const char	*grp_name	; // 8 /** The name of the file's group. */
+	const TargetInfo *target; /** Information about the target of a link, if one exists. */
+	const MountInfo	 *mount	; /** Information about a mount point. If file isn't a mount point, then NULL. */
+	const GitInfo	 *git	; /** Information about a file's git branch and status. */
 
-	FileStat	*children	; // 8 /** If this file is a dir, then `children` points to an array of `FileStat`s. */
-	int32_t		child_count	; // 4 /** The number of children that the directory has. If not a directory, then -1. */
-	error_t		targ_err	; // 1 /** The errno from reading `FileStatFields::target` (not this file itself). */
-	unit_t		size_unit	; // 1 /** The unit of a file's size. Also indicates if size is in `maj,min` format. */
-}; // 102 + 2 pad = 104 B
+	const char	*size_str	; /** A string repr of the filesize. */
+	const char	*flag_str	; /** A string repr of the file's user-defined flags. `NULL` if file has no flags. */
+	const char	*usr_name	; /** The name of the file's owner. */
+	const char	*grp_name	; /** The name of the file's group. */
+
+	FileStat	*children	; /** If this file is a dir, then `children` points to an array of `FileStat`s. */
+	int32_t		child_count	; /** The number of children that the directory has. If not a directory, then -1. */
+	error_t		targ_err	; /** The errno from reading `FileStatFields::target` (not this file itself). */
+	unit_t		size_unit	; /** The unit of a file's size. Also indicates if size is in `maj,min` format. */
+};
 
 /* —— TargetInfo ——————————————————————————————————————————————————————————————————————————————————————————————————— */
 
@@ -113,20 +113,20 @@ struct FileStatFields {
  * @var TargetInfo::is_apple Whether the source of this link is a symbolic link, or an Apple alias file.
  */
 struct TargetInfo {
-	path_t			abspath	; // 1024	/** The absolute path to the target file. */
-	TargetInfo		*target	; // 8		/** If the target is itself a link, then a pointer to _that_ link's target. */
+	path_t			abspath	; /** The absolute path to the target file. */
+	TargetInfo		*target	; /** If the target is itself a link, then a pointer to _that_ link's target. */
 
-	const MountInfo	*mount	; // 8		/** Information about a mount point. NULL if target isn't a mount point. */
-	FileColour		colour	; // 4		/** The colour that the file should be displayed in. */
+	const MountInfo	*mount	; /** Information about a mount point. NULL if target isn't a mount point. */
+	FileColour		colour	; /** The colour that the file should be displayed in. */
 
-	namlen_t		path_off; // 2		/** The point in `abspath` where the raw `readlink`ed name begins. */
-	int8_t			loop_to	; // 1		/** If recursive, the index of the pointed-to file. `-1` otherwise. */
+	namlen_t		path_off; /** The point in `abspath` where the raw `readlink`ed name begins. */
+	int8_t			loop_to	; /** If recursive, the index of the pointed-to file. `-1` otherwise. */
 
-	error_t			targ_err; // 1		/** The errno from reading `TargetInfo::target` (not this target itself). */
-	suff_t			suffix	; // 1		/** The symbol to be shown after the target's name. */
-	bool			is_hln	; // 1		/** Whether this file is a hardlink or not. */
-	bool			is_apple; // 1		/** Whether the link that pointed to this target was an apple alias. */
-}; // 1049 + 7 pad = 1056 B
+	error_t			targ_err; /** The errno from reading `TargetInfo::target` (not this target itself). */
+	suff_t			suffix	; /** The symbol to be shown after the target's name. */
+	bool			is_hln	; /** Whether this file is a hardlink or not. */
+	bool			is_apple; /** Whether the link that pointed to this target was an apple alias. */
+};
 
 /* —— MountInfo ———————————————————————————————————————————————————————————————————————————————————————————————————— */
 
@@ -146,24 +146,24 @@ struct TargetInfo {
  * @var MountInfo::flags	Copy of mount-exported flags.
  */
 struct MountInfo {
-	path_t	fromname; // 1024	/** Where the filesystem is mounted from (usually `/dev/disk...`). */
-	mttyp_t	typename; // 16		/** Name of the type of filesystem. */
-	uid_t	owneruid; // 4		/** UID of the user that mounted the filesystem. */
-	flag_t	flags	; // 4		/** [Unused] Copy of mount-exported flags. */
-}; // 1048 + 0 pad = 1048 B
+	path_t	fromname; /** Where the filesystem is mounted from (usually `/dev/disk...`). */
+	mttyp_t	typename; /** Name of the type of filesystem. */
+	uid_t	owneruid; /** UID of the user that mounted the filesystem. */
+	flag_t	flags	; /** [Unused] Copy of mount-exported flags. */
+};
 
 /* —— GitInfo —————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 struct GitInfo {
-	GitBranchInfo  *branch; // 8 /** If file is root of a repo, a pointer to info about the repo. NULL otherwise. */
-	git_status_t	status; // 4 /** The status flags of the file. */
-}; // 12 + 4 pad = 16 B
+	GitBranchInfo  *branch; /** If file is root of a repo, a pointer to info about the repo. NULL otherwise. */
+	git_status_t	status; /** The status flags of the file. */
+};
 
 struct GitBranchInfo {
-	const char *branchname; // 8
-	GitBranchStatus status; // 4
-	branchlen_t branch_len; // 1
-}; // 13 + 3 pad = 16 B
+	const char *branchname;
+	GitBranchStatus status;
+	branchlen_t branch_len;
+};
 
 /* —— TimeInfo ————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
@@ -174,7 +174,7 @@ struct GitBranchInfo {
  * Contains the string that should be used to display the time, as well as the colour that that string should be
  * printed in.
  */
-struct TimeInfo { timestr str; TimeColour colour; }; // 36 + 0 pad = 36 B
+struct TimeInfo { timestr str; TimeColour colour; };
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 /* —— Helper Macros ———————————————————————————————————————————————————————————————————————————————————————————————— */
@@ -195,6 +195,8 @@ struct TimeInfo { timestr str; TimeColour colour; }; // 36 + 0 pad = 36 B
 	((FileStat*)(p_fs))		  != NULL && \
 	((FileStat*)(p_fs))->name != NULL	 \
 ))
+
+/* ——————————————————————————————————————————————————————————————— */
 
 /**
  * @def getPathLen
@@ -219,27 +221,11 @@ struct TimeInfo { timestr str; TimeColour colour; }; // 36 + 0 pad = 36 B
 	)														\
 )
 
+/* ——————————————————————————————————————————————————————————————— */
+
 /**
  * @def isFSDir
  * @brief Determine whether a `FileStat` object references a directory or not.
- *
- * Firstly, check if the `FileStat` object's mode defines it as a directory. If it does, then there's no need for more
- *	checks - return `true`.
- *
- * However, if the file isn't a directory, then:
- *
- *	- Check if it has a `FileStatFields` object.
- *
- *	- If it does, check if it has a target (i.e. that it's either a symlink, or an Apple alias).
- *
- *	- If it @a is a link/alias, then check if the suffix for the the target of that link has been set to be a
- *		directory's suffix.
- *
- *	-	- Since the mode of a target path isn't stored, this is the easiest way to determine whether the link points to
- *			a directory or not
- *
- * If any of these checks fail, then either the file isn't a directory, or we can't tell.
- * In either case, return `false`.
  *
  * @param p_fs[in] A pointer to the `FileStat` object which should be queried about being a directory.
  * @return `bool` – `true` if `p_fs` points to a `FileStat` object representing a directory. `false` otherwise.
@@ -249,6 +235,8 @@ struct TimeInfo { timestr str; TimeColour colour; }; // 36 + 0 pad = 36 B
 #define isFSDir(p_fs) ((bool)(			\
 	!DIRS_AS_FILES() && (p_fs)->is_dir	\
 ))
+
+/* ——————————————————————————————————————————————————————————————— */
 
 #define isAppleAlias(p_fs) ((bool)(	\
 	(p_fs)				!= NULL &&	\
