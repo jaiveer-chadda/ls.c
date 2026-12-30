@@ -342,6 +342,11 @@ _Static_assert(STRLEN_(LOOP_BOT_RGT) <= STRLEN_(LOOP_TOP_RGT),
 #define EQUALS_COL				toColour( .fg =	 14 ) // \e[096m
 #define NUMBER_COL				toColour( .fg = 216 ) // ›FFAB81
 
+/* —————————————————————————————————————— */
+
+#define TIMEDIG_COL				toColour( .fg = G_BYEL ) // \e[93m
+#define ISO_8601E_SEPCHR		L'T'
+
 /* —— GitInfo —————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 #define GIT_STRING_NO_BRANCH	"-- - "
