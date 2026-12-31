@@ -68,8 +68,8 @@ TargetInfo *getLink(FileStat *const pFS);
 void getMode(modestr mode_str, const mode_t oct_mode);
 char getTypeSuffix(const mode_t mode);
 
-XATsInfo *checkXattr(const path_t path);
-ACLsInfo *checkACL	(const path_t path);
+XATList * checkXattr(const path_t path);
+ACLList * checkACL	(const path_t path);
 
 /* —— mount.c —————————————————————————————————————————————————————————————————————————————————————————————————————— */
 

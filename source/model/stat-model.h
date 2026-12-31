@@ -57,8 +57,8 @@ struct FileStat {
 	bool		is_dir	; /** Whether the file should be interpreted as a directory or not. */
 
 	// the following are fields which can be derived from just the information from `struct dirent`
-	XATsInfo	*xat	; /** A pointer to a struct containing information about this file's extended attributes. */
-	ACLsInfo	*acl	; /** A pointer to a struct containing information about this file's access control list(s). */
+	XATList		*xat	; /** A pointer to a struct containing information about this file's extended attributes. */
+	ACLList		*acl	; /** A pointer to a struct containing information about this file's access control list(s). */
 	suff_t		suffix	; /** The symbol to be shown after a filename. From: `/` `@` `*` `=` `|` `%`. */
 	error_t		err_no	; /** The `errno` of a file, if it fails to process for some reason. */
 
@@ -96,17 +96,13 @@ struct FileStatFields {
 };
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
-/* —— XatInfo —————————————————————————————————————————————————————————————————————————————————————————————————————— */
+/* —— XATInfo / ACLInfo ———————————————————————————————————————————————————————————————————————————————————————————— */
 
-typedef struct XATsInfo {
-	size_t count;
-} XATsInfo;
+typedef struct XATList { XATInfo *arr; size_t count; } XATList;
+typedef struct ACLList { ACLInfo *arr; size_t count; } ACLList;
 
-/* —— ACLInfo —————————————————————————————————————————————————————————————————————————————————————————————————————— */
-
-typedef struct ACLsInfo {
-	size_t count;
-} ACLsInfo;
+typedef struct XATInfo { const char *name, *value;	 } XATInfo;
+typedef struct ACLInfo { const char *name, *value;	 } ACLInfo;
 
 /* —— TargetInfo ——————————————————————————————————————————————————————————————————————————————————————————————————— */
 

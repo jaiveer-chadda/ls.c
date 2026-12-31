@@ -86,7 +86,7 @@ I've just assigned flags to them cos there was one available - not cos I want it
 	X(SORT_DIRS_FIRST	, true	, false	, true	, 'D'	, "dirs-first"		, "sort-dirs-first"		)	\
 	X(SORT_CASE_SENSIT	, false	, false	, false	, 'C'	, "sort-case-sensitive"						)	\
    /*├ ─ ─ ─ ─ ─ ─ ─ ─ ─┼ ─ ─ ─ ┼ ─ ─ ─ ┼ ─ ─ ─ ┼ ─ ─ ─ ┼ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┤*/	\
-	X(LIST_ACLS			, false	, false	, true	, '+'	, "list-xattrs"		, "xattr"	, "xattrs"	)	\
+	X(LIST_ACLS			, false	, false	, true	, '+'	, "list-acls"		, "acl"		, "acls"	)	\
    /*├ ─ ─ ─ ─ ─ ─ ─ ─ ─┼ ─ ─ ─ ┼ ─ ─ ─ ┼ ─ ─ ─ ┼ ─ ─ ─ ┼ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┤*/	\
 	X(LIST_XATS			, false	, false	, true	, '@'	, "list-xattrs"		, "xattr"	, "xattrs"	)	\
 	X(XAT_DO_COMP		, false	, false	, true	, NSF	, "xattr-comp"		, "xattr-compression"	)	\

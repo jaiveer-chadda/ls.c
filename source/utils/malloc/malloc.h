@@ -29,7 +29,7 @@ void* e__realloc(void *ptr, size_t size DEBUG_ARGS);
 #define ecalloc(num, size)		e__calloc((num), (size) DEBUG_PARAMS)
 #define erealloc(ptr, size)		e__realloc((ptr), (size) DEBUG_PARAMS)
 
-/* —————————————————————————————————————————————————————————— */
+/* —————————————————————————————————————————————————————————— *///
 
 /** @brief Approximately multiplies a number by 1.5, in place. */
 #define MULT_BY_1_5(var) \
@@ -42,6 +42,17 @@ void* e__realloc(void *ptr, size_t size DEBUG_ARGS);
 /** @brief Approximately multiplies a number by 1.5, in place. If the number is <= 1, then set it to `default` */
 #define MULT_BY_1_5_DEFAULT(var, default) \
 	((var) = ((var) <= 1 ? (default) : ((var) + ((var) >> 1))))
+
+/* —————————————————————————————————————————————————————————— */
+
+/** @brief Reallocate new memory for `array`, and adjust `alloc` to the number of items that have been allocated. */
+#define REALLOC_FOR(array, count, alloc) do {		\
+	if ((count) + 1 > (alloc)) {					\
+		(array) = erealloc((array),					\
+			MULT_BY_1_5(alloc) * sizeof((array)[0])	\
+		);											\
+	}												\
+} while (0)
 
 /* —————————————————————————————————————————————————————————— */
 

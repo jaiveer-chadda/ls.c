@@ -10,14 +10,14 @@
 #include "debugging.h"
 #include "options/options.h"
 
-static const XATsInfo XAT_DUMMY__ = {0};
+static const XATList XAT_DUMMY__ = {0};
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 #ifndef DEBUG_MODE
-XATsInfo *checkXattr(const path_t path) {
+XATList *checkXattr(const path_t path) {
 	const ssize_t list_size = listxattr(path, NULL, 0, XATTR_NOFOLLOW);
-	return (XATsInfo*)(list_size > 0 ? &XAT_DUMMY__ : NULL);
+	return (XATList*)(list_size > 0 ? &XAT_DUMMY__ : NULL);
 }
 #else
 
@@ -55,7 +55,7 @@ static inline const char *parse_value(
 /* ——————————————————————————————————————————————————————————————— */
 
 // @
-XATsInfo *checkXattr(const path_t path) {
+XATList *checkXattr(const path_t path) {
 
 	static bool xat_opts_set = false;
 	static int XAT_OPTIONS = XATTR_NOFOLLOW;
@@ -93,17 +93,18 @@ XATsInfo *checkXattr(const path_t path) {
 	// return early if there aren't any xattrs, or if we only care about
 	//  their existence (to show the `@` after the mode str), rather than their names/values
 	if (!LIST_XATS() || name_list_size <= 0) {
-		return (XATsInfo*)(name_list_size > 0 ? &XAT_DUMMY__ : NULL);
+		return (XATList*)(name_list_size > 0 ? &XAT_DUMMY__ : NULL);
 	}
 
 	/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-	// this could be a stack allocation, but I don't want to use VLAs, so it's being allocated on the heap instead
+	/// The raw, NULL-delimited list of names returned by `listxattr`.
+	/// @note This could be on the stack, but I don't want to use VLAs, so it's being allocated on the heap instead.
 	char *const name_list = emalloc(name_list_size); /* [alloc:name_list] - freed locally */
 	const ssize_t new_list_size = listxattr(path, name_list, name_list_size, XAT_OPTIONS);
 
 	if (new_list_size != name_list_size) {
-		// I rly don't know if this would ever happen, but this check is here as a contingency
+		// I rly don't know if this would ever happen, but this check is here anyways, as a contingency
 		debug(WARNING, "xattr lists for '%s' were different sizes between runs of `listxattr`");
 		if (new_list_size <= 0) { efree(name_list); return NULL; }
 	}
@@ -115,12 +116,25 @@ XATsInfo *checkXattr(const path_t path) {
 	//		  ^		^	  ^	 (note the nullbytes)
 	// so we have to iterate through the `name_list` string to figure out where each of the names begin
 
-	/*TEMP*/ const char *names[32] = { name_list, NULL, /* ... */ }; /** @todo implement dynamic allocation */
+	/// Pointers to the beginning of each name in `name_list`.
+	/// @note I'm allocating far too much memory here, but it's honestly safer/easier to just allocate it all at once,
+	///			than have it be dynamic, and have to keep `realloc`ing.
+	const char **names = ecalloc(name_list_size, sizeof(char*)); /* [alloc:names] - freed locally */
 
-	ssize_t names_parsed = 0; /** The number of xattr names that have been parsed so far. */
-	ssize_t len_parsed	 = 0; /** The number of bytes of `name_list` that have been parsed. */
+	// we know that the first name in `name_list` begins at index 0, so we can fill it in immediately
+	names[0] = &name_list[0];
 
-	/*DBUG*/ debug(DEBUG, "%s", path);
+	/* ————————————————————————————————————————————————————————————— */
+
+	/// @note `xats->arr` is set to `NULL` initially, but then is allocated by `REALLOC_FOR`,
+	///			because of the rule that `realloc(NULL, ...)` will allocate new memory.
+	XATList *const xats = ecalloc(1, sizeof(XATList)); /* [alloc:xats,xat-arr] - both freed by `freeXAT` */
+	size_t alloc_count = 0;
+
+	/* ————————————————————————————————————————————————————————————— */
+
+	/// The number of bytes of `name_list` that have been parsed.
+	ssize_t len_parsed = 0;
 
 	while (len_parsed < name_list_size) {
 		// find the next nullbyte
@@ -132,11 +146,11 @@ XATsInfo *checkXattr(const path_t path) {
 		// since we now know the length of this name,
 		//	we're marking where the beginning of the *next* name is
 		// (+1 to mark the location of the *next* name)
-		names[names_parsed + 1] = name_list + len_parsed;
+		names[xats->count + 1] = name_list + len_parsed;
 
 		/* ——————————————————————————————————————————————————————————————— */
 
-		const char *const name = names[names_parsed];
+		const char *const name = names[xats->count];
 
 		// the length of the name that we'll use to test against known name values
 		//	(i.e. the length of the name without flags)
@@ -161,30 +175,53 @@ XATsInfo *checkXattr(const path_t path) {
 
 		/* ——————————————————————————————————————————————————————————————— */
 
-		/*DBUG*/ printf("%s:\n", name);
+		// technically the memory was allocated byone of the function's called by `parse_value`,
+		//	but it's easier to summarise it like this
+		/* [alloc:xat-value] - freed by `freeXAT` */
 		const char *const val_string = parse_value(name, value, test_name_len, value_len);
-		/*DBUG*/ printf("\33[91m%s\33[m\n", val_string);
-
-		/*TEMP*/ efree(val_string);
 
 		/* ——————————————————————————————————————————————————————————————— */
 
-		efree(value);
-		names_parsed++;
+		// make sure we've allocated enough memory to add the new `XATInfo` object
+		REALLOC_FOR(xats->arr, xats->count, alloc_count);
+
+		xats->arr[xats->count++] = (XATInfo){
+			// now allocate memory for the individual `name`
+			//	note: `memcpy(emalloc(...), ...)` is essentially `strdup`, except we already know the length
+			.name = memcpy(emalloc(name_len + 1), name, name_len + 1), /* [alloc:xat-name] - freed by `freeXAT` */
+			.value = val_string
+		};
 	}
 
 	/* ——————————————————————————————————————————————————————————————— */
 
 	efree(name_list); /* [free:name_list] - allocated locally */
+	efree(names);	  /* [free:names]	  - allocated locally */
 
-	/*DBUG*/ dline();
-	/*TEMP*/ return (XATsInfo*)(&XAT_DUMMY__);
+	#ifdef DEBUG_MODE /*DBUG*/
+		debug(DEBUG, "%s", path);
+		for (size_t i = 0; i < xats->count; i++)
+			printf("%s:\n\33[91m%s\33[m\n", xats->arr[i].name, xats->arr[i].value);
+		dline();
+	#endif
+
+	return xats;
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-void freeXAT(const XATsInfo *const xat) {
-	if (xat != &XAT_DUMMY__ && xat != NULL) efree(xat);
+void freeXAT(const XATList *const xats) {
+	if (xats == &XAT_DUMMY__ || xats == NULL) return;
+
+	for (size_t i = 0; i < xats->count; i++) {
+		const XATInfo *const xat = &xats->arr[i];
+		efree(xat->name	); /* [free:xat-name ] - allocated in `checkXattr` */
+		efree(xat->value); /* [free:xat-value] - allocated in `checkXattr` by `parse_value` */
+	}
+
+	/* [free:xats,xat-arr] - both allocated in `checkXattr` */
+	efree(xats->arr);
+	efree(xats);
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */

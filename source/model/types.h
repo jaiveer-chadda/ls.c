@@ -56,8 +56,8 @@ typedef error_t__ error_t; /** An unsigned integer guaranteed to be large enough
 typedef struct GitInfo			GitInfo;
 typedef struct GitBranchInfo	GitBranchInfo;
 
-typedef struct XATsInfo			XATsInfo;
-typedef struct ACLsInfo			ACLsInfo;
+typedef struct XATList XATList;	typedef struct XATInfo XATInfo;
+typedef struct ACLList ACLList;	typedef struct ACLInfo ACLInfo;
 
 /**
  * @struct TimeInfo
