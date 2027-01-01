@@ -33,7 +33,7 @@ static const DayOTWeek FIRST_DAY_OTW = DOTW_MON;
 
 /// Convert a numerical day of the week from the `Sunday = 0` format to a `FIRST_DAY_OTW = 0` format.
 #define DAY_OF_THE_WEEK(day) \
-	((((day) - FIRST_DAY_OTW) + DAYS_IN_WEEK) % DAYS_IN_WEEK)
+	((signed)((((signed)(day) - FIRST_DAY_OTW) + DAYS_IN_WEEK) % DAYS_IN_WEEK))
 
 #define GET_TIME_FMT() ( \
 	(t_diff < diff_midn + 0 * DAYS)	? TODAY_FMT		 :	\
