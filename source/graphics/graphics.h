@@ -325,6 +325,7 @@ _Static_assert(STRLEN_(LOOP_BOT_RGT) <= STRLEN_(LOOP_TOP_RGT),
 
 #define XAT_INDENT_COUNT		4
 #define XAT_NAME_COL			toColour( .fg = 147		) // ›AFAFFF
+#define XAT_FLAG_COL			toColour( .fg = 159		) // ›95FFFF
 
 /* —————————————————————————————————————— */
 

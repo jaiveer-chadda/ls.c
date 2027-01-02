@@ -173,8 +173,6 @@ XATList *checkXattr(const path_t path) {
 		}
 		assert(new_value_len == value_len);
 
-		if (xat_flags != NULL) { /** @todo implement parsing of `xat_flags` */ }
-
 		/* ——————————————————————————————————————————————————————————————— */
 
 		/// The visual width of the formatted value string, unless
@@ -234,6 +232,9 @@ static inline void freeXAT(const XATList *const xats) {
 
 #undef EOL
 
+#define fnwrite(ptr, nitems) \
+	fwrite((ptr), sizeof((ptr)[0]), (nitems), stdout)
+
 void print_xattr(const FileStat *const pFS, const lines_t lines, const uint8_t depth) {
 	if (!LIST_XATS() || pFS->xat == NULL) return;
 
@@ -269,7 +270,19 @@ void print_xattr(const FileStat *const pFS, const lines_t lines, const uint8_t d
 		);
 
 		colprint(XAT_NAME_COL);
-		printf(" %s%s:%s", xat->name, getcol(PUNCT), do_newline ? "" : " ");
+		putchar(' ');
+
+		const char *const flags = memchr(xat->name, '#', xat->namelen);
+		const size_t pure_name_len = flags ? flags - xat->name : xat->namelen;
+
+		fnwrite(xat->name, pure_name_len);
+
+		if (flags != NULL) {
+			colprint(PUNCT);
+			printf("#%s%s", getcol(XAT_FLAG_COL), flags + 1);
+		}
+
+		printf("%s:%s", getcol(PUNCT), do_newline ? "" : " ");
 
 		/* ——————————————————————————————————————————————————————————————— */
 
@@ -293,8 +306,7 @@ void print_xattr(const FileStat *const pFS, const lines_t lines, const uint8_t d
 				putspaces(XAT_INDENT_COUNT);
 			}
 
-			fwrite(SOL, sizeof(char), EOL - SOL, stdout);
-
+			fnwrite(SOL, EOL - SOL);
 			SOL = EOL + STRLEN("\n");
 		}
 
