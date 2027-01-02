@@ -45,6 +45,8 @@ void print_tree(
 bool  dirEmpty(const FileStat *const pFS, const uint8_t depth, const lines_t new_lines);
 bool fileError(const FileStat *const pFS, const uint8_t depth, const lines_t new_lines);
 
+unsigned short gettermwidth(void);
+
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 #endif /* !OUTPUT_H */
