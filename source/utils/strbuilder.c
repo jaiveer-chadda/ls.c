@@ -122,16 +122,37 @@ size_t sb_addchr(StringBuilder p_strb, const char chr) {
 
 /* ——————————————————————————————————————————————————————————————— */
 
+size_t sb_prestr(StringBuilder p_strb, const char *const src, const size_t size) {
+	if (size == 0) return 0;
+
+	sb_realloc(p_strb, size);
+
+	memmove(p_strb->root + size, p_strb->root, size);
+	memcpy(p_strb->root, src, size);
+
+	p_strb->head += size;
+
+	return size;
+}
+
+/* ——————————————————————————————————————————————————————————————— */
+
+size_t sb_prechr(StringBuilder p_strb, const char chr) {
+	return sb_prestr(p_strb, (char[2]){ chr }, 1);
+}
+
+/* ——————————————————————————————————————————————————————————————— */
+
 size_t sb_addwchr(StringBuilder p_strb, const wchar_t wchr) {
 	char byte_str[MB_LEN_MAX] = {0}; // multibyte string
-	const size_t byte_strlen = wcrtomb(byte_str, wchr, NULL);
+	const size_t byte_strlen = wcrtomb(byte_str, wchr, NULL); // [wcr]to[mb] == [wide char] to [multibyte]
 
-	if (byte_strlen != ((size_t)-1)) {
-		return sb_addstr(p_strb, byte_str, byte_strlen);
+	if (byte_strlen == (size_t)-1) {
+		debug(ERROR, "failed to convert wchar to byte string");
+		return 0;
 	}
 
-	debug(ERROR, "failed to convert wchar to byte string");
-	return 0;
+	return sb_addstr(p_strb, byte_str, byte_strlen);
 }
 
 /* ——————————————————————————————————————————————————————————————— */
@@ -198,12 +219,10 @@ size_t sb_printf(StringBuilder p_strb, const char *restrict fmt, ...) {
 /* —— Output Functions ————————————————————————————————————————————————————————————————————————————————————————————— */
 
 size_t sb_fputsf(StringBuilder p_strb, FILE *const file, const bool do_free) {
-	sb_endstr(p_strb);
-	fputs(p_strb->root, file);
-
 	const size_t len = length(p_strb);
-	if (do_free) sb_free(p_strb);
+	fwrite(p_strb->root, sizeof(char), len, file);
 
+	if (do_free) sb_free(p_strb);
 	return len;
 }
 
