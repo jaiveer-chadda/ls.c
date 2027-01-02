@@ -430,14 +430,15 @@ static inline size_t process_line(
 
 		/* ——————————————————————————————————————————————————————————————— */
 
-		// figure out if there are any `&esc;` escape sequences in the string
-		const char *esc_beg = memchr(str_cont_beg, '&', str_cont_len);
+		// figure out if there are any `&esc;` escape sequences or newlines in the string
+		const char *esc_beg = str_cont_beg + strcspn(str_cont_beg, "&\n");
+		// const char *esc_beg = memchr(str_cont_beg, '&', str_cont_len);
 
 		/* —— return - no escape in string ——————————————————————————————— */
 
-		// if there aren't any escapes, or we're not printing in colour,
+		// if there aren't any escapes/newlines, or we're not printing in colour,
 		//	then just print the string's contents & closing tag as normal
-		if (esc_beg == NULL || !DO_COLOUR()) {
+		if (*esc_beg == '\0' || esc_beg >= str_cont_end) {
 			add_tag(sb, tag_type, str_cont_beg, str_cont_len, PRINT_CLOSE_TAG);
 			return return_value;
 		}
@@ -447,40 +448,46 @@ static inline size_t process_line(
 		// otherwise, find, highlight, and colour the escape sequences
 		const char *esc_end = str_cont_beg;
 
-		/// @todo adjust this so it handles & escapes newlines
-
 		// while we can find an escape, && while that escape is still in bounds
-		while (esc_beg != NULL && (esc_beg < str_cont_end && esc_end < str_cont_end)) {
+		while (*esc_beg != '\0' && (esc_beg < str_cont_end && esc_end < str_cont_end)) {
 
 			// print from the end of the last escape to the beginning of this escape
 			if ((ptrdiff_t)(esc_beg - esc_end) > 0L) {
-				sb_printf(sb, ANSI8("%hd") "%.*s",
-					PLIST_TAG_INFO[PLT_string].con_col, (int)(esc_beg - esc_end), esc_end
-				);
+				if (DO_COLOUR()) sb_printf(sb, ANSI8("%hd"), PLIST_TAG_INFO[PLT_string].con_col);
+				sb_addstr(sb, esc_end, esc_beg - esc_end);
 			}
 
-			// find the end of this escape
-			esc_end = (const char*)memchr(esc_beg, ';', str_cont_end - esc_beg) + 1;
+			if (*esc_beg == '&') {
+				// find the end of this escape
+				esc_end = (const char*)memchr(esc_beg, ';', str_cont_end - esc_beg) + STRLEN(";");
 
-			// if we couldn't find the end of the escape, break, and print the rest of the line as normal
-			if (esc_end == NULL) {
-				debug(ERROR, "unterminated escape - line: `%.*s`", (int)line_len, line);
-				esc_end = esc_beg;
-				break;
+				// if we couldn't find the end of the escape, break, and print the rest of the line as normal
+				if (esc_end == NULL) {
+					debug(ERROR, "unterminated escape - line: `%.*s`", (int)line_len, line);
+					esc_end = esc_beg;
+					break;
+				}
+
+				// print this escape
+				if (DO_COLOUR()) sb_printf(sb, ANSI8("%hd"), ESCAPE_SEQ_COL);
+				sb_addstr(sb, esc_beg, esc_end - esc_beg);
+
+			} else {
+				assert(*esc_beg == '\n');
+
+				// this makes sure that strings with embedded newlines don't get un-indented
+				esc_end = esc_beg + STRLEN("\n");
+				add_newline(sb, indent);
 			}
-
-			// print this escape
-			sb_printf(sb, ANSI8("%hd") "%.*s", ESCAPE_SEQ_COL, (int)(esc_end - esc_beg), esc_beg);
 
 			// find the beginning of the next escape
-			esc_beg = memchr(esc_end, '&', str_cont_end - esc_end);
+			esc_beg = esc_end + strcspn(esc_end, "&\n");
 		}
 
 		if ((ptrdiff_t)(str_cont_end - esc_end) > 0) {
 			// print from the end of the final escape to the end of the string's contents
-			sb_printf(sb, ANSI8("%hd") "%.*s",
-				PLIST_TAG_INFO[PLT_string].con_col, (int)(str_cont_end - esc_end), esc_end
-			);
+			if (DO_COLOUR()) sb_printf(sb, ANSI8("%hd"), PLIST_TAG_INFO[PLT_string].con_col);
+			sb_addstr(sb, esc_end, str_cont_end - esc_end);
 		}
 
 		/* —— add closing tag & return ——————————————————————————————————— */
