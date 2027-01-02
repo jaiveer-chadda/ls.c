@@ -36,6 +36,7 @@
 
 #ifdef DEBUG_MODE
 
+	__attribute__((format(printf, 6, 7)))
 	void d__debug(
 		const LogLevelIdx level_,
 		const char *const time, const int lineno,

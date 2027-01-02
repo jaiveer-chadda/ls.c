@@ -100,7 +100,7 @@ XATList *checkXattr(const path_t path) {
 
 	if (new_list_size != name_list_size) {
 		// I rly don't know if this would ever happen, but this check is here anyways, as a contingency
-		debug(WARNING, "xattr lists for '%s' were different sizes between runs of `listxattr`");
+		debug(WARNING, "xattr lists for '%s' were different sizes between runs of `listxattr`", path);
 		if (new_list_size <= 0) { efree(name_list); return NULL; }
 	}
 
@@ -166,6 +166,11 @@ XATList *checkXattr(const path_t path) {
 		char *const value = emalloc(value_len);
 
 		const ssize_t new_value_len = getxattr(path, name, value, value_len, 0, XAT_OPTIONS);
+
+		if (new_value_len != value_len) {
+			// I rly don't know if this would ever happen, but this check is here anyways, as a contingency
+			debug(WARNING, "values for '%s' were different sizes between runs of `listxattr`", path);
+		}
 		assert(new_value_len == value_len);
 
 		if (xat_flags != NULL) { /** @todo implement parsing of `xat_flags` */ }

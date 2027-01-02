@@ -187,12 +187,8 @@ static inline void add_tag(StringBuilder sb,
 static inline size_t process_data_tag(
 	StringBuilder main_sb,
 	const char *const PLIST_END	, const size_t BUF_REMAINING,
-	const char *const LINE_END	, const size_t indent,
-	const char *const line_ni	, const size_t line_len_ni
+	const char *const LINE_END	, const size_t indent
 ) {
-	assert(line_len_ni == STRLEN("<data>"));
-	assert(memcmp(line_ni, "<data>", line_len_ni) == 0);
-
 	/* —— find tag boundaries ———————————————————————————————————————— */
 
 	// the `<data>` tag's contents begin at `LINE_END`,
@@ -518,7 +514,10 @@ static inline size_t process_line(
 		/* —— <data> ————————————————————————————————————————————————————— */
 
 		if (tag_type == PLT_data) {
-			return process_data_tag(sb, PLIST_END, BUF_REMAINING, LINE_END, indent, line_ni, line_len_ni);
+			assert(line_len_ni == STRLEN("<data>"));
+			assert(memcmp(line_ni, "<data>", line_len_ni) == 0);
+
+			return process_data_tag(sb, PLIST_END, BUF_REMAINING, LINE_END, indent);
 		}
 	}
 

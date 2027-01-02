@@ -53,7 +53,7 @@
 
 /* ——————————————————————————————————————————————————————————————— */
 
-#define BUFSIZE			(1 << 12)
+#define BUFSIZE			((size_t)(1 << 12))
 #define INIT_DEFS_COUNT	32
 
 #define COMMENT_CHAR	'#'
@@ -538,7 +538,7 @@ bool readIconConfigFile(const char *const config_path) {
 			debug(DEBUG, "%s : %3zu", STRINGIFY_IC_TYPE(ic_type), ICON_DEFS_COUNTS[ic_type]);
 
 			for (size_t i = 0; i < max_len; i++) {
-				const Icon icon = ICON_DEFINITIONS[ic_type][i];
+				const Icon icon = ICON_DEFINITIONS[ic_type][i]; (void)icon;
 				debug(INFO, "%3zu : %-*s = %lc", i, 30, icon.pattern, icon.icon);
 			}
 
