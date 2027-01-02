@@ -127,7 +127,7 @@ size_t sb_prestr(StringBuilder p_strb, const char *const src, const size_t size)
 
 	sb_realloc(p_strb, size);
 
-	memmove(p_strb->root + size, p_strb->root, size);
+	memmove(p_strb->root + size, p_strb->root, length(p_strb));
 	memcpy(p_strb->root, src, size);
 
 	p_strb->head += size;
@@ -239,6 +239,7 @@ char *sb_strcpy(StringBuilder p_strb, char *const buffer) {
 /* ——————————————————————————————————————————————————————————————— */
 
 char *sb_strdup(StringBuilder p_strb) {
+	if (p_strb == NULL) return NULL;
 	return sb_strcpy(p_strb, emalloc(length(p_strb) + 1));
 }
 
