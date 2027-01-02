@@ -252,12 +252,15 @@ void print_xattr(const FileStat *const pFS, const lines_t lines, const uint8_t d
 		/* ——————————————————————————————————————————————————————————————— */
 
 		const size_t line_len = tree_width + STRLEN(" ") + xat->namelen + STRLEN(": ");
+		const size_t term_width = gettermwidth();
 
 		// print an initial newline if the formatted value string contains a newline,
 		//	or if the string will overflow the screen
 		const bool do_newline = (
-			xat->width == VAL_CONTAINS_NL ||
-			line_len + xat->width > gettermwidth()
+			xat->width == VAL_CONTAINS_NL || (
+				line_len + xat->width > term_width
+				&& term_width != 0
+			)
 		);
 
 		colprint(XAT_NAME_COL);
