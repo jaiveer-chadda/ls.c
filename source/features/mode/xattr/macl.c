@@ -17,22 +17,30 @@
 
 /* ——————————————————————————————————————————————————————————————— */
 
-#define FLAG_STR_LEN	(STRLEN("00C1") + STRLEN(FLAG_SEP_STR))
-#define UUID_STR_LEN	(STRLEN("4E036806-9DE8-4926-ABA1-8B677D68F684"))
-#define MACL_STR_LEN	(FLAG_STR_LEN + UUID_STR_LEN)
-
 #define MACL_BEG_STR	"<["
 #define MACL_END_STR	"]>"
 
+#define FLAG_STR_LEN	(STRLEN("F1F2") + STRLEN(FLAG_SEP_STR))
+#define UUID_STR_LEN	(STRLEN("UUIDUUID-UUID-UUID-UUID-UUIDUUIDUUID"))
+#define MACL_STR_LEN	(FLAG_STR_LEN + UUID_STR_LEN)
+
+//						 STRLEN("<[F1F2;UUIDUUID-UUID-UUID-UUID-UUIDUUIDUUID]>")
+#define MACL_LINELEN	(STRLEN(MACL_BEG_STR) + FLAG_STR_LEN + UUID_STR_LEN + STRLEN(MACL_END_STR))
+
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-const char *parse_macl(const char *const data, const size_t len) {
+StringBuilder parse_macl(size_t *const width, const char *const data, const size_t len) {
 	assert(len % MACL_DATA_LEN == 0);
 	const size_t chunk_count = len / MACL_DATA_LEN;
+
+	assert(chunk_count != 0);
+
+	/* ——————————————————————————————————————————————————————————————— */
 
 	// initially allocate enough memory for at least one entry
 	StringBuilder sb = sb_init(STRLEN(MACL_BEG_STR) + MACL_STR_LEN + STRLEN(MACL_END_STR));
 	bool is_first = true;
+	size_t parsed_chunks = 0;
 
 	/* ——————————————————————————————————————————————————————————————— */
 
@@ -59,12 +67,9 @@ const char *parse_macl(const char *const data, const size_t len) {
 		}
 		is_first = false;
 
-		// add the two flag bytes, preserving their original order
-		sb_addcol(sb, FLAG_COL);
-		sb_printf(sb, "%02hhX%02hhX", chk_data[0], chk_data[1]);
-
-		sb_addcol(sb, LIGHT_PUNCT);
-		sb_addlit(sb, FLAG_SEP_STR);
+		// add the two flag bytes, preserving their original order, then add the separating string
+		sb_addcol(sb, FLAG_COL	 ); sb_printf(sb, "%02hhX%02hhX", chk_data[0], chk_data[1]);
+		sb_addcol(sb, LIGHT_PUNCT); sb_addlit(sb, FLAG_SEP_STR);
 
 		/* ——————————————————————————————————————————————————————————————— */
 
@@ -75,6 +80,8 @@ const char *parse_macl(const char *const data, const size_t len) {
 			if (IS_UUID_SEP(i)) sb_addchr(sb, UUID_SEP_CHR);
 			sb_printf(sb, "%02hhX", chk_data[i + 2]);
 		}
+
+		parsed_chunks++;
 	}
 
 	sb_addcol(sb, LIGHT_PUNCT); sb_addchr(sb, ']');
@@ -82,7 +89,8 @@ const char *parse_macl(const char *const data, const size_t len) {
 
 	/* ——————————————————————————————————————————————————————————————— */
 
-	return sb_strdup(sb);
+	*width = parsed_chunks <= 1 ? MACL_LINELEN : (size_t)-1;
+	return sb;
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */

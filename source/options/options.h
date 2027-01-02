@@ -90,7 +90,7 @@ I've just assigned flags to them cos there was one available - not cos I want it
    /*├ ─ ─ ─ ─ ─ ─ ─ ─ ─┼ ─ ─ ─ ┼ ─ ─ ─ ┼ ─ ─ ─ ┼ ─ ─ ─ ┼ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┤*/	\
 	X(LIST_XATS			, false	, false	, true	, '@'	, "list-xattrs"		, "xattr"	, "xattrs"	)	\
 	X(XAT_DO_COMP		, false	, false	, true	, NSF	, "xattr-comp"		, "xattr-compression"	)	\
-	X(XAT_STR_LEN		, true	, false	, true	, NSF	, "xattr-strlen"							)	\
+	X(XAT_SHOW_LEN		, true	, false	, true	, NSF	, "xattr-len"								)	\
 	X(XAT_INDENT_GUIDES	, false	, false	, false	, NSF	, "xattr-indent-guides"						)	\
    /*├──────────────────┼───────┼───────┼───────┼───────┼───────────────────────────────────────────┤*/	\
 	X(do_icon			, true	, true	, true	, 'I'	, "icon"			, "icons"				)	\

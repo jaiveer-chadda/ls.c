@@ -8,6 +8,7 @@
 #include "malloc.h"
 #include "strings.h"
 #include "debugging.h"
+#include "strbuilder.h"
 #include "output/output.h"
 #include "options/options.h"
 
@@ -15,37 +16,30 @@ static const XATList XAT_DUMMY__ = {0};
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-#ifndef DEBUG_MODE
-XATList *checkXattr(const path_t path) {
-	const ssize_t list_size = listxattr(path, NULL, 0, XATTR_NOFOLLOW);
-	return (XATList*)(list_size > 0 ? &XAT_DUMMY__ : NULL);
-}
-#else
-
-/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
-
-static inline const char *parse_value(
-	const char *const name, const char *const value,
-	const size_t name_len , const size_t value_len
+static inline StringBuilder parse_value(
+	size_t *const width, const char *const name, const char *const value, const size_t name_len, const size_t value_len
 ) {
+	// if `*width == -1`, it means that the formatted value contains a newline, therefore the width should be ignored
+	*width = VAL_CONTAINS_NL;
+
 	// if the value begins with `bplist00`, it should be formatted as a plist
 	if (strncmp(value, "bplist00", STRLEN("bplist00")) == 0)
-		return parse_bplist(value, value_len);
+		return parse_bplist(value, value_len); // always contains a newline, so `*width` always == -1
 
 	// if the name (without any flags) is `com.apple.lastuseddate`, then use its custom formatter
 	if (strncmp(name, "com.apple.lastuseddate", name_len) == 0 && (value_len == LASTUSEDDATE_DATA_LEN))
-		return parse_lastuseddate(value);
+		return parse_lastuseddate(width, value);
 
 	// use `macl`'s custom formatter (array of [flags & uuid])
 	if (strncmp(name, "com.apple.macl", name_len) == 0 && (value_len % MACL_DATA_LEN == 0))
-		return parse_macl(value, value_len);
+		return parse_macl(width, value, value_len);
 
 	// if the value is valid utf-8, then print it as a regular string
 	if (is_valid_utf8(value, value_len))
-		return parse_utf8_escaped(value, value_len);
+		return parse_utf8_escaped(width, value, value_len);
 
 	// if nothing else matches, print the value as an array of bytes, capped at `BYTE_ARRAY_MAXLEN`
-	return parse_byte_array(value, value_len);
+	return parse_byte_array(width, value, value_len);
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
@@ -117,9 +111,11 @@ XATList *checkXattr(const path_t path) {
 	//		  ^		^	  ^	 (note the nullbytes)
 	// so we have to iterate through the `name_list` string to figure out where each of the names begin
 
-	/// Pointers to the beginning of each name in `name_list`.
-	/// @note I'm allocating far too much memory here, but it's honestly safer/easier to just allocate it all at once,
-	///			than have it be dynamic, and have to keep `realloc`ing.
+	/**
+	 * @brief Pointers to the beginning of each name in `name_list`.
+	 * @note I'm allocating far too much memory here, but it's honestly safer/easier to just allocate it all at once,
+	 *			than have it be dynamic, and have to keep `realloc`ing.
+	 */
 	const char **names = ecalloc(name_list_size, sizeof(char*)); /* [alloc:names] - freed locally */
 
 	// we know that the first name in `name_list` begins at index 0, so we can fill it in immediately
@@ -176,11 +172,18 @@ XATList *checkXattr(const path_t path) {
 
 		/* ——————————————————————————————————————————————————————————————— */
 
-		// technically the memory was allocated byone of the function's called by `parse_value`,
+		/// The visual width of the formatted value string, unless
+		///		the formatted string contains an embedded newline, in which case `valwidth == (size_t)-1`.
+		size_t valwidth = 0;
+
+		// technically the memory was allocated by one of the function's called by `parse_value`,
 		//	but it's easier to summarise it like this
 		/* [alloc:xat-value] - freed by `freeXAT` */
-		const char *const val_string = parse_value(name, value, test_name_len, value_len);
+		StringBuilder sb_value = parse_value(&valwidth, name, value, test_name_len, value_len);
 		efree(value);
+
+		// if the formatted value contains a newline, then prepend a newline to the value string
+		// if (sb_value != NULL && valwidth == VAL_CONTAINS_NL) sb_prechr(sb_value, '\n');
 
 		/* ——————————————————————————————————————————————————————————————— */
 
@@ -191,7 +194,10 @@ XATList *checkXattr(const path_t path) {
 			// now allocate memory for the individual `name`
 			//	note: `memcpy(emalloc(...), ...)` is essentially `strdup`, except we already know the length
 			.name = memcpy(emalloc(name_len + 1), name, name_len + 1), /* [alloc:xat-name] - freed by `freeXAT` */
-			.value = val_string
+			.value = sb_strdup(sb_value),
+
+			.namelen = name_len,
+			.width = valwidth
 		};
 	}
 
@@ -229,37 +235,67 @@ void print_xattr(const FileStat *const pFS, const lines_t lines, const uint8_t d
 	const bool has_children = pFS->f != NULL && pFS->f->child_count != 0;
 	const XATList *const xats = pFS->xat;
 
+	/* ——————————————————————————————————————————————————————————————— */
+
 	for (size_t i = 0; i < xats->count; i++) {
 		const XATInfo *const xat = &xats->arr[i];
 		const bool is_last = i == xats->count - 1 && !has_children;
 
+		/* ——————————————————————————————————————————————————————————————— */
+
 		colprint(RESET_ALL);
 		putchar('\n');
 
-		print_empty_tree(lines, depth + 1, is_last, PRINT_BRANCH);
+		size_t tree_width = 0;
+		print_empty_tree_addlen(lines, depth + 1, is_last, PRINT_BRANCH, &tree_width);
 
-		colprint(toColour( .fg = 147 ));
-		printf(" %s%s: ", xat->name, getcol(PUNCT));
+		/* ——————————————————————————————————————————————————————————————— */
 
-		const char *SOL = xat->value;
+		const size_t line_len = tree_width + STRLEN(" ") + xat->namelen + STRLEN(": ");
+
+		// print an initial newline if the formatted value string contains a newline,
+		//	or if the string will overflow the screen
+		const bool do_newline = (
+			xat->width == VAL_CONTAINS_NL ||
+			line_len + xat->width > gettermwidth()
+		);
+
+		colprint(XAT_NAME_COL);
+		printf(" %s%s:%s", xat->name, getcol(PUNCT), do_newline ? "" : " ");
+
+		/* ——————————————————————————————————————————————————————————————— */
+
+		/// @todo if `xat->value == NULL`, print an error message instead
+		if (xat->value == NULL) continue;
+
+		/* ——————————————————————————————————————————————————————————————— */
+
+		const char *const value = xat->value + (xat->value[0] == '\n');
+
+		/// @note The only purpose of `"dummy string"` is so that `EOL[0] != '\0'` on the first iteration.
 		const char *EOL = "dummy string";
+		const char *SOL = value;
 
 		while (*EOL != '\0') {
 			EOL = strchrnul(SOL, '\n');
 
-			colprint(RESET_ALL); putchar('\n');
-			print_empty_tree(lines, depth + 1, is_last, NO_PRINT_BRANCH);
-			putspaces(4);
+			if (do_newline) {
+				colprint(RESET_ALL); putchar('\n');
+				print_empty_tree(lines, depth + 1, is_last, NO_PRINT_BRANCH);
 
-			printf("%.*s", (int)(EOL - SOL), SOL);
+				/*FIXME*/ colprint(RESET_ALL);
+				putspaces(XAT_INDENT_COUNT);
+			}
+
+			fwrite(SOL, sizeof(char), EOL - SOL, stdout);
 
 			SOL = EOL + STRLEN("\n");
 		}
 	}
 
+	/* ——————————————————————————————————————————————————————————————— */
+
 	freeXAT(xats);
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
-
-#endif /* !DEBUG_MODE */

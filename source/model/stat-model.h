@@ -98,11 +98,14 @@ struct FileStatFields {
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 /* —— XATInfo / ACLInfo ———————————————————————————————————————————————————————————————————————————————————————————— */
 
-typedef struct XATList { XATInfo *arr; size_t count; } XATList;
 typedef struct ACLList { ACLInfo *arr; size_t count; } ACLList;
+typedef struct XATList { XATInfo *arr; size_t count; } XATList;
 
-typedef struct XATInfo { const char *name, *value;	 } XATInfo;
 typedef struct ACLInfo { const char *name, *value;	 } ACLInfo;
+typedef struct XATInfo {
+	const char *name, *value;
+	size_t namelen, width;
+} XATInfo;
 
 /* —— TargetInfo ——————————————————————————————————————————————————————————————————————————————————————————————————— */
 

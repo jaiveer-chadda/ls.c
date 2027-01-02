@@ -8,7 +8,7 @@
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-const char *parse_bplist(const char *const data, const size_t len) {
+StringBuilder parse_bplist(const char *const data, const size_t len) {
 
 	const CFDataRef input_data = CFDataCreate(NULL, (unsigned char*)data, (CFIndex)len);
 	// I don't know why we're comparing a struct to `NULL`, but that's what was explicitly stated in the docs
@@ -73,7 +73,10 @@ const char *parse_bplist(const char *const data, const size_t len) {
 
 	CFRelease(xml_cf);
 
-	return format_plist(output_str, xml_len);
+	StringBuilder sb_out = format_plist(output_str, xml_len);
+
+	efree(output_str);
+	return sb_out;
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */

@@ -2,6 +2,7 @@
 
 #include <stdio.h>
 
+#include "_xattr.h"
 #include "debugging.h"
 #include "strbuilder.h"
 #include "model/types.h"
@@ -10,72 +11,93 @@
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-static inline void add_esc_seq(StringBuilder sb, const Colour colour, const char *restrict fmt, const char chr) {
-	char esc_buf[5] = {0};
-	const int esc_len = snprintf(esc_buf, sizeof(esc_buf), fmt, chr);
-
-	sb_addcol(sb, colour);
-	sb_addstr(sb, esc_buf, esc_len);
-}
+#define DO_OCT_ESC(chr_) (	00 <= (chr_) && (chr_) <=	07 )
+#define DO_HEX_ESC(chr_) ( 0x8 <= (chr_) && (chr_) <= 0x1F )
 
 /* ——————————————————————————————————————————————————————————————— */
 
-const char *parse_utf8_escaped(const char *const data, const size_t len) {
+#define ADD_ESC_CHR(colour, seq) do {		\
+	sb_addcol(sb, (XAT_STR_COL_##colour));	\
+	*width += sb_addlit(sb, (seq));			\
+} while (0)
+
+#define ADD_ESC_SEQ(colour, fmt) do {		\
+	sb_addcol(sb, (XAT_STR_COL_##colour));	\
+	*width += sb_printf(sb, (fmt), *chr);	\
+} while (0)
+
+/* ——————————————————————————————————————————————————————————————— */
+
+StringBuilder parse_utf8_escaped(size_t *const width, const char *const data, const size_t len) {
 
 	StringBuilder sb = sb_init(len);
+	*width = 0;
 
-	if (XAT_STR_LEN()) {
-		char length_buf[64] = {0};
+	/* ——————————————————————————————————————————————————————————————— */
 
-		const int length_str_len = snprintf(length_buf, sizeof(length_buf),
-			"%s[%slen %s= %s%'zu%s] ",
+	setActive(RESET_ALL);
 
-			getcol(PUNCT), /*[*/ RESET_IFCOL, /*len*/
-			ANSI_IFCOL("96"), /*=*/
-			ANSI_IFCOL("38;5;216"), len,
-			PUNCT_ANSI /*]*/
-		);
+	if (XAT_SHOW_LEN()) {
+		*width = STRLEN("[len =") + STRLEN("] ");
 
-		if (length_str_len > 0) {
-			sb_addstr(sb, length_buf, length_str_len);
-		} else {
-			debug(ERROR, "`snprintf` error - likely length string too long");
-		}
+		sb_addcol(sb, LIGHT_PUNCT);	sb_addchr(sb, '['	);
+		sb_addcol(sb, RESET_ALL	 ); sb_addlit(sb, "len ");
+		sb_addcol(sb, EQUALS_COL ); sb_addchr(sb, '='	);
+		sb_addcol(sb, NUMBER_COL ); *width += sb_printf(sb, " %'zu", len);
+		sb_addcol(sb, LIGHT_PUNCT);	sb_addlit(sb, "] "	);
 	}
 
+	/* ——————————————————————————————————————————————————————————————— */
+
 	sb_addcol(sb, XAT_STR_COL_QUO);
-	sb_addchr(sb, '"');
+	*width += sb_addchr(sb, '"');
+
+	const size_t prefix_len = sb_length(sb);
+	/*TEMP*/ (void)prefix_len;
+
+	/* ——————————————————————————————————————————————————————————————— */
 
 	for (const char *chr = data; chr < data + len; chr++) {
 		switch (*chr) {
-			case '\\': sb_addcol(sb, XAT_STR_COL_GEN); sb_addlit(sb, "\\\\"	); break; // ›BD0060
-			case '\0': sb_addcol(sb, XAT_STR_COL_NUL); sb_addlit(sb, "\\0"	); break; // \e[007m
-			case '\a': sb_addcol(sb, XAT_STR_COL_BEL); sb_addlit(sb, "\\a"	); break; // \e[032m
-			case '\b': sb_addcol(sb, XAT_STR_COL_GEN); sb_addlit(sb, "\\b"	); break; // ›BD0060
-			case '\v': sb_addcol(sb, XAT_STR_COL_GEN); sb_addlit(sb, "\\v"	); break; // ›BD0060
-			case '\f': sb_addcol(sb, XAT_STR_COL_GEN); sb_addlit(sb, "\\f"	); break; // ›BD0060
-			case '\n': sb_addcol(sb, XAT_STR_COL_NLS); sb_addlit(sb, "\\n"	); break; // \e[033m
-			case '\r': sb_addcol(sb, XAT_STR_COL_NLS); sb_addlit(sb, "\\r"	); break; // \e[033m
-			case '\t': sb_addcol(sb, XAT_STR_COL_SPC); sb_addlit(sb, "\\t"	); break; // \e[034m
-			case ' ' : sb_addcol(sb, XAT_STR_COL_SPC); sb_addlit(sb, "·"	); break; // \e[034m
-			case  033: sb_addcol(sb, XAT_STR_COL_ESC); sb_addlit(sb, "\\e"	); break; // \e[094m
-			case 0x7F: sb_addcol(sb, XAT_STR_COL_DEL); sb_addlit(sb, "^?"	); break; // \e[035m
+			case '\\': ADD_ESC_CHR(GEN, "\\\\"); break; // ›BD0060
+			case '\0': ADD_ESC_CHR(NUL, "\\0" ); break; // \e[007m
+			case '\a': ADD_ESC_CHR(BEL, "\\a" ); break; // \e[032m
+			case '\b': ADD_ESC_CHR(GEN, "\\b" ); break; // ›BD0060
+			case '\v': ADD_ESC_CHR(GEN, "\\v" ); break; // ›BD0060
+			case '\f': ADD_ESC_CHR(GEN, "\\f" ); break; // ›BD0060
+			case '\n': ADD_ESC_CHR(NLS, "\\n" ); break; // \e[033m
+			case '\r': ADD_ESC_CHR(NLS, "\\r" ); break; // \e[033m
+			case '\t': ADD_ESC_CHR(SPC, "\\t" ); break; // \e[034m
+			case ' ' : ADD_ESC_CHR(SPC, "·"	  ); break; // \e[034m
+			case  033: ADD_ESC_CHR(ESC, "\\e" ); break; // \e[094m
+			case 0x7F: ADD_ESC_CHR(DEL, "^?"  ); break; // \e[035m
 
 			default: {
-				if		( 00 <= *chr && *chr <=   07) add_esc_seq(sb, XAT_STR_COL_OCT, "\\%hhu" , *chr); // \e[091m
-				else if (0x8 <= *chr && *chr <= 0x1F) add_esc_seq(sb, XAT_STR_COL_HEX, "\\x%02X", *chr); // \e[095m
+				if		(DO_OCT_ESC(*chr)) ADD_ESC_SEQ(OCT, "\\%hhu" ); // \e[091m
+				else if (DO_HEX_ESC(*chr)) ADD_ESC_SEQ(HEX, "\\x%02X"); // \e[095m
 				else {
 					sb_addcol(sb, XAT_STR_COL_REG); // \e[092m
 					sb_addchr(sb, *chr);
+					(*width)++;
 				}
 			}
 		}
+
+		/*FIXME*/
+		if (*chr == ' ') *width -= (STRLEN("·") - 1);
 	}
+
+	/* ——————————————————————————————————————————————————————————————— */
 
 	sb_addcol(sb, XAT_STR_COL_QUO);
 	sb_addchr(sb, '"');
+	(*width)++;
 
-	return sb_strdup(sb);
+	/*TODO*/ if (false) *width = VAL_CONTAINS_NL;
+
+	/* ——————————————————————————————————————————————————————————————— */
+
+	return sb;
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */

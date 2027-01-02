@@ -446,6 +446,8 @@ static inline size_t process_line(
 		// otherwise, find, highlight, and colour the escape sequences
 		const char *esc_end = str_cont_beg;
 
+		/// @todo adjust this so it handles & escapes newlines
+
 		// while we can find an escape, && while that escape is still in bounds
 		while (esc_beg != NULL && (esc_beg < str_cont_end && esc_end < str_cont_end)) {
 
@@ -533,7 +535,7 @@ static inline size_t process_line(
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 /* ── ── format_plist() ── ───────────────────────────────────────────────────────────────────────────────────────── */
 
-const char *format_plist(const char *const plist, const size_t pl_len) {
+StringBuilder format_plist(const char *const plist, const size_t pl_len) {
 
 	StringBuilder sb = sb_init(pl_len);
 
@@ -560,8 +562,7 @@ const char *format_plist(const char *const plist, const size_t pl_len) {
 
 	/* —— cleanup & return ——————————————————————————————————————————— */
 
-	efree(plist);
-	return sb_strdup(sb);
+	return sb;
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */

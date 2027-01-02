@@ -35,7 +35,7 @@
  *								`yyyy-mm-dd HH:MM:SS.nnnnnnnnn+zzzz or
  *								`yyyy-mm-dd HH:MM:SS.nnnnnnnnnZ`
  */
-const char *parse_lastuseddate(const char *const data) {
+StringBuilder parse_lastuseddate(size_t *const width, const char *const data) {
 
 	/* —— get raw secs / nsec ———————————————————————————————————————— */
 
@@ -98,6 +98,7 @@ const char *parse_lastuseddate(const char *const data) {
 	/* —— create str w/o TZ —————————————————————————————————————————— */
 
 	StringBuilder sb = sb_init(ISO_8601E_MAXLEN);
+	*width = 0;
 
 	sb_printf(sb,							"%2$s"
 			"%04$.*05$s"	"%1$s"	"-"		"%2$s"
@@ -119,6 +120,8 @@ const char *parse_lastuseddate(const char *const data) {
 		nsec, (int)STRLEN("nnnnnnnnn")
 	);
 
+	*width += STRLEN("yyyy-mm-ddTHH:MM:SS.nnnnnnnnn");
+
 	/* —— add TZ to str —————————————————————————————————————————————— */
 
 	// if the timezone is in the form `±HHMM` (and != `+00:00`)
@@ -129,15 +132,18 @@ const char *parse_lastuseddate(const char *const data) {
 		sb_addcol(sb, TIMEDIG_COL); sb_addstr(sb, p_tz + STRLEN("+"), 2);
 		sb_addcol(sb, LIGHT_PUNCT); sb_addchr(sb, ':');
 		sb_addcol(sb, TIMEDIG_COL); sb_addstr(sb, p_tz + STRLEN("+zz"), 2);
+		*width += STRLEN("+zz:zz");
 
 		assert(p_tz[STRLEN("+zzzz")] == '\0', "there shouldn't be any characters after `±HHMM`");
 
 	} else {
 		assert((p_tz[0] == 'Z' && p_tz[1] == '\0') || IS_TZ_UTC(p_tz),
-			"the timezone should either be just the letter `Z`, or it should be `+00:00`"
+			"the timezone should either be just the letter `Z`, or it should be `+0000`"
 		);
+
 		sb_addcol(sb, LIGHT_PUNCT);
 		sb_addchr(sb, 'Z');
+		(*width)++;
 	}
 
 	/* —— cleanup & return ——————————————————————————————————————————— */
@@ -148,7 +154,7 @@ const char *parse_lastuseddate(const char *const data) {
 	//	`2026-06-25T18:19:37.398944974±04:00`
 	//	 or
 	//	`2026-06-25T14:19:37.398944974Z`
-	return sb_strdup(sb);
+	return sb;
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
