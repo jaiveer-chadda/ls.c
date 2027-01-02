@@ -29,6 +29,8 @@ void print_time_raw(const FileStat *const pFS, const TimeType type);
 void print_name	(const	FileStat *const pFS	 , size_t *const line_len);
 void print_mount(const MountInfo *const mount, size_t *const line_len);
 
+void print_xattr(const FileStat *const pFS, const lines_t lines, const uint8_t level);
+
 void print_link(
 	const FileStat *const pFS,
 	const lines_t lines, const uint8_t level, const bool parent_is_last,

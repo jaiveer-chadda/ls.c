@@ -8,6 +8,7 @@
 #include "malloc.h"
 #include "strings.h"
 #include "debugging.h"
+#include "output/output.h"
 #include "options/options.h"
 
 static const XATList XAT_DUMMY__ = {0};
@@ -179,6 +180,7 @@ XATList *checkXattr(const path_t path) {
 		//	but it's easier to summarise it like this
 		/* [alloc:xat-value] - freed by `freeXAT` */
 		const char *const val_string = parse_value(name, value, test_name_len, value_len);
+		efree(value);
 
 		/* ——————————————————————————————————————————————————————————————— */
 
@@ -198,19 +200,12 @@ XATList *checkXattr(const path_t path) {
 	efree(name_list); /* [free:name_list] - allocated locally */
 	efree(names);	  /* [free:names]	  - allocated locally */
 
-	#ifdef DEBUG_MODE /*DBUG*/
-		debug(DEBUG, "%s", path);
-		for (size_t i = 0; i < xats->count; i++)
-			printf("%s:\n\33[91m%s\33[m\n", xats->arr[i].name, xats->arr[i].value);
-		dline();
-	#endif
-
 	return xats;
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-void freeXAT(const XATList *const xats) {
+static inline void freeXAT(const XATList *const xats) {
 	if (xats == &XAT_DUMMY__ || xats == NULL) return;
 
 	for (size_t i = 0; i < xats->count; i++) {
@@ -222,6 +217,47 @@ void freeXAT(const XATList *const xats) {
 	/* [free:xats,xat-arr] - both allocated in `checkXattr` */
 	efree(xats->arr);
 	efree(xats);
+}
+
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+#undef EOL
+
+void print_xattr(const FileStat *const pFS, const lines_t lines, const uint8_t depth) {
+	if (!LIST_XATS() || pFS->xat == NULL) return;
+
+	const bool has_children = pFS->f != NULL && pFS->f->child_count != 0;
+	const XATList *const xats = pFS->xat;
+
+	for (size_t i = 0; i < xats->count; i++) {
+		const XATInfo *const xat = &xats->arr[i];
+		const bool is_last = i == xats->count - 1 && !has_children;
+
+		colprint(RESET_ALL);
+		putchar('\n');
+
+		print_empty_tree(lines, depth + 1, is_last, PRINT_BRANCH);
+
+		colprint(toColour( .fg = 147 ));
+		printf(" %s%s: ", xat->name, getcol(PUNCT));
+
+		const char *SOL = xat->value;
+		const char *EOL = "dummy string";
+
+		while (*EOL != '\0') {
+			EOL = strchrnul(SOL, '\n');
+
+			colprint(RESET_ALL); putchar('\n');
+			print_empty_tree(lines, depth + 1, is_last, NO_PRINT_BRANCH);
+			putspaces(4);
+
+			printf("%.*s", (int)(EOL - SOL), SOL);
+
+			SOL = EOL + STRLEN("\n");
+		}
+	}
+
+	freeXAT(xats);
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */

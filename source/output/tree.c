@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "strings.h"
+#include "debugging.h"
 #include "form/formatting.h"
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
@@ -11,6 +12,8 @@ void print_tree(
 	lines_t new_lines, const lines_t lines, const uint8_t depth,
 	const bool is_last, const bool do_branch, size_t *const line_len
 ) {
+	assert(depth != (uint8_t)-1);
+
 	// for depth 0 (the original inputs), there aren't any tree levels to print
 	if (depth == 0) return;
 
@@ -46,12 +49,12 @@ void print_tree(
 		// print `├─` before every file, except the last one, where we print `└─`
 		const wchar_t *const branch_str	= is_last ?		   TREE_CORNER	:		 TREE_BRANCH;
 		const size_t branch_str_len		= is_last ? STRLEN(TREE_CORNER) : STRLEN(TREE_BRANCH);
-	
+
 		static const wchar_t *const horiz_str = TREE_HORI;
 		static const size_t horiz_str_len = STRLEN(TREE_HORI);
-	
+
 		printf("%ls%ls", branch_str, horiz_str);
-	
+
 		// incrememt line length
 		if (line_len != NULL) *line_len += tree_pad + branch_str_len + horiz_str_len;
 

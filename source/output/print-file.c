@@ -37,13 +37,21 @@ void printFile(const FileStat *const pFS, const uint8_t depth, const bool is_las
 	//	`+1` so we start at the name's first char, rather than before it
 	const size_t name_pos = line_len + STRLEN(PRE_NAME_PAD) + 1;
 
+	/* ——————————————————————————————————————————————————————————————— */
+
 	// then print the file's icon, name, and suffix
 	print_icon(pFS);
 	print_name(pFS, &line_len);
 	print_suff(pFS, &line_len);
 
+	/* ——————————————————————————————————————————————————————————————— */
+
 	print_link(pFS, new_lines, depth, is_last, name_pos, &line_len); // print targets of links
 	if (pFS->f != NULL) print_mount(pFS->f->mount, &line_len); // print info about mounted filesystems
+
+	print_xattr(pFS, new_lines, depth);
+
+	/* ——————————————————————————————————————————————————————————————— */
 
 	// make sure that no colours leak past the end of the line
 	// I'm printing `RESET` directly, and then setting the active colour, just in case the colour system's failed
