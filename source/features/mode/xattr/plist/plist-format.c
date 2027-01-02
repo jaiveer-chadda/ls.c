@@ -253,6 +253,7 @@ static inline size_t process_data_tag(
 		const size_t bytes_to_print = is_last_line ? bytes_left : DATA_PRINT_LINE_LEN;
 
 		add_newline(main_sb, indent + 1);
+		sb_printf(main_sb, ANSI8("%hd"), PLIST_TAG_INFO[PLT_data].con_col);
 		sb_addstr(main_sb, line_begin, bytes_to_print);
 	}
 

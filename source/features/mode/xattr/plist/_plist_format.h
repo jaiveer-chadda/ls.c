@@ -21,25 +21,25 @@
 #	define NONE -1
 #endif
 
-#define DFLT	DEFAULT_TAG_COL
+#define DFLT	DEFAULT_TAG_COL // ›FFD5FF
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 #define UNKNOWN_TYPE_INFO \
 	X( UNKNOWN	,  125 ,  125 ) /* ›BD0060 */
 #define PLIST_TYPE_TABLE \
-	X( plist	,	13 , NONE ) /* \e[095m */ \
-	X( array	,	11 , NONE ) /* \e[093m */ \
-	X( dict		,	 9 , NONE ) /* \e[091m */ \
-	X( key		,	 4 ,   12 ) /* \e[094m */ \
+	X( plist	,	13 , NONE ) /* \e[095m			*/ \
+	X( array	,	11 , NONE ) /* \e[093m			*/ \
+	X( dict		,	 9 , NONE ) /* \e[091m			*/ \
+	X( key		,	 4 ,   12 ) /* \e[034m	\e[094m	*/ \
 	\
-	X( data		,	 5 , NONE ) /* \e[035m */ \
-	X( date		, DFLT ,	4 ) /* \e[034m */ \
-	X( real		, DFLT ,  216 ) /* ›FFAB81 */ \
-	X( true		,	 2 , NONE ) /* \e[032m */ \
-	X( false	,	 1 , NONE ) /* \e[031m */ \
-	X( string	, DFLT ,   10 ) /* \e[092m */ \
-	X( integer	, DFLT ,  216 ) /* ›FFAB81 */ \
+	X( data		,	 5 ,  152 ) /* \e[035m	›A4D9D8	*/ \
+	X( date		, DFLT ,	4 ) /* ›FFD5FF	\e[034m	*/ \
+	X( real		, DFLT ,  216 ) /* ›FFD5FF	›FFAB81	*/ \
+	X( true		,	 2 , NONE ) /* \e[032m			*/ \
+	X( false	,	 1 , NONE ) /* \e[031m			*/ \
+	X( string	, DFLT ,   10 ) /* ›FFD5FF	\e[092m */ \
+	X( integer	, DFLT ,  216 ) /* ›FFD5FF	›FFAB81 */ \
 /**/
 
 /* ——————————————————————————————————————————————————————————————— */

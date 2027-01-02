@@ -91,7 +91,7 @@ I've just assigned flags to them cos there was one available - not cos I want it
 	X(LIST_XATS			, false	, false	, true	, '@'	, "list-xattrs"		, "xattr"	, "xattrs"	)	\
 	X(XAT_DO_COMP		, false	, false	, true	, NSF	, "xattr-comp"		, "xattr-compression"	)	\
 	X(XAT_SHOW_LEN		, true	, false	, true	, NSF	, "xattr-len"								)	\
-	X(XAT_INDENT_GUIDES	, false	, false	, false	, NSF	, "xattr-indent-guides"						)	\
+	X(XAT_INDENT_GUIDES	, true	, false	, true	, NSF	, "xattr-indent-guides"						)	\
    /*├──────────────────┼───────┼───────┼───────┼───────┼───────────────────────────────────────────┤*/	\
 	X(do_icon			, true	, true	, true	, 'I'	, "icon"			, "icons"				)	\
 	X(do_suffix			, true	, true	, true	, 'P'	, "suffix"			, "mark-type"			)	\
