@@ -211,7 +211,7 @@ typedef enum SortByField {
 
 /* ——————————————————————————————————————————————————————————————— */
 
-typedef enum {
+typedef enum XattrFlagChar {
 	XC_CONTENT_DEP	  = 'C', XC_NO_CONTENT_DEP	= 'c', // attr depends on file contents & should be recreated on change
 	XC_NEVER_PRESERVE = 'N', XC_PRESERVE		= 'n', // never preserve the attr when copying
 	XC_NO_EXPORT	  = 'P', XC_EXPORT			= 'p', // don't export or share the attr
@@ -220,7 +220,7 @@ typedef enum {
 	XC_ONLY_SAVING	  = 'X', XC_NO_SAVING		= 'x', // only preserve the attr during saving and backups
 } XattrFlagChar;
 
-typedef enum {
+typedef enum XattrFlag {
 	XF_CONTENT_DEP		= (1 << 0), XF_NO_CONTENT_DEP	= (1 <<	 6),
 	XF_NEVER_PRESERVE	= (1 << 1), XF_PRESERVE			= (1 <<	 7),
 	XF_NO_EXPORT		= (1 << 2), XF_EXPORT			= (1 <<	 8),
@@ -228,6 +228,8 @@ typedef enum {
 	XF_ONLY_BACKUP		= (1 << 4), XF_NO_BACKUP		= (1 <<	10),
 	XF_ONLY_SAVING		= (1 << 5), XF_NO_SAVING		= (1 <<	11),
 } XattrFlag;
+
+typedef enum XattrType { XT_PLIST, XT_DATE, XT_MACL, XT_STR, XT_ARR, XT_COUNT } XattrType;
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 

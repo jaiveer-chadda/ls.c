@@ -9,14 +9,8 @@
 #include "strbuilder.h"
 #include "options/options.h"
 
+#include "../_xattr.h"
 #include "_plist_format.h"
-
-/* ——————————————————————————————————————————————————————————————— */
-
-/*TODO*/ // dynamically determine
-/*TODO*/ #define DATA_PRINT_LINE_LEN 120
-
-/* ——————————————————————————————————————————————————————————————— */
 
 /* ── ── get_tag_type() ── ───────────────────────────────────────────────────────────────────────────────────────── */
 
@@ -234,24 +228,19 @@ static inline size_t process_data_tag(
 
 	/* —— parse & format data ———————————————————————————————————————— */
 
-	const size_t raw_data_len  = sb_length(data_sb);
-	const char *const raw_data = sb_strptr(data_sb);
-	const char *const raw_data_end = raw_data + raw_data_len;
+	assert(indent + 1 < CHAR_MAX);
+	static_assert(PL_DATA_BEGIN_CHR < ' ');
 
-	const size_t lines_to_print = raw_data_len / DATA_PRINT_LINE_LEN;
+	add_newline(main_sb, indent + 1);
 
-	for (size_t lines_printed = 0; lines_printed <= lines_to_print; lines_printed++) {
-		const char *const line_begin = raw_data + (lines_printed * DATA_PRINT_LINE_LEN);
+	// firstly, mark the beginning of the data section with an arbitrary control character,
+	//	which we know will never appear in the formatted plist string
+	sb_addchr(main_sb, PL_DATA_BEGIN_CHR);
+	// after that character, store the indentation level as the next character, so we know how much space it takes up
+	sb_addchr(main_sb, (char)(indent + 1));
 
-		const size_t bytes_left = raw_data_end - line_begin;
-		const bool is_last_line = bytes_left < DATA_PRINT_LINE_LEN;
-
-		const size_t bytes_to_print = is_last_line ? bytes_left : DATA_PRINT_LINE_LEN;
-
-		add_newline(main_sb, indent + 1);
-		sb_printf(main_sb, ANSI8("%hd"), PLIST_TAG_INFO[PLT_data].con_col);
-		sb_addstr(main_sb, line_begin, bytes_to_print);
-	}
+	// then add the raw data as a newline-terminated string
+	sb_addstr(main_sb, sb_strptr(data_sb), sb_length(data_sb));
 
 	/* —— cleanup & return ——————————————————————————————————————————— */
 

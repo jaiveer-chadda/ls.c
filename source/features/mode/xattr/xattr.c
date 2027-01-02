@@ -17,29 +17,36 @@ static const XATList XAT_DUMMY__ = {0};
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 static inline StringBuilder parse_value(
-	size_t *const width, const char *const name, const char *const value, const size_t name_len, const size_t value_len
+	XattrType *const type, size_t *const width,
+	const char *const name, const char *const value, const size_t name_len, const size_t value_len
 ) {
 	// if `*width == -1`, it means that the formatted value contains a newline, therefore the width should be ignored
 	*width = VAL_CONTAINS_NL;
 
+	/* ——————————————————————————————————————————————————————————————— */
+
 	// if the value begins with `bplist00`, it should be formatted as a plist
-	if (strncmp(value, "bplist00", STRLEN("bplist00")) == 0)
-		return parse_bplist(value, value_len); // always contains a newline, so `*width` always == -1
-
+	if (strncmp(value, "bplist00", STRLEN("bplist00")) == 0) *type = XT_PLIST;
 	// if the name (without any flags) is `com.apple.lastuseddate`, then use its custom formatter
-	if (strncmp(name, "com.apple.lastuseddate", name_len) == 0 && (value_len == LASTUSEDDATE_DATA_LEN))
-		return parse_lastuseddate(width, value);
-
+	else if (strncmp(name, "com.apple.lastuseddate", name_len) == 0 && (value_len == LUD_DATA_LEN)) *type = XT_DATE;
 	// use `macl`'s custom formatter (array of [flags & uuid])
-	if (strncmp(name, "com.apple.macl", name_len) == 0 && (value_len % MACL_DATA_LEN == 0))
-		return parse_macl(width, value, value_len);
-
+	else if (strncmp(name, "com.apple.macl", name_len) == 0 && (value_len % MACL_DATA_LEN == 0)) *type = XT_MACL;
 	// if the value is valid utf-8, then print it as a regular string
-	if (is_valid_utf8(value, value_len))
-		return parse_utf8_escaped(width, value, value_len);
-
+	else if (is_valid_utf8(value, value_len)) *type = XT_STR;
 	// if nothing else matches, print the value as an array of bytes, capped at `BYTE_ARRAY_MAXLEN`
-	return parse_byte_array(width, value, value_len);
+	else *type = XT_ARR;
+
+	/* ——————————————————————————————————————————————————————————————— */
+
+	switch (*type) {
+		case XT_PLIST: return parse_bplist		(		value, value_len);
+		case XT_DATE : return parse_lastuseddate(width,	value			);
+		case XT_MACL : return parse_macl		(width,	value, value_len);
+		case XT_STR	 : return parse_utf8_escaped(width,	value, value_len);
+		case XT_ARR	 : return parse_byte_array	(width,	value, value_len);
+
+		default: __builtin_unreachable();
+	}
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
@@ -175,6 +182,8 @@ XATList *checkXattr(const path_t path) {
 
 		/* ——————————————————————————————————————————————————————————————— */
 
+		XattrType type = XT_COUNT;
+
 		/// The visual width of the formatted value string, unless
 		///		the formatted string contains an embedded newline, in which case `valwidth == (size_t)-1`.
 		size_t valwidth = 0;
@@ -182,7 +191,7 @@ XATList *checkXattr(const path_t path) {
 		// technically the memory was allocated by one of the function's called by `parse_value`,
 		//	but it's easier to summarise it like this
 		/* [alloc:xat-value] - freed by `freeXAT` */
-		StringBuilder sb_value = parse_value(&valwidth, name, value, test_name_len, value_len);
+		StringBuilder sb_value = parse_value(&type, &valwidth, name, value, test_name_len, value_len);
 		efree(value);
 
 		// if the formatted value contains a newline, then prepend a newline to the value string
@@ -194,6 +203,8 @@ XATList *checkXattr(const path_t path) {
 		REALLOC_FOR(xats->arr, xats->count, alloc_count);
 
 		xats->arr[xats->count++] = (XATInfo){
+			.type = type,
+
 			// now allocate memory for the individual `name`
 			//	note: `memcpy(emalloc(...), ...)` is essentially `strdup`, except we already know the length
 			.name = memcpy(emalloc(name_len + 1), name, name_len + 1), /* [alloc:xat-name] - freed by `freeXAT` */
@@ -229,11 +240,73 @@ static inline void freeXAT(const XATList *const xats) {
 }
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 #undef EOL
 
 #define fnwrite(ptr, nitems) \
 	fwrite((ptr), sizeof((ptr)[0]), (nitems), stdout)
+
+/* ——————————————————————————————————————————————————————————————— */
+
+static inline void print_nl(const lines_t lines, const uint8_t depth, const bool is_last) {
+	colprint(RESET_ALL); putchar('\n');
+	print_empty_tree(lines, depth + 1, is_last, NO_PRINT_BRANCH);
+	putspaces(XAT_INDENT_COUNT);
+}
+
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+static inline void print_plist_data(
+	const char *data, const char *const SOL, const char *const EOL,
+	const size_t tree_width, const lines_t lines, const uint8_t depth, const bool is_last
+) {
+	// unpack the indentation level, which was stored in the character after `PL_DATA_BEGIN_CHR`
+	const size_t indent = (size_t)(data[1]);
+
+	// move the data pointer past `PL_DATA_BEGIN_CHR` and the indentation char
+	data += 2;
+
+	// the number of characters used on this line up to this point (+ the right padding of the data)
+	const size_t line_len = tree_width + XAT_INDENT_COUNT + (indent * PLIST_TABSIZE()) + PL_DATA_RPAD;
+
+	/* —————————————————————————————————— */
+
+	// how many bytes in the `data` string need to be printed
+	const size_t data_bytes = EOL - data;
+	const char *const data_end = data + data_bytes;
+
+	const size_t term_width = gettermwidth();
+
+	// the visual width available in which to print bytes
+	const size_t data_len = (
+		term_width == 0							? PL_DATA_DEFAULT_LEN :
+		term_width < line_len + PL_DATA_MINLEN	? PL_DATA_MINLEN :
+		term_width - line_len
+	);
+
+	/* —————————————————————————————————— */
+
+	const size_t lines_to_print = data_bytes / data_len;
+
+	for (size_t lines_printed = 0; lines_printed <= lines_to_print; lines_printed++) {
+		const char *const data_line_beg = data + (lines_printed * data_len);
+
+		const size_t bytes_left = data_end - data_line_beg;
+		const bool is_last_line = bytes_left < data_len;
+
+		const size_t bytes_to_print = is_last_line ? bytes_left : data_len;
+
+		print_nl(lines, depth, is_last);
+
+		// print from the beginning of the line to the beginning of the data
+		//	this is the plist's indentation (including indent guides, etc.)
+		fnwrite(SOL, data - SOL - 2);
+		fnwrite(data_line_beg, bytes_to_print);
+	}
+}
+
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 void print_xattr(const FileStat *const pFS, const lines_t lines, const uint8_t depth) {
 	if (!LIST_XATS() || pFS->xat == NULL) return;
@@ -257,7 +330,7 @@ void print_xattr(const FileStat *const pFS, const lines_t lines, const uint8_t d
 
 		/* ——————————————————————————————————————————————————————————————— */
 
-		const size_t line_len = tree_width + STRLEN(" ") + xat->namelen + STRLEN(": ");
+		size_t line_len = tree_width + STRLEN(" ") + xat->namelen + STRLEN(": ");
 		const size_t term_width = gettermwidth();
 
 		// print an initial newline if the formatted value string contains a newline,
@@ -296,17 +369,19 @@ void print_xattr(const FileStat *const pFS, const lines_t lines, const uint8_t d
 		/// @note The only purpose of `"dummy string"` is so that `EOL[0] != '\0'` on the first iteration.
 		const char *EOL = "dummy string";
 		const char *SOL = value;
+		const char *data;
 
 		while (*EOL != '\0') {
 			EOL = strchrnul(SOL, '\n');
 
-			if (do_newline) {
-				colprint(RESET_ALL); putchar('\n');
-				print_empty_tree(lines, depth + 1, is_last, NO_PRINT_BRANCH);
-				putspaces(XAT_INDENT_COUNT);
+			if (xat->type == XT_PLIST && ( data = memchr(SOL, PL_DATA_BEGIN_CHR, EOL - SOL) )) {
+				print_plist_data(data, SOL, EOL, tree_width, lines, depth, is_last);
+
+			} else {
+				if (do_newline) print_nl(lines, depth, is_last);
+				fnwrite(SOL, EOL - SOL);
 			}
 
-			fnwrite(SOL, EOL - SOL);
 			SOL = EOL + STRLEN("\n");
 		}
 

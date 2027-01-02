@@ -344,6 +344,8 @@ _Static_assert(STRLEN_(LOOP_BOT_RGT) <= STRLEN_(LOOP_TOP_RGT),
 #define ESCAPE_SEQ_COL			((int16_t) 12)	// \e[094m
 
 #define INDENT_GUIDE_CHAR		L'│'
+#define PL_DATA_RPAD			2
+#define PL_DATA_DEFAULT_LEN		120
 
 /* —————————————————————————————————————— */
 

@@ -8,14 +8,17 @@
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-#define VAL_CONTAINS_NL	((size_t)-1)
+#define VAL_CONTAINS_NL		((size_t)-1)
 
-#define FLAG_DATA_LEN	2
-#define UUID_DATA_LEN	16
-#define MACL_DATA_LEN	(UUID_DATA_LEN + FLAG_DATA_LEN)
+#define FLAG_DATA_LEN		2
+#define UUID_DATA_LEN		16
+#define MACL_DATA_LEN		(UUID_DATA_LEN + FLAG_DATA_LEN)
 
-#define BYTE_ARRAY_MAXLEN 16
-#define LASTUSEDDATE_DATA_LEN 16
+#define LUD_DATA_LEN		16
+#define PL_DATA_MINLEN		16
+#define PL_DATA_BEGIN_CHR	'\1'
+
+#define BYTE_ARRAY_MAXLEN	16	/*TODO*/
 
 /* ——————————————————————————————————————————————————————————————— */
 

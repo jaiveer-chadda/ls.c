@@ -105,6 +105,7 @@ typedef struct ACLInfo { const char *name, *value;	 } ACLInfo;
 typedef struct XATInfo {
 	const char *name, *value;
 	size_t namelen, width;
+	XattrType type;
 } XATInfo;
 
 /* —— TargetInfo ——————————————————————————————————————————————————————————————————————————————————————————————————— */
