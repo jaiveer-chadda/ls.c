@@ -57,8 +57,10 @@ size_t sb_length(const StringBuilder p_strb);
 #define arg2__sb_addstr(p_strb, src		 ) b__addstr((StringBuilder)(p_strb), (const char *const)(src), (size_t)(0))
 #define arg3__sb_addstr(p_strb, src, size) b__addstr((StringBuilder)(p_strb), (const char *const)(src), (size_t)(size))
 
-#define sb_addstr__DISPATCH(_1, _2, _3, NAME, ...) NAME
-#define sb_addstr(...) sb_addstr__DISPATCH(__VA_ARGS__, arg3__sb_addstr, arg2__sb_addstr)(__VA_ARGS__)
+#define sb_addstr__DISPATCH(_1, NAME, ...) NAME
+#define sb_addstr(p_strb, src, ...) \
+	sb_addstr__DISPATCH(__VA_OPT__(__VA_ARGS__,) arg3__sb_addstr, arg2__sb_addstr) \
+		(p_strb, src __VA_OPT__(, __VA_ARGS__))
 
 /* —— sb_fputsf() —————————————————————————————————————————————————————————————————————————————————————————————————— */
 
