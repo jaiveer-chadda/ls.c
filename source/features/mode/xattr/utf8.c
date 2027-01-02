@@ -31,6 +31,7 @@
 StringBuilder parse_utf8_escaped(size_t *const width, const char *const data, const size_t len) {
 
 	StringBuilder sb = sb_init(len);
+	bool has_nl = false;
 	*width = 0;
 
 	/* ——————————————————————————————————————————————————————————————— */
@@ -52,8 +53,7 @@ StringBuilder parse_utf8_escaped(size_t *const width, const char *const data, co
 	sb_addcol(sb, XAT_STR_COL_QUO);
 	*width += sb_addchr(sb, '"');
 
-	const size_t prefix_len = sb_length(sb);
-	/*TEMP*/ (void)prefix_len;
+	const size_t prefix_len = *width;
 
 	/* ——————————————————————————————————————————————————————————————— */
 
@@ -65,12 +65,28 @@ StringBuilder parse_utf8_escaped(size_t *const width, const char *const data, co
 			case '\b': ADD_ESC_CHR(GEN, "\\b" ); break; // ›BD0060
 			case '\v': ADD_ESC_CHR(GEN, "\\v" ); break; // ›BD0060
 			case '\f': ADD_ESC_CHR(GEN, "\\f" ); break; // ›BD0060
-			case '\n': ADD_ESC_CHR(NLS, "\\n" ); break; // \e[033m
 			case '\r': ADD_ESC_CHR(NLS, "\\r" ); break; // \e[033m
 			case '\t': ADD_ESC_CHR(SPC, "\\t" ); break; // \e[034m
-			case ' ' : ADD_ESC_CHR(SPC, "·"	  ); break; // \e[034m
 			case  033: ADD_ESC_CHR(ESC, "\\e" ); break; // \e[094m
 			case 0x7F: ADD_ESC_CHR(DEL, "^?"  ); break; // \e[035m
+
+			case '\n': {
+				sb_addcol(sb, XAT_STR_COL_NLS); sb_addlit(sb, "\\n"); // \e[033m
+				sb_addcol(sb, RESET_ALL		 ); sb_addchr(sb,  '\n');
+				sb_memset(sb, ' ', prefix_len);
+
+				// from now on, `*width` doesn't matter - it'll be ignored and overwritten to `VAL_CONTAINS_NL`
+				has_nl = true;
+				break;
+			}
+
+			case ' ' : {
+				sb_addcol(sb, XAT_STR_COL_SPC); // \e[034m
+				sb_addwchr(sb, L'·');
+				(*width)++;
+
+				break;
+			}
 
 			default: {
 				if		(DO_OCT_ESC(*chr)) ADD_ESC_SEQ(OCT, "\\%hhu" ); // \e[091m
@@ -82,9 +98,6 @@ StringBuilder parse_utf8_escaped(size_t *const width, const char *const data, co
 				}
 			}
 		}
-
-		/*FIXME*/
-		if (*chr == ' ') *width -= (STRLEN("·") - 1);
 	}
 
 	/* ——————————————————————————————————————————————————————————————— */
@@ -93,7 +106,7 @@ StringBuilder parse_utf8_escaped(size_t *const width, const char *const data, co
 	sb_addchr(sb, '"');
 	(*width)++;
 
-	/*TODO*/ if (false) *width = VAL_CONTAINS_NL;
+	if (has_nl) *width = VAL_CONTAINS_NL;
 
 	/* ——————————————————————————————————————————————————————————————— */
 

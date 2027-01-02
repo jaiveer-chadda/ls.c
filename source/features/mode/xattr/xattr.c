@@ -282,8 +282,6 @@ void print_xattr(const FileStat *const pFS, const lines_t lines, const uint8_t d
 			if (do_newline) {
 				colprint(RESET_ALL); putchar('\n');
 				print_empty_tree(lines, depth + 1, is_last, NO_PRINT_BRANCH);
-
-				/*FIXME*/ colprint(RESET_ALL);
 				putspaces(XAT_INDENT_COUNT);
 			}
 
@@ -291,6 +289,10 @@ void print_xattr(const FileStat *const pFS, const lines_t lines, const uint8_t d
 
 			SOL = EOL + STRLEN("\n");
 		}
+
+		#ifdef DEBUG_XAT_LENS
+		if (!do_newline) printf("\n%*s│", (int)(line_len + xat->width - 1), "");
+		#endif
 	}
 
 	/* ——————————————————————————————————————————————————————————————— */
